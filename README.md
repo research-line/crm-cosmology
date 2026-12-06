@@ -435,9 +435,9 @@ The script `scripts/patch_cfm.py` patches [hi_class](https://github.com/miguelzu
 | [`research-line/rh-even-dominance`](https://github.com/research-line/rh-even-dominance) | Riemann Hypothesis operator parity | Spectral analysis and eigenvalue bounds |
 | [`research-line/economic-sanctions-coercive-diplomacy`](https://github.com/research-line/economic-sanctions-coercive-diplomacy) | Quantitative international policy | Statistical regression & high-dimensional data modeling |
 | [`open-bricks/open-bricks`](https://github.com/open-bricks) | Umbrella software registry | Governance, packaging, and open-source standards |
-| [`ellmos-ai/decision-clicker`](https://github.com/ellmos-ai/decision-clicker) | Single-canon decision ledger | Structured policy change tracking and undo mechanics |
-| [`ellmos-ai/clip-storyboard-director`](https://github.com/ellmos-ai/clip-storyboard-director) | Local-first storyboard engine | Offline-first media pipeline architecture |
-| [`ellmos-ai/system-auditor`](https://github.com/ellmos-ai/system-auditor) | Host audit & diagnostic ledger | Cross-platform invariant enforcement and environment audits |
+| [`open201miles/decision-clicker`](https://github.com/open201miles/decision-clicker) | Single-canon decision ledger | Structured policy change tracking and undo mechanics |
+| [`open201miles/clip-storyboard-director`](https://github.com/open201miles/clip-storyboard-director) | Local-first storyboard engine | Offline-first media pipeline architecture |
+| [`open201miles/system-auditor`](https://github.com/open201miles/system-auditor) | Host audit & diagnostic ledger | Cross-platform invariant enforcement and environment audits |
 | [`dev-bricks/safe-start-for-codex`](https://github.com/dev-bricks/safe-start-for-codex) | Subagent sandbox launcher | Zero-egress unprivileged execution boundaries |
 | [`entertain-and-more/CultureEvolution`](https://github.com/entertain-and-more/CultureEvolution) | Simulation & strategy engine | Agent-based dynamics and macroscopic attractors |
 | [`file-bricks/WinStorePackager`](https://github.com/file-bricks/WinStorePackager) | MSIX packaging automation | Clean reproducible distribution workflows |

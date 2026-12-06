@@ -95,9 +95,9 @@ crm-cosmology integrates with the broader open-bricks and research-line ecosyste
 6. research-line/rh-even-dominance: Riemann Hypothesis operator parity verification
 7. research-line/economic-sanctions-coercive-diplomacy: Quantitative policy models
 8. open-bricks/open-bricks: Umbrella ecosystem registry and cross-project standards
-9. ellmos-ai/decision-clicker: Single-canon decision ledger & reversible undo engine
-10. ellmos-ai/clip-storyboard-director: Local-first continuous media scene synthesis
-11. ellmos-ai/system-auditor: Deterministic multi-host system diagnostic ledger
+9. open201miles/decision-clicker: Single-canon decision ledger & reversible undo engine
+10. open201miles/clip-storyboard-director: Local-first continuous media scene synthesis
+11. open201miles/system-auditor: Deterministic multi-host system diagnostic ledger
 12. dev-bricks/safe-start-for-codex: Sandboxed subagent launcher & isolation guards
 13. entertain-and-more/CultureEvolution: Turn-based tactical simulation & AI engine
 14. file-bricks/WinStorePackager: Deterministic MSIX packaging & manifest automation

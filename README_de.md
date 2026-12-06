@@ -435,9 +435,9 @@ Das Skript `scripts/patch_cfm.py` modifiziert den Boltzmann-Code [hi_class](http
 | [`research-line/rh-even-dominance`](https://github.com/research-line/rh-even-dominance) | Riemann-Hypothese Operatorparität | Spektralanalyse und Eigenwertschranken |
 | [`research-line/economic-sanctions-coercive-diplomacy`](https://github.com/research-line/economic-sanctions-coercive-diplomacy) | Quantitative internationale Politik | Statistische Regression & hochdimensionale Datenmodellierung |
 | [`open-bricks/open-bricks`](https://github.com/open-bricks) | Dachorganisations-Registry | Governance, Paketierung und Open-Source-Standards |
-| [`ellmos-ai/decision-clicker`](https://github.com/ellmos-ai/decision-clicker) | Entscheidungs-Ledger | Strukturierte Nachverfolgung von Architekturentscheidungen |
-| [`ellmos-ai/clip-storyboard-director`](https://github.com/ellmos-ai/clip-storyboard-director) | Storyboard-Generierungs-Engine | Offline-First Medien-Pipeline-Architektur |
-| [`ellmos-ai/system-auditor`](https://github.com/ellmos-ai/system-auditor) | Host-Audit- & Diagnose-Ledger | Plattformübergreifende Invariantenprüfung und Systemaudits |
+| [`open201miles/decision-clicker`](https://github.com/open201miles/decision-clicker) | Entscheidungs-Ledger | Strukturierte Nachverfolgung von Architekturentscheidungen |
+| [`open201miles/clip-storyboard-director`](https://github.com/open201miles/clip-storyboard-director) | Storyboard-Generierungs-Engine | Offline-First Medien-Pipeline-Architektur |
+| [`open201miles/system-auditor`](https://github.com/open201miles/system-auditor) | Host-Audit- & Diagnose-Ledger | Plattformübergreifende Invariantenprüfung und Systemaudits |
 | [`dev-bricks/safe-start-for-codex`](https://github.com/dev-bricks/safe-start-for-codex) | Subagenten-Sandbox-Launcher | Zero-Egress Isolationsgrenzen für unprivilegierte Ausführung |
 | [`entertain-and-more/CultureEvolution`](https://github.com/entertain-and-more/CultureEvolution) | Simulation & Strategie-Engine | Agentenbasierte Dynamik und makroskopische Attraktoren |
 | [`file-bricks/WinStorePackager`](https://github.com/file-bricks/WinStorePackager) | MSIX-Paketierungs-Automatisierung | Saubere reproduzierbare Auslieferungs-Workflows |
