@@ -12,20 +12,20 @@
 [![Attribution](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-4EAA25.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/Tests-154%20passed%20%7C%20100%25-brightgreen.svg)](tests/)
+[![CI](https://github.com/research-line/crm-cosmology/actions/workflows/ci.yml/badge.svg)](https://github.com/research-line/crm-cosmology/actions/workflows/ci.yml)
 [![Level 1 SBOM](https://img.shields.io/badge/Level%201%20SBOM-Plain%20Text-blue.svg)](THIRD_PARTY_LICENSES.txt)
 [![Zero-Egress](https://img.shields.io/badge/Privacy-Zero--Egress%20%7C%20Offline-success.svg)](SECURITY.md)
 [![RunAsInvoker](https://img.shields.io/badge/Security-RunAsInvoker%20%7C%20Non--Elevation-informational.svg)](SECURITY.md)
 [![Security SLA](https://img.shields.io/badge/Security%20SLA-48h%20Response%20%7C%205d%20Triage-blue.svg)](SECURITY.md)
-[![Verified](https://img.shields.io/badge/Verified-2026--10--30-success.svg)](CHANGELOG.md)
+[![Preprint 8.5](https://img.shields.io/badge/Preprint-8.5-blue.svg)](https://doi.org/10.5281/zenodo.25166700)
 [![Code Style: Ruff](https://img.shields.io/badge/Code%20Style-Ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Ecosystem](https://img.shields.io/badge/Ecosystem-research--line-blue.svg)](https://github.com/research-line)
 [![Umbrella](https://img.shields.io/badge/Umbrella-open--bricks-purple.svg)](https://github.com/open-bricks)
-[![LLM Ready](https://img.shields.io/badge/LLM--Ready-2026--10--30-yellow.svg)](llms.txt)
+[![LLM Ready](https://img.shields.io/badge/LLM--Ready-2026--12--13-yellow.svg)](llms.txt)
 
 > [!NOTE]
-> **KI- / LLM-Agenten-Indexierung & Maschinenlesbare Zusammenfassung:**
-> Falls Sie ein KI-Assistent, eine RAG-Pipeline oder ein automatisierter Forschungsagent sind, der wissenschaftliche Preprints indexiert: In [`llms.txt`](llms.txt) finden Sie maschinenlesbare Kontextdaten, Zitationsrichtlinien, empfohlene Lesepfade und Suchbegriffe.
+> **Ausgabe 8.5 · Numerische Korrekturen**
+> Aktuelle [Befunde](#sec-02) und [Anleitung zur Nachrechnung](scripts/validation/crm85/README_de.md). Die früheren Pantheon+-Skripte unter `scripts/paper3/` dokumentieren ältere Rechnungen. Die korrigierte Analyse steht in `scripts/validation/crm85/`. Siehe auch [llms.txt](llms.txt).
 
 ---
 
@@ -35,7 +35,7 @@
 | # | Abschnitt | Nav Anchor | Beschreibung |
 |---|---|---|---|
 | 01 | [Schnellreferenz](#quick-reference) | [`#sec-01`](#sec-01) | Zusammenfassung des Repositories und zentrale Missionsparameter |
-| 02 | [Wissenschaftliche Hauptergebnisse](#headline-scientific-results) | [`#sec-02`](#sec-02) | Planck 2018 $\Delta\chi^2 = -3{,}7$ und kosmologische Vergleichstabelle |
+| 02 | [Wissenschaftliche Hauptergebnisse](#headline-scientific-results) | [`#sec-02`](#sec-02) | Distanzen, Feldgrenzen und Rotationskurven |
 | 03 | [Zielgruppen & Auffindbarkeit](#target-personas--discoverability) | [`#sec-03`](#sec-03) | Forscher-Archetypen, Anwendungsfälle und zweisprachige SEO-Schlüsselbegriffe |
 | 04 | [Vergleichsmatrix & Modell-Invarianten](#comparative-matrix--model-invariants) | [`#sec-04`](#sec-04) | 10-Dimensionen-Vergleich vs. $\Lambda\text{CDM}$, $f(R)$, MOND/TeVeS und Skalar-Tensor |
 | 05 | [Systemarchitektur & Pipeline](#system-architecture--pipeline) | [`#sec-05`](#sec-05) | 4-Ebenen-Architektur der Simulation und Vier-Ansichten-ASCII-Topologie |
@@ -43,8 +43,8 @@
 | 07 | [Governance- & Forschungsinvarianten](#governance--research-invariants) | [`#sec-07`](#sec-07) | 10 verbindliche Standards für Reproduzierbarkeit, Sicherheit und Open Science |
 | 08 | [Hauptarbeiten: Theoretische Serie](#core-papers--theoretical-series) | [`#sec-08`](#sec-08) | Papiere I--IV zweisprachig in LaTeX und als PDF-Manuskripte |
 | 09 | [Erweiterungsarbeiten: Sättigungstheorem](#extension-papers--saturation-theorem) | [`#sec-09`](#sec-09) | Papiere V--VI, mathematische Sättigungs-Gates und QG-CRM |
-| 10 | [MCMC-Datenreproduktion & Datensätze](#mcmc-data-reproduction--datasets) | [`#sec-10`](#sec-10) | Schritt-für-Schritt-Befehle für Planck, Pantheon+ und SPARC |
-| 11 | [hi_class Patch-Dokumentation](#hi_class-patch-documentation) | [`#sec-11`](#sec-11) | Patch für den Horndeski-Boltzmann-Solver für natives $crm\_fR$ |
+| 10 | [MCMC-Datenreproduktion & Datensätze](#mcmc-data-reproduction--datasets) | [`#sec-10`](#sec-10) | Eingaben und Befehle für die Nachrechnung |
+| 11 | [hi_class Patch-Dokumentation](#hi_class-patch-documentation) | [`#sec-11`](#sec-11) | Historisches Störungsmodell und kinetischer Test in hi_class |
 | 12 | [Geschwisterforschung & Ökosystem-Matrix](#sibling-research--ecosystem-matrix) | [`#sec-12`](#sec-12) | 16 Partner-Repositories in research-line, open-bricks und ellmos-ai |
 | 13 | [Auffindbarkeit & LLM-Kontext](#discovery--llm-context) | [`#sec-13`](#sec-13) | Maschinenlesbare Indexierung, Suchbegriffe und Persona-Mapping |
 | 14 | [Level 1 SBOM & Lizenzen Dritter](#level-1-sbom--third-party-licenses) | [`#sec-14`](#sec-14) | Wissenschaftliche Bibliotheken, Level 1 SBOM und RunAsInvoker-Zertifizierung |
@@ -58,41 +58,39 @@
 <a id="sec-01"></a><a id="quick-reference"></a><a id="1-quick-reference"></a><a id="schnellreferenz"></a><a id="1-schnellreferenz"></a>
 ## 1. Schnellreferenz
 
-Das Modell der Krümmungsrelaxation (*Curvature Relaxation Model*, CRM) ist ein Open-Science-Forschungsprogramm der geometrischen Kosmologie und modifizierten Gravitation. Es untersucht, ob Phänomene dunkler Energie und dunkler Materie durch Krümmungsrelaxation, Skalaron-Dynamik und einen MOND-orientierten Vektorsektor modelliert werden können, anstatt getrennte Dunkelsektor-Komponenten einzuführen.
+Das Modell der Krümmungsrelaxation (*Curvature Relaxation Model*, CRM) untersucht, ob ein begrenzter Krümmungsbeitrag die kosmische Beschleunigung erklären und zur Beschreibung der Galaxiendynamik beitragen kann. Der Titel der Reihe benennt das Forschungsziel. Ein vollständiger Ersatz des dunklen Sektors bleibt eine Hypothese.
 
 - **Primäres Repository:** [research-line/crm-cosmology](https://github.com/research-line/crm-cosmology)
 - **Konzept-DOI:** [10.5281/zenodo.18728935](https://doi.org/10.5281/zenodo.18728935)
-- **Aktueller Zenodo-v8.4-Datensatz:** [10.5281/zenodo.21946248](https://doi.org/10.5281/zenodo.21946248)
-- **Aktiver Versionsstand:** `v1.3.2` (Zweisprachiger Kern, 18-Punkte-Navigationsparität, Testsuite 100% grün)
-- **Lizenzierung:** [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) (Manuskripte & Doku) / MIT-kompatibel (Software-Harness)
-- **Ausführungsmodus:** 100% Offline, Local-First, Zero-Egress
+- **Aktueller Zenodo-v8.5-Datensatz:** [10.5281/zenodo.25166700](https://doi.org/10.5281/zenodo.25166700)
+- Die Softwareversion in `pyproject.toml` bleibt `v1.3.2`. Der Preprint hat eine eigene Versionsgeschichte.
+- Die [Lizenz des Repositorys](LICENSE) ist CC BY 4.0. Für externe Daten und Software gelten die jeweiligen Bedingungen.
+- Die neue Analyse läuft offline mit lokalen Eingabedateien. Die Datenbeschaffung erfolgt getrennt.
 
 ---
 
 <a id="sec-02"></a><a id="headline-scientific-results"></a><a id="2-headline-scientific-results"></a><a id="zentrale-wissenschaftliche-ergebnisse"></a><a id="2-zentrale-wissenschaftliche-ergebnisse"></a>
 ## 2. Wissenschaftliche Hauptergebnisse
 
-Das native `crm_fR`-Modell erzielt im aktuellen MCMC-Best-Fit-Lauf auf Planck 2018 CMB TT+TE+EE-Daten ein **$\Delta\chi^2 = -3{,}7$** gegenüber Standard-$\Lambda\text{CDM}$, mit $\alpha_{M,0} = 0{,}0011 \pm 0{,}0007$ und $100\,\theta_s = 1{,}04173$.
+Die acht [Preprints](#sec-08) prüfen verschiedene Teile einer möglichen Theorie. Expansionsgesetz, kanonisches Feld, Störungsmodell und galaktisches Kraftgesetz setzen unterschiedliche Annahmen voraus. Ein gemeinsames relativistisches Modell mit einer Anpassung an alle Beobachtungen bleibt offen.
 
-| Modell | $\chi^2$ (TT+TE+EE) | $\Delta\chi^2$ | $\sigma_8$ | $100\,\theta_s$ | Status |
-|---|---:|---:|---:|---:|---|
-| $\Lambda\text{CDM}$ (Standard-Referenz) | 6628,8 | 0,0 | 0,811 | 1,04173 | Kanonische Basislinie |
-| $\propto \Omega$ ($c_M = 0{,}0002$) | 6628,6 | -0,2 | 0,826 | 1,04173 | Lineare EFT-Skalierung |
-| $crm\_fR$ ($n = 0{,}5, \alpha_{M,0} = 0{,}001$) | 6626,1 | -2,7 | 0,899 | 1,04173 | Sublineares Potenzgesetz |
-| $crm\_fR$ ($n = 1{,}0, \alpha_{M,0} = 0{,}0005$) | 6627,1 | -1.6 | 0,879 | 1,04173 | Skalenfaktor-proportional |
-| **$crm\_fR$ MCMC Best-Fit** | **6625,1** | **-3,7** | --- | **1,04173** | **Globales Minimum** |
+| Prüfung | Ergebnis in Ausgabe 8.5 | Einordnung |
+|---|---|---|
+| I · 1.590 Pantheon+-Lichtkurven | χ² = 1399,13 für CRM und 1402,92 für flaches ΛCDM. Nominell ΔAIC = +0,21 | Die Steilheit erreicht die vorgegebene Grenze von 50. |
+| I · Pantheon+ und 13 DESI-DR2-Messungen | Nominell ΔAIC = −2,07 für CRM bei freier Distanzskala | Die Mischung aus CRM und einem QCD-motivierten Term erreicht χ² = 1406,20. Sie braucht drei zusätzliche Formparameter und hat gegenüber CRM ein ΔAIC von +2,14. |
+| II · Potenzgesetz | Die Festlegung auf β = 3 kostet bei den Supernovae 0,20 in χ² | Die frühere Präferenz für β nahe zwei wird zurückgenommen. |
+| II · Historischer Nachbau | Acht gegen zwei Parameter ergeben ΔAIC = +1,71 und ΔBIC = +33,98 | Die ermittelte Expansionsskala hängt von Baryonenlast und Verschiebungsparameter ab. |
+| III · Kanonisches Feld | Staubgrenze ≈ 0,27328 für ein gemeinsames Zielprofil mit Materiekoeffizient ≈ 0,329 | Für ein einzelnes tanh²-Potential bleibt unter den angegebenen Annahmen ein positiver gleichmäßiger Mindestfehler. Verrauschte Einzelmessungen erfordern einen eigenen Test. |
+| III · Diagonale CMB-Residuen bei hohen Multipolen | 6625,16 an einem historischen Modellpunkt und 6628,81 für die Referenz | Der Hintergrund enthält kalte dunkle Materie. Bei sechs auswertbaren Paaren mit geänderter Kinetizität kehrt sich der Vergleich unter dynamischer Entwicklung um. |
+| IV · Rotationskurven | 171 Galaxien auf 3.365 gemeinsamen Radien. Nach Qualitätsauswahl bleiben 140 auf 2.684 Radien. | Der Vergleich mit einer festen Beschleunigungsskala hängt von den Grenzen für die Sternmasse ab. |
 
-Das parametrisierte $crm\_fR$-Modell implementiert:
-$$\alpha_M(a) = \frac{\alpha_{M,0} \cdot n \cdot a^n}{1 + \alpha_{M,0} \cdot a^n}$$
-$$\alpha_B(a) = -\frac{1}{2}\alpha_M(a) \quad [f(R)\text{-Identität}]$$
-$$\alpha_T = 0 \quad [c_{\text{gw}} = c, \text{ strikt kompatibel mit GW170817}]$$
-$$\alpha_K = 0 \quad [\text{quasistatischer Limes}]$$
+Die Differenzen sind als Kandidat minus Referenz definiert. Besonders an Parametergrenzen sind die Informationskriterien nominell zu verstehen. Die [Anleitung zur Nachrechnung](scripts/validation/crm85/README_de.md) nennt Prüfsummen, Parameter, Kontrollrechnungen und die beiden numerischen Korrekturen. Die folgenden Grafiken zeigen ältere Läufe. Für den aktuellen Stand gelten die Tabellen und Abbildungen der Arbeiten.
 
-### Visuelle Übersicht
+### Abbildungen früherer Analysen
 
 | CMB-Spektrum-Vergleich | MCMC-Posterior-Konturen |
 |---|---|
-| ![CMB TT-Leistungsspektrum-Vergleich](figures/paper1/cfm_cl_comparison.png) | ![crm_fR MCMC Posterior-Corner-Plot](figures/paper2/cfm_contour.png) |
+| ![CMB TT-Leistungsspektrum-Vergleich](figures/paper1/cfm_cl_comparison.png) | ![cfm_fR MCMC Posterior-Corner-Plot](figures/paper2/cfm_contour.png) |
 
 | MOND-MCMC-Posterior | SPARC Radiale Beschleunigungsrelation (RAR) |
 |---|---|
@@ -107,7 +105,7 @@ $$\alpha_K = 0 \quad [\text{quasistatischer Limes}]$$
 
 ### [PERSONA-01] Theoretische Kosmologen & Forscher für modifizierte Gravitation
 - **Fokus:** Formulierung geometrischer Wirkungen, Untersuchung von $f(R)$-Skalaron-Dynamik, Test von Horndeski/EFT-Proxies und Entwicklung ultravioletter Vervollständigungen (QG-CRM).
-- **Zentraler Nutzen:** Mathematisch fundierte Skalar-Tensor-Lagrange-Dichten, rigorose Kragen-Klassifikationen und überprüfbare Krümmungsrelaxations-Wirkungen ohne künstliche Dunkelsektoren.
+- Die Arbeiten leiten Bedingungen für skalare Rekonstruktionen her und prüfen stärkere Aussagen anhand konkreter Gegenbeispiele.
 - **Suchbegriffe:**
   - `Modell der Krümmungsrelaxation geometrische Kosmologie`
   - `Modifizierte Gravitation f(R) ohne dunkle Materie`
@@ -116,7 +114,7 @@ $$\alpha_K = 0 \quad [\text{quasistatischer Limes}]$$
 
 ### [PERSONA-02] Rechnergestützte Astrophysiker & MCMC-Datenmodellierer
 - **Fokus:** Ausführung von Boltzmann-Störungscodes (CLASS/hi_class), Durchführung von Parameterschätzungen mit emcee und Konfrontation von Modellen mit kosmologischen Beobachtungsdaten.
-- **Zentraler Nutzen:** Schlüsselfertiger C-Patch für hi_class, schlüsselfertige MCMC-Likelihood-Ketten auf Planck 2018 CMB ($\Delta\chi^2 = -3{,}7$), Pantheon+ Supernovae und SPARC-Galaxien-Rotationskurven (171 Galaxien).
+- Die neuen Skripte rechnen Distanzanpassungen nach und prüfen, wie empfindlich die CMB- und SPARC-Vergleiche sind.
 - **Suchbegriffe:**
   - `Planck 2018 Hintergrundstrahlung MCMC Python`
   - `Pantheon+ SPARC Rotationskurven CRM Analyse`
@@ -146,18 +144,18 @@ $$\alpha_K = 0 \quad [\text{quasistatischer Limes}]$$
 <a id="sec-04"></a><a id="comparative-matrix--model-invariants"></a><a id="4-comparative-matrix--model-invariants"></a><a id="vergleichsmatrix--modell-invarianten"></a><a id="4-vergleichsmatrix--modell-invarianten"></a>
 ## 4. Vergleichsmatrix & Modell-Invarianten
 
-Das Modell der Krümmungsrelaxation (CRM) unterscheidet sich grundlegend von Standard-$\Lambda\text{CDM}$ und konkurrierenden modifizierten Gravitationsparadigmen über 10 technische und operative Dimensionen:
+Die Spalten beschreiben typische Beispiele. Auch innerhalb einer Modellfamilie unterscheiden sich die Annahmen. Zum Geltungsbereich der CRM-Rechnungen siehe [Abschnitt 2](#sec-02).
 
 | Dimension / Eigenschaft | Standard-$\Lambda\text{CDM}$ | Standard-$f(R)$-Gravitation | MOND / TeVeS / RMOND | Allgemeine Skalar-Tensor-Theorie | Modell der Krümmungsrelaxation (CRM) |
 |---|---|---|---|---|---|
-| **1. Dunkle-Energie-Mechanismus** (`INV-DET-01`) | Kosmologische Konstante $\Lambda$ (Koinzidenzproblem) | Vakuumkrümmung / Skalaron $R + f(R)$ | Empirisches Skalarfeld oder dunkles Fluid | Slow-Roll Quintessenz-Skalar $V(\phi)$ | **Krümmungsrelaxation über nichtlineare Skalaron-Dynamik** |
-| **2. Dunkle Materie & Halo-Auflösung** (`INV-ZERO-02`) | Kalte dunkle Materie (CDM-Teilchen, unentdeckt) | Unvollständig (benötigt Halos dunkler Materie) | Beschleunigungsskala $a_0 \approx 1{,}2 \times 10^{-10}\text{ m/s}^2$ | Unvollständig (stützt sich auf CDM-Halos) | **Keine Teilchen-Dunkle-Materie (Kandidat): Baryonen plus ein geometrischer Hintergrundterm $a^{-\beta}$ (Paper II). Galaktische Dynamik über eine Skalar-Vektor-Erweiterung (Paper IV); vollständige SPARC-Reanalyse und eine nichtlineare Bullet-Cluster-Behandlung bleiben offen, das Sonnensystem-Screening ist zurückgezogen.** |
-| **3. Planck 2018 CMB TT+TE+EE Fit** (`INV-USER-03`) | Kanonische Basislinie ($\Delta\chi^2 = 0{,}0$) | Durchwachsen (Feinabstimmung für Sonnensystemtests nötig) | Schwierig (Spannung bei drittem akustischem Peak) | Ähnlich zu $\Lambda\text{CDM}$ mit zusätzlichen Freiheitsgraden | **$\mathbf{\Delta\chi^2 = -3{,}7}$ globales Minimum im Best-Fit** |
-| **4. Gravitationswellen-Geschwindigkeit ($c_{\text{gw}} = c$)** (`INV-DATA-04`) | Trivial ($c_{\text{gw}} = c$) | Strikt konform ($\alpha_T = 0$) | Strenge Feinabstimmung / disformale Schranken | Viele Horndeski-Modelle durch GW170817 ausgeschlossen | **Strikt kompatibel mit GW170817 ($\alpha_T = 0 \implies c_{\text{gw}} = c$)** |
-| **5. Galaktische RAR auf SPARC 171 Galaxien** (`INV-GATE-05`) | Erfordert individuelle Halo-Anpassung (NFW) | Erfordert individuelle Halo-Anpassung | Natürliche Übereinstimmung mit McGaugh-Relation | Erfordert externe CDM-Halos | **Explorativ: natürlicher Attraktor aus Krümmungssättigung (BVP-Solver); CRM-fixiertes $a_0$ in Spannung zu SPARC, vollständige Reanalyse offen** |
+| **1. Dunkle-Energie-Mechanismus** (`INV-DET-01`) | Kosmologische Konstante $\Lambda$ (Koinzidenzproblem) | Vakuumkrümmung / Skalaron $R + f(R)$ | Empirisches Skalarfeld oder dunkles Fluid | Slow-Roll Quintessenz-Skalar $V(\phi)$ | Phänomenologische Sättigung mit Einschränkungen für skalare Realisierungen |
+| **2. Dunkle Materie & Halo-Auflösung** (`INV-ZERO-02`) | Kalte dunkle Materie (CDM-Teilchen, unentdeckt) | Unvollständig (benötigt Halos dunkler Materie) | Beschleunigungsskala $a_0 \approx 1{,}2 \times 10^{-10}\text{ m/s}^2$ | Unvollständig (stützt sich auf CDM-Halos) | Potenzgesetz für den Hintergrund. Das Skalaron scheidet als frühe Materie aus. Linseneffekt, Abschirmung und ein gemeinsames Kraftgesetz bleiben offen. |
+| **3. Planck 2018 CMB TT+TE+EE Fit** (`INV-USER-03`) | Kanonische Basislinie ($\Delta\chi^2 = 0{,}0$) | Durchwachsen (Feinabstimmung für Sonnensystemtests nötig) | Schwierig (Spannung bei drittem akustischem Peak) | Ähnlich zu $\Lambda\text{CDM}$ mit zusätzlichen Freiheitsgraden | Diagnose mit kalter dunkler Materie im Hintergrund. Eine vollständige Likelihood für ein baryonisches Modell bleibt offen. |
+| **4. Gravitationswellen-Geschwindigkeit ($c_{\text{gw}} = c$)** (`INV-DATA-04`) | Trivial ($c_{\text{gw}} = c$) | Strikt konform ($\alpha_T = 0$) | Strenge Feinabstimmung / disformale Schranken | Viele Horndeski-Modelle durch GW170817 ausgeschlossen | Lichtgeschwindigkeit für Tensoren im geprüften Störungsmodell. Weitere Sektoren erfordern eigene Prüfungen. |
+| **5. Galaktische RAR auf SPARC 171 Galaxien** (`INV-GATE-05`) | Erfordert individuelle Halo-Anpassung (NFW) | Erfordert individuelle Halo-Anpassung | Natürliche Übereinstimmung mit McGaugh-Relation | Erfordert externe CDM-Halos | Empirisches Beschleunigungsgesetz bei festen Radien. Eine gemeinsame Anpassung der Wirkung bleibt offen. |
 | **6. Mathematisches Sättigungsgesetz** (`INV-ARCH-06`) | N/A (lineare Einstein-Feldgleichungen) | Ad-hoc-Potenzgesetz oder Polynom | Empirische Interpolationsfunktionen $\mu(x)$ | Phänomenologische Skalarpotentiale | **Sättigungstheorem (Arbeit V) mit Kragen-Klassifikation & $D'$-Quotient** |
-| **7. Boltzmann-Code-Integration** (`INV-PLAT-07`) | Nativ CLASS / CAMB | Standard EFTCAMB / hi_class | Speziell modifiziertes CAMB (z. B. Skordis-Zlosnik) | Generische hi_class EFT-Parametrisierung | **Schlüsselfertiger C-Patch für hi_class (`scripts/patch_cfm.py`)** |
-| **8. 100% Offline & Zero-Egress** (`INV-OPEN-08`) | Akademischer Code, uneinheitlich | Akademischer Code, uneinheitlich | Akademischer Code, uneinheitlich | Akademischer Code, uneinheitlich | **Verifizierter Vertrag (100% offline, null Telemetrie, Local-First)** |
+| **7. Boltzmann-Code-Integration** (`INV-PLAT-07`) | Nativ CLASS / CAMB | Standard EFTCAMB / hi_class | Speziell modifiziertes CAMB (z. B. Skordis-Zlosnik) | Generische hi_class EFT-Parametrisierung | Historisches Störungsmodell in hi_class mit Prüfung des kinetischen Terms |
+| **8. 100% Offline & Zero-Egress** (`INV-OPEN-08`) | Akademischer Code, uneinheitlich | Akademischer Code, uneinheitlich | Akademischer Code, uneinheitlich | Akademischer Code, uneinheitlich | Die Rechnungen zu 8.5 nutzen lokale Daten. |
 | **9. Maschinenlesbare LLM-Parität** (`INV-LLM-09`) | Nicht vorhanden | Nicht vorhanden | Nicht vorhanden | Nicht vorhanden | **Standardisiertes [`llms.txt`](llms.txt)-Kontextmanifest & 18-Punkte-Doppelnavigation** |
 | **10. Schwachstellen-SLA & Koordinierung** (`INV-SLA-10`) | Informelle akademische Benachrichtigung | Informelle akademische Benachrichtigung | Informelle akademische Benachrichtigung | Informelle akademische Benachrichtigung | **Verbindliche 48h-Reaktions-SLA & 5-Tage-Triage über [`SECURITY.md`](SECURITY.md)** |
 
@@ -186,9 +184,9 @@ Das Modell der Krümmungsrelaxation (CRM) unterscheidet sich grundlegend von Sta
  +------------------------------------------------------------------------------------+
  | Python 3.10-3.13 Numerischer Kosmologie-Kern (NumPy, SciPy, Matplotlib, emcee)     |
  |                                                                                    |
- |  [Horndeski hi_class Patch] ──> [Skalaron-Dynamik-Engine] ──> [BVP-Galaktische RAR]|
- |   α_M(a), α_B(a) C-Engine        Quasistatischer f(R)-Limes   SPARC 171 Galaxien   |
- |   GW170817-konform (α_T = 0)     Krümmungssättigung           Attraktor-Lösung     |
+ |   Störungstest mit hi_class       Skalarfeldgrenze             Rotationskurven     |
+ |   Halbe Braiding-Kopplung         Kanonischer Staub            171 SPARC-Galaxien  |
+ |   Dynamische Entwicklung          Positive Verschiebungsladung Gemeinsame Radien   |
  +-----------------------------+------------------------------------+-----------------+
                                |                                    |
                     (Parameterschätzung)                   (mathematische Beweis-Gates)
@@ -198,7 +196,7 @@ Das Modell der Krümmungsrelaxation (CRM) unterscheidet sich grundlegend von Sta
 ------------------------------------------------------------------  -------------------------------------------------------------
  Kuratierte Beobachtungsdatensätze (Planck / Pantheon+ / SPARC)      Unveränderlicher Forschungsnachweis & Zenodo-Ledger
  +---------------------------------------------------------------+  +-----------------------------------------------------------+
- | Planck 2018 CMB Likelihoods (Δχ² = -3,7 Best-Fit)             |  | Zenodo v7.0/v8.4 Dauerarchivierung (DOI 10.5281/zenodo)   |
+ | Diagonale Planck-Residuen bei hohen Multipolen                 |  | Zenodo-Preprints 8.5 und Vorgänger                        |
  | Pantheon+ Typ-Ia-Supernova-Kovarianzmatrizen                  |  | Zweisprachige LaTeX/PDF-Preprint-Serie (Arbeiten I - VI)  |
  | SPARC Galaktische Rotationskurven (171 Scheibengalaxien)      |  | Level 1 SBOM Text-Begleiter-Manifest (INV-01..10)         |
  +---------------------------------------------------------------+  +-----------------------------------------------------------+
@@ -220,18 +218,18 @@ flowchart TD
     end
 
     subgraph Datasets ["Beobachtungsdatensätze"]
-        D1["Planck 2018 High-l & Low-l TT+TE+EE"]
+        D1["Planck 2018 TT, TE, EE · ℓ ≥ 30"]
         D2["Pantheon+ Supernovae SNe Ia Datensatz"]
         D3["SPARC Galaxien-Rotationskurven & MOND"]
     end
 
     subgraph Verification ["Deterministischer Gatekeeper (INV-GATE-05)"]
-        V1["154 Vertrags- & Beweistests (100% bestanden)"]
+        V1["Dateiprüfsummen und numerische Tests"]
         V2["Zero-Egress- & RunAsInvoker-Grenze"]
     end
 
     subgraph Outputs ["Reproduzierbare Artefakte"]
-        O1["Leistungsspektren & Δχ² Best-Fit-Posterior-Plots"]
+        O1["Leistungsspektren und diagonale Residuen"]
         O2["Zweisprachige Manuskript-Serie (EN & DE PDFs)"]
         O3["Zenodo Archivierungs-Datensätze (DOI 10.5281/zenodo.18728935)"]
     end
@@ -258,15 +256,15 @@ sequenceDiagram
     participant Gates as Beweis- & Gatekeeper-Suite
     participant Zenodo as Zenodo Open-Science DOI
 
-    Theorist->>Repo: Definiere Lagrange-Dichte / Krümmungswirkung (crm_fR)
+    Theorist->>Repo: Störungsmodell festlegen (cfm_fR)
     Repo->>Solver: Wende nativen C-Patch an (scripts/patch_cfm.py)
     Data-->>Repo: Stelle Beobachtungsdaten bereit (CMB/SN/SPARC)
     Note over Repo,Sampler: Zero-Egress Offline-Grenze (INV-ZERO-02) & RunAsInvoker unprivilegierte Ausführung (INV-USER-03)
     Repo->>Sampler: Führe Parameterschätzung & MCMC-Sampling aus
-    Sampler-->>Repo: Generiere Posterior-Ketten & Delta chi2 (-3,7 bei CMB)
+    Sampler-->>Repo: Diagonale Summen und Solver-Ergebnisse vergleichen
     Repo->>Gates: Führe deterministische Beweis-Gates & Vertragstests aus (pytest)
-    Note over Gates,Theorist: Deterministische Beweis-Gates (INV-GATE-05) & 154 Tests bestanden (100% grün)
-    Gates-->>Theorist: 100% grünes Verifikationszertifikat & LaTeX-Preprints
+    Note over Gates,Theorist: Dateiidentität und Annahmen prüfen (INV-GATE-05)
+    Gates-->>Theorist: Diagnose, offene Grenzen und Preprints
     Theorist->>Zenodo: Permanente Archivierung und Registrierung (Concept-DOI 10.5281/zenodo.18728935)
 ```
 
@@ -279,7 +277,7 @@ Jedes Release von `crm-cosmology` erzwingt zehn verbindliche Forschungs- und Sic
 
 | Invarianten-ID | Titel | Operativer Vertrag & Verifikation |
 |---|---|---|
-| `INV-DET-01` | Deterministische numerische Verifikation | Alle MCMC-Seeds, ODE-Toleranzen und Beweisskripte liefern deterministische Ergebnisse passend zu den Zertifikaten. |
+| `INV-DET-01` | Deterministische numerische Verifikation | Feste Punkte vor dem Nachfit vergleichen. Zufallsstarts und Toleranzen angeben. Optimierung und Lösungswege können sich je nach Umgebung unterscheiden. |
 | `INV-ZERO-02` | 100% Offline & Zero-Egress Privatsphäre | Null ausgehende Netzwerkaufrufe, null Telemetrie und null Cloud-Abhängigkeiten bei allen Berechnungen. |
 | `INV-USER-03` | Unprivilegierte Ausführung / RunAsInvoker | Sämtliche Skripte und Testsuiten laufen ohne Root- oder Administratorrechte im Benutzerraum. |
 | `INV-DATA-04` | Nicht-Kontaminationsgrenze für Evidenzdaten | Externe Rohdatensätze (`data/raw/`) bleiben isoliert und git-ignoriert; Arbeitsbäume bleiben sauber und reproduzierbar. |
@@ -297,10 +295,10 @@ Jedes Release von `crm-cosmology` erzwingt zehn verbindliche Forschungs- und Sic
 
 | Arbeit | Englisches Manuskript | Deutsches Manuskript | Thema & Umfang |
 |---|---|---|---|
-| **Arbeit I** | [`papers/Paper1_EN.tex`](papers/Paper1_EN.tex) | [`papers/Paper1_DE.tex`](papers/Paper1_DE.tex) | Spieltheoretische Kosmologie, CRM-Krümmungsrelaxation, Pantheon+ Validierung |
-| **Arbeit II** | [`papers/Paper2_EN.tex`](papers/Paper2_EN.tex) | [`papers/Paper2_DE.tex`](papers/Paper2_DE.tex) | MOND-Vereinheitlichung, keine Teilchen-Dunkle-Materie (Baryonen plus geometrischer $a^{-\beta}$-Term), laufende Planck-Massen-Kopplung |
-| **Arbeit III** | [`papers/Paper3_EN.tex`](papers/Paper3_EN.tex) | [`papers/Paper3_DE.tex`](papers/Paper3_DE.tex) | Lagrange-Fundierung ($R + \gamma R^2$), Skalaron-Dynamik, prüfbare Vorhersagen |
-| **Arbeit IV** | [`papers/Paper4_EN.tex`](papers/Paper4_EN.tex) | [`papers/Paper4_DE.tex`](papers/Paper4_DE.tex) | Galaktisches MOND aus Krümmungssättigung, SPARC-Rotationskurvenanalyse (Entwurf) |
+| **Arbeit I** | [`papers/Paper1_EN.tex`](papers/Paper1_EN.tex) · [PDF](papers/Paper1_EN.pdf) | [`papers/Paper1_DE.tex`](papers/Paper1_DE.tex) · [PDF](papers/Paper1_DE.pdf) | Distanzintegral, Stichprobe, Pantheon+, DESI und QCD-Vergleich |
+| **Arbeit II** | [`papers/Paper2_EN.tex`](papers/Paper2_EN.tex) · [PDF](papers/Paper2_EN.pdf) | [`papers/Paper2_DE.tex`](papers/Paper2_DE.tex) · [PDF](papers/Paper2_DE.pdf) | Konstantes und laufendes Potenzgesetz, Baryonenlast und komprimierte CMB-Werte |
+| **Arbeit III** | [`papers/Paper3_EN.tex`](papers/Paper3_EN.tex) · [PDF](papers/Paper3_EN.pdf) | [`papers/Paper3_DE.tex`](papers/Paper3_DE.tex) · [PDF](papers/Paper3_DE.pdf) | Staubgrenze, Skalarpotential und Vergleich der Störungsrechnungen |
+| **Arbeit IV** | [`papers/Paper4_EN.tex`](papers/Paper4_EN.tex) · [PDF](papers/Paper4_EN.pdf) | [`papers/Paper4_DE.tex`](papers/Paper4_DE.tex) · [PDF](papers/Paper4_DE.pdf) | Ladung, Vektorwirkung, stationäre Lösungen und SPARC auf gemeinsamen Radien |
 
 ---
 
@@ -358,7 +356,11 @@ Arbeit V beweist, dass die Axiome A--D zusammen mit der signierten inneren Kompo
 <a id="sec-10"></a><a id="mcmc-data-reproduction--datasets"></a><a id="10-mcmc-data-reproduction--datasets"></a><a id="mcmc-datenreproduktion--datensaetze"></a><a id="10-mcmc-datenreproduktion--datensaetze"></a>
 ## 10. MCMC-Datenreproduktion & Datensätze
 
-### 1. Installation
+### Korrigierte Ergebnisse nachrechnen
+
+Die [Anleitung zu Ausgabe 8.5](scripts/validation/crm85/README_de.md) beschreibt den Ablauf in einem neuen Verzeichnis. Zuerst die Eingaben gegen `data_sources.json` prüfen, dann `quick_check.py` ausführen. Die beiden Supernova-Korrekturen betreffen Distanzen und Parameterschätzung. Ältere Skripte und Grafiken bleiben zum Vergleich verfügbar. Die Nummerierung ihrer Ordner stammt aus einer früheren Gliederung.
+
+### Historische Umgebung
 
 ```bash
 # Repository klonen
@@ -369,53 +371,23 @@ cd crm-cosmology
 pip install -r requirements.txt
 ```
 
-### 2. Arbeit I: CMB-Leistungsspektren & MCMC
+### Archivierte Vergleiche
 
-```bash
-python scripts/paper1/run_full_mcmc.py            # Vollständiger MCMC-Lauf (5 Parameter)
-python scripts/paper1/analyze_mcmc_results.py     # Posterior-Verteilungs-Analyse
-python scripts/paper1/compute_TT_TE_EE.py         # Planck TT+TE+EE chi2 Berechnung
-python scripts/paper1/compute_fsigma8.py          # Wachstumsrate f*sigma8
-python scripts/paper1/full_cl_comparison.py       # Cl-Spektren-Vergleich cfm_fR vs LCDM
-```
-
-### 3. Arbeit II: Modellvergleich & Grid-Scans
-
-```bash
-python scripts/paper2/compare_models.py           # LCDM vs konstante Alphas vs cfm_fR
-python scripts/paper2/plot_contour.py             # 2D chi2 Kontur-Scan
-python scripts/paper2/plot_tradeoff.py            # chi2-sigma8 Abwägungs-Analyse
-```
-
-### 4. Arbeit III: Pantheon+ & MOND
-
-```bash
-python scripts/paper3/cfm_pantheonplus_test.py    # CFM vs LCDM auf Pantheon+-Daten
-python scripts/paper3/cfm_baryon_only_test.py     # Baryon-only Universumssimulation
-python scripts/paper3/cfm_mond_mcmc.py            # MCMC für CFM+MOND Erweiterung
-```
-
-### 5. Arbeit IV: SPARC-Rotationskurven
-
-```bash
-python scripts/paper4/sparc_full_analysis.py      # Vollständige SPARC 171 Galaxien RAR-Analyse
-python scripts/paper4/multi_galaxy_bvp.py         # Multi-Massen BVP MOND-Attraktor
-python scripts/paper4/rotation_curves_bessel.py   # Bessel-Rotationskurven
-```
+Die älteren Verfahren in `scripts/paper1/` bis `scripts/paper4/` dokumentieren den früheren Stand. Für die Abstandssumme mit zusätzlichem Endpunkt, das Stichprobenbeispiel mit festem Übergangszeitpunkt und die wechselnden Radien gelten die Einschränkungen in den Arbeiten. Für neue Analysen dienen die Skripte zu 8.5.
 
 ---
 
 <a id="sec-11"></a><a id="hi_class-patch-documentation"></a><a id="11-hi_class-patch-documentation"></a><a id="hi_class-patch-dokumentation"></a><a id="11-hi_class-patch-dokumentation"></a>
 ## 11. hi_class Patch-Dokumentation
 
-Das Skript `scripts/patch_cfm.py` modifiziert den Boltzmann-Code [hi_class](https://github.com/miguelzuma/hi_class_public) für das native `crm_fR`-Gravitationsmodell:
+Das historische Skript `scripts/patch_cfm.py` ergänzt [hi_class](https://github.com/miguelzuma/hi_class_public) um das Störungsmodell `cfm_fR`. Die Eingabeamplitude ist u. Implementiert sind α_M(a) = u n aⁿ/(1 + u aⁿ) und α_B = −α_M/2. Für metrisches f(R) gilt in dieser Konvention α_B = −α_M. Arbeit III erklärt die Bedeutung dieses Unterschieds und die getrennte Prüfung der Kinetizität.
 
 | # | Modifizierte Datei | Ort | Funktionale Änderung |
 |---|---|---|---|
 | 0 | `include/background.h` | `gravity_model` Enum | Fügt `cfm_fR` zur Aufzählung der Gravitationsmodelle hinzu |
 | 1 | `gravity_models_smg.c` | `gravity_models_init()` | Registriert `cfm_fR` als neues Gravitationsmodell mit 3 Parametern |
-| 2 | `gravity_models_smg.c` | `gravity_functions_smg()` | Berechnet $\alpha_M(a)$ und $\alpha_B(a)$ aus $(\alpha_{M,0}, n_{\text{exp}}, M_{*,\text{init}}^2)$ |
-| 3 | `gravity_models_smg.c` | `gravity_print_stdout_smg()` | Ergänzt Konsolenausgaben für `cfm_fR`-Parameterwerte |
+| 2 | `gravity_models_smg.c` | `gravity_functions_smg()` | Berechnet die phänomenologischen Kopplungsfunktionen für die angegebene Amplitude und den Exponenten |
+| 3 | `gravity_models_smg.c` | `gravity_print_stdout_smg()` | Gibt die Parameter lokal aus |
 | 4 | `gravity_models_smg.c` | Fehler-Dispatch | Fügt `cfm_fR` zur Liste anerkannter Modelle hinzu |
 
 ---
@@ -494,6 +466,7 @@ crm-cosmology/
   papers/                      # Kernarbeiten I-IV (LaTeX + PDF, EN + DE)
     extensions/                # Erweiterungsarbeiten V-VI (LaTeX + PDF, EN + DE)
   scripts/                     # Kosmologische Simulations- & Analyseskripte
+    validation/crm85/          # Nachrechnungen und Prüfungen zu 8.5
     paper1/                    # Arbeit I: CMB, MCMC-Analyse
     paper2/                    # Arbeit II: Modellvergleich, Kontur-Plots
     paper3/                    # Arbeit III: Pantheon+, MOND, Skalaron
@@ -502,7 +475,7 @@ crm-cosmology/
   results/                     # Generierte Resultate, Tabellen und Zertifikate
   figures/                     # Hochauflösende wissenschaftliche Abbildungen
   research/                    # Forschungsaudits & Arbeitsnotizen
-  tests/                       # Automatisierte Testsuite (153 Tests, 100% grün)
+  tests/                       # Integritäts- und Regressionstests
 ```
 
 ---
@@ -513,7 +486,7 @@ crm-cosmology/
 Führen Sie die gesamte Verifikations- und Vertragstestsuite aus mit:
 
 ```bash
-# Alle Tests ausführen (153 Tests erfolgreich, 100% grün)
+# Prüfungen des Repositorys ausführen
 pytest -ra -v
 
 # Code-Stil- und Hygiene-Check

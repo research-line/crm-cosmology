@@ -1,18 +1,18 @@
 cff-version: 1.2.0
-message: "If you use this research code or paper series, please cite the Zenodo record and include the accessed commit."
+message: "This citation identifies the archived paper series. For the software also give the commit used and the package version in pyproject.toml."
 type: software
 title: "The Curvature Relaxation Model: A Four-Paper Program for Geometric Cosmology Without the Dark Sector"
 authors:
   - family-names: Geiger
     given-names: Lukas
     orcid: "https://orcid.org/0009-0005-7296-1534"
-version: "8.4"
-date-released: "2026-08-15"
+version: "8.5"
+date-released: "2026-12-13"
 license: CC-BY-4.0
-doi: 10.5281/zenodo.21946248
+doi: 10.5281/zenodo.25166700
 url: "https://github.com/research-line/crm-cosmology"
 repository-code: "https://github.com/research-line/crm-cosmology"
-abstract: "Research code, papers, result tables, and figures for the Curvature Relaxation Model (CRM), a preprint-stage modified-gravity cosmology program."
+abstract: "Four bilingual research preprints on curvature relaxation, corrected distance fits, scalar-field bounds and tests of galactic dynamics. The dark-sector replacement is an open hypothesis."
 keywords:
   - cosmology
   - modified-gravity
@@ -21,4 +21,6 @@ keywords:
   - CMB
   - Pantheon+
   - SPARC
+  - DESI
+  - dark energy
   - research-code

@@ -1,11 +1,11 @@
-## Last-checked: 2026-10-30
+## Last-checked: 2026-12-13
 
 # Curvature Relaxation Model (CRM)
 
 Canonical repository: https://github.com/research-line/crm-cosmology
 Primary DOI concept: https://doi.org/10.5281/zenodo.18728935
-Latest published Zenodo v8.4 record: https://doi.org/10.5281/zenodo.21946248
-Local release status: v1.3.2; 100% test suite passing green (154 contract & scientific gate tests); bilingual preprint and research repository.
+Latest published Zenodo v8.5 record: https://doi.org/10.5281/zenodo.25166700
+Local release status: v1.3.2 (software). The four core preprints use a separate version number, 8.5.
 License: Creative Commons Attribution 4.0 International (CC BY 4.0)
 
 ## Canonical Links
@@ -24,50 +24,50 @@ License: Creative Commons Attribution 4.0 International (CC BY 4.0)
 
 ## Summary
 
-CRM is an open-science geometric cosmology and modified-gravity research program. It studies curvature relaxation, scalaron dynamics, f(R)/Horndeski-style perturbation modeling, and a MOND-oriented vector sector as unified alternatives to separate dark-sector components (dark matter and dark energy).
+The Curvature Relaxation Model asks whether a saturating contribution can explain cosmological distances and help account for galaxy dynamics. The combined physical theory is open. The 8.5 analysis corrects the luminosity distance integral and a rank-deficient ensemble initialization. In 1,590 Pantheon+ light curves CRM gives a nominal AIC difference of +0.21 against flat LCDM. With 13 DESI DR2 measurements the difference is -2.07. The exploratory mixture with a QCD-inspired term has +2.14 against CRM in the same joint comparison. Boundary solutions require caution.
 
 The repository includes:
 - English and German LaTeX/PDF papers for CRM Papers I-VI.
 - Extension papers on non-linear saturation dynamics, smooth collar classifications, and quantum quadratic gravity (QG-CRM).
-- Turnkey patch for hi_class (Horndeski in CLASS) implementing native crm_fR modified gravity.
-- Python scripts and MCMC pipelines for Planck 2018 CMB, Pantheon+ SN Ia, and SPARC galaxy rotation curves (171 galaxies).
-- Comprehensive test suite certifying mathematical proof gates, numerical tolerances, and repository policy invariants.
+- A historical hi_class proxy called cfm_fR, using half the metric f(R) braiding relation in the conventions of Paper III.
+- Code for distance fits, diagnostic high-multipole CMB residuals and SPARC rotation curves with fixed masks.
+- An offline verification package and edition-specific tests for the PDFs and sources.
 
 ## Interfaces & Reproduction Workflows
 
 - Run full test suite: `pytest -ra -v`
-- Run MCMC Planck analysis: `python scripts/paper1/run_planck_mcmc.py`
-- Run Pantheon+ supernova fit: `python scripts/paper2/run_pantheon_fit.py`
-- Run SPARC galaxy rotation curve analysis: `python scripts/paper4/sparc_full_analysis.py`
-- Patch hi_class solver: `python scripts/patch_cfm.py`
+- Read scripts/validation/crm85/README.md and prepare the local data listed in data_sources.json.
+- From a copy of that directory, run `python quick_check.py` to evaluate the archived distance fit points.
+- Run the refits and the SPARC, scalar and CMB branches separately as described in the guide.
+- Use `scripts/patch_cfm.py` only in a clean source copy at the documented hi_class revision.
 
 ## Safety & Governance Invariants
 
-- **INV-DET-01 (Deterministic Numerical Verification)**: Reproducible MCMC seeds, ODE tolerances, and test certificates.
-- **INV-ZERO-02 (100% Offline & Zero-Egress Privacy)**: Zero outbound network calls or external telemetry.
+- **INV-DET-01 (Numerical verification)**: Check input hashes and fixed-point tolerances before starting a refit.
+- **INV-ZERO-02 (Offline computation)**: Obtain public data separately. Analysis scripts read local inputs.
 - **INV-USER-03 (Unprivileged RunAsInvoker Execution)**: Operates without administrative or root privileges.
-- **INV-DATA-04 (Curated Evidence Non-Pollution)**: External raw datasets isolated in `data/raw/` and gitignored.
+- **INV-DATA-04 (Data provenance)**: Keep raw inputs and generated outputs outside the repository.
 - **INV-GATE-05 (Fail-Closed Gate Architecture)**: D' candidate gates and mathematical proofs fail closed on uncertainty.
 - **INV-ARCH-06 (Bilingual Paper Series & Zenodo Archival)**: LaTeX and PDF preprints in English and German tied to Zenodo DOIs.
-- **INV-PLAT-07 (Cross-Platform Parity)**: Validated on Windows, Linux (Ubuntu/WSL), and macOS.
-- **INV-OPEN-08 (Open-Science CC-BY-4.0 & MIT Licensing)**: Permissive scholarly reuse and code redistribution.
+- **INV-PLAT-07 (Portability)**: Solver builds require a separate native toolchain. See the reproduction guide.
+- **INV-OPEN-08 (Open science)**: CC BY 4.0 applies to the repository. External software and data retain their own terms.
 - **INV-LLM-09 (Machine-Readable LLM Parity)**: Structured manifest via llms.txt and 18-point navigation anchors.
 - **INV-SLA-10 (48-Hour Security Response & 5-Day Triage SLA)**: Coordinated vulnerability management.
 
 ## Recommended Reading Order
 
 1. `README.md` / `README_de.md` for repository orientation, architecture diagrams, and headline scientific results.
-2. `MARKETING-LOG.txt` for competitive model comparison, search phrases, and persona mappings.
-3. `MCMC_SETUP_GUIDE.md` for instructions on configuring and running MCMC runs.
-4. `papers/Paper1_EN.tex` through `papers/Paper6_EN.tex` for the comprehensive paper series.
+2. `scripts/validation/crm85/README.md` for input files, units and calculations.
+3. `papers/Paper1_EN.pdf` through `papers/Paper4_EN.pdf` or the corresponding German PDFs.
+4. `papers/extensions/` for the separately versioned Papers V and VI. Consult each linked Zenodo record for its own revision.
 
 ## Important Cautions
 
 - Treat the work as preprint-stage research, not as established consensus cosmology.
 - Preserve the distinction between reported numerical results and independently validated findings.
 - Several open limitations are documented in the paper series and noted in open GitHub issues.
-- Do not describe Paper IV or the MOND/vector-sector components as fully settled; open SPARC, a0, ghost/stability, and circularity concerns remain under investigation.
-- When citing this repository, cite the Zenodo DOI and include the accessed commit or version where possible.
+- The constant-power fit permits beta = 3. Paper III uses a diagonal CMB statistic on a background with cold dark matter. Paper IV tests an empirical rotation law and leaves a common action-level fit open.
+- The older scripts in scripts/paper3/ reproduce historical methods with known limitations. For corrected fits use scripts/validation/crm85/ and cite the archived paper DOI alongside the software commit.
 
 ## Target Audience
 

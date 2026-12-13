@@ -1,0 +1,20 @@
+{
+  "Rotmod_LTG.zip": {
+    "url": "https://zenodo.org/records/16284118/files/Rotmod_LTG.zip?download=1",
+    "md5": "e4c8b92766026770ed35e5889064e12b",
+    "sha256": "0a80cc90714828cc28b7dd57923576714d209f2490328c087c4a4ad607faf588",
+    "bytes": 110737
+  },
+  "SPARC_Lelli2016c.mrt": {
+    "url": "https://zenodo.org/api/records/16284118/files/SPARC_Lelli2016c.mrt/content",
+    "md5": "6181df386bfc05868a3700c196e800da",
+    "sha256": "5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243",
+    "bytes": 28259
+  },
+  "MassModels_Lelli2016c.mrt": {
+    "url": "https://zenodo.org/api/records/16284118/files/MassModels_Lelli2016c.mrt/content",
+    "md5": "fe6188538c3f5504f70f486ff6b4d29c",
+    "sha256": "9108994b12cc401b94a1768beca61c53ec354779385c9c9cc571049f3043244c",
+    "bytes": 269518
+  }
+}

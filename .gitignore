@@ -173,6 +173,13 @@ papers/Paper4_DE_part*.txt
 **/BEWEISNOTIZ.md
 **/BEWEISNOTIZ_*.md
 **/BEWEISNOTIZEN/
+**/GLOSSAR.md
+**/GLOSSAR_*.md
+**/AEQUIVALENZ-REGISTER.md
+**/AEQUIVALENZ-REGISTER_*.md
+**/NO-GO-REGISTER.md
+**/NO-GO-REGISTER_*.md
+**/UMFORMUNGS-REGISTER*.md
 **/_proof-notes/
 **/proof-notes/
 **/proof_notes/
@@ -285,3 +292,30 @@ wheelhouse/
 *.swp
 *.swo
 *~
+
+# Internal working material and locally assembled reading copies
+**/_claims/
+**/_hypothesen-checks/
+**/.inventur-scratch/
+/papers/*_kombi.pdf
+
+# Research working files and raw inputs stay outside the release.
+**/_recovered/
+**/ZENODO_*METADATA*.md
+**/ZENODO_DESCRIPTION_BASE.json
+**/CRM_85_CHANGES.md
+/scripts/validation/crm85/*.cov
+/scripts/validation/crm85/*.txt
+/scripts/validation/crm85/*.dat
+/scripts/validation/crm85/*.zip
+/scripts/validation/crm85/*.mrt
+/scripts/validation/crm85/cfm85_*/
+/scripts/validation/crm85/*.json
+!/scripts/validation/crm85/inputs.json
+!/scripts/validation/crm85/data_sources.json
+!/scripts/validation/crm85/planck85.json
+!/scripts/validation/crm85/sparc85files.json
+!/scripts/validation/crm85/joint_bao_full.json
+!/scripts/validation/crm85/joint_bao_suppr.json
+!/scripts/validation/crm85/papers.json
+!/scripts/validation/crm85/reference.json
