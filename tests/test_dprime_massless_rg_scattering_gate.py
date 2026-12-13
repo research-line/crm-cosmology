@@ -1,3 +1,4 @@
+import cmath
 import json
 import math
 import subprocess
@@ -129,3 +130,32 @@ def test_note_readme_and_bilingual_manuscripts_freeze_the_category_boundary():
         assert "FendleySaleurZamolodchikov1993" in text
         assert r"S_{RL}(\theta)&=-\tanh" in text
         assert "Yang--Baxter" in text
+
+
+def test_real_rapidity_evaluation_agrees_with_analytic_amplitude():
+    for theta in (-25.0, -20.0, -19.999, -5.0, -0.5, 0.0, 0.5, 5.0, 19.999, 20.0, 25.0):
+        expected = -cmath.tanh(theta / 2 - 0.25j * math.pi)
+        assert abs(massless_rl_amplitude(theta) - expected) < 1e-15
+
+
+def test_amplitude_has_finite_large_rapidity_limits():
+    assert massless_rl_amplitude(-1000.0) == 1
+    assert massless_rl_amplitude(1000.0) == -1
+
+
+def test_complex_rapidity_preserves_analytic_continuation():
+    for theta in (0.5 + 0j, 0.5 + 0.2j, -1.5j):
+        assert massless_rl_amplitude(theta) == -cmath.tanh(theta / 2 - 0.25j * math.pi)
+
+
+def test_sech_tail_stays_resolved_when_cosh_overflows():
+    from decimal import Decimal
+
+    for t in (20.0, 25.0, 710.5, 720.0, 740.0, 744.0, 745.25):
+        for theta in (-t, t):
+            z = massless_rl_amplitude(theta)
+            assert z.imag > 0
+            tail = Decimal(-t).exp()
+            expected = float(2 * tail / (1 + tail * tail))
+            assert abs(z.imag - expected) <= 3 * math.ulp(z.imag)
+            assert z.real == -math.tanh(theta)

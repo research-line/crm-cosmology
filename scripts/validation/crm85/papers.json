@@ -1,0 +1,64 @@
+{
+  "version": "8.5",
+  "doi": "10.5281/zenodo.25166700",
+  "concept": "10.5281/zenodo.18728935",
+  "date": "2026-12-13",
+  "files": {
+    "Paper1_EN": {
+      "pages": 11,
+      "bytes": 567467,
+      "citations": 40,
+      "pdf_sha256": "8435d5ad503ff5cfb509fb357794d398e615f0a56f8d67339380695e4d8aa18a",
+      "tex_sha256": "5b48a5a5af2d7ee4dec75063f55a6fb88fda26fb103389653486ba76d0968958"
+    },
+    "Paper1_DE": {
+      "pages": 11,
+      "bytes": 624062,
+      "citations": 40,
+      "pdf_sha256": "5fe68bdb9bfd151ce42dab8fbde1c86a77c1cb4258a66209ad6abfb7d811cda2",
+      "tex_sha256": "3a8f174a8a4a9950aeb4aad1bfa40991c978147f098617538eb7dcf7e402fcf3"
+    },
+    "Paper2_EN": {
+      "pages": 10,
+      "bytes": 598895,
+      "citations": 31,
+      "pdf_sha256": "0b1cd1d4fe2e09858087f5634a790e5a7c6fd93b8c4fbcf5beba14080119a262",
+      "tex_sha256": "d250c87a4eba9b608356226be3c64e42d08393afaef8a4826d00d906a9b626cd"
+    },
+    "Paper2_DE": {
+      "pages": 11,
+      "bytes": 619247,
+      "citations": 31,
+      "pdf_sha256": "81abdd8329eaed231a0f983633352e21450c97068052240086562623c4f9b09f",
+      "tex_sha256": "db7a6f0024245eea03da28e2b7e4dd8ea4a725d7c4dabcacaa574b3bf7a3521a"
+    },
+    "Paper3_EN": {
+      "pages": 13,
+      "bytes": 686393,
+      "citations": 40,
+      "pdf_sha256": "90f8f5108888d729a12c407b5c3407368442e3e097e5f5d479d0c812328b308d",
+      "tex_sha256": "786378baf3490ff31737b8b3cb5881ae3aa10a83106a03ac59e6cb609e64cf5f"
+    },
+    "Paper3_DE": {
+      "pages": 14,
+      "bytes": 707576,
+      "citations": 40,
+      "pdf_sha256": "750d8ea58a5c8c2bc012513ffd68eb07a3e87f930d60826ac4da9417baca85fb",
+      "tex_sha256": "c3f86941d0aee1b11fed4a672b579154fcbcab3a8594264e93944173c546b7be"
+    },
+    "Paper4_EN": {
+      "pages": 11,
+      "bytes": 555745,
+      "citations": 21,
+      "pdf_sha256": "402ad3049f9178d44757386a0d4c38cb46e78353ba3a0e2bb3cea592435561cf",
+      "tex_sha256": "9055e357518a19b1ebebf75c869351d7febffc5f84fe1afcb6b8cb1f6bff62b0"
+    },
+    "Paper4_DE": {
+      "pages": 12,
+      "bytes": 571295,
+      "citations": 21,
+      "pdf_sha256": "4861656f7d9955dc61a90496ce6363a7b8d122d60e27e53358fab53fa29cde04",
+      "tex_sha256": "49c7cc02d568e93ea257a9f2cdd1d617e39be8e5f4ffd78b589cfbf0245d848a"
+    }
+  }
+}

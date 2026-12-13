@@ -1,3 +1,6 @@
 *.sh text eol=lf
 *.pdf binary
 *.png binary
+/papers/Paper[1-4]_??.tex text eol=lf
+/scripts/validation/crm85/*.py text eol=lf
+/scripts/validation/crm85/*.json text eol=lf

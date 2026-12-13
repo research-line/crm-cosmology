@@ -1,4 +1,9 @@
-\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib]{revtex4-2}
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,10pt,floatfix,showkeys]{revtex4-2}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode.tex}
+\pdfgentounicode=1
 
 % MiKTeX REVTeX 4.2 needs explicit package loading
 \usepackage{amsmath}
@@ -16,42 +21,46 @@
 \newtheorem{definition}{Definition}
 \newtheorem{proposition}{Proposition}
 
+\usepackage{microtype}
+\usepackage{xurl}
+\definecolor{CRMink}{HTML}{183D5B}
+\definecolor{CRMteal}{HTML}{006462}
 \usepackage{hyperref}
 \hypersetup{
     pdftitle={Game-Theoretic Cosmology and the Curvature Relaxation Model},
     pdfauthor={Lukas Geiger},
     colorlinks=true,
-    linkcolor=black,
-    urlcolor=blue,
-    citecolor=black
+    linkcolor=CRMink,
+    urlcolor=CRMteal,
+    citecolor=CRMteal
 }
 
+\hypersetup{pdflang={en-GB},pdfdisplaydoctitle=true,
+  pdfsubject={Cosmology, Paper I in the CRM series},
+  pdfkeywords={game theory, Nash equilibrium, cosmology, dark energy, curvature return potential, Curvature Relaxation Model, Friedmann equation, Finsler gravity, accelerated expansion, equation of state}}
+\setlength{\emergencystretch}{1.2em}
 \begin{document}
 
 % ===================================================================
 % TITLE PAGE
 % ===================================================================
 
-\title{Game-Theoretic Cosmology and the Curvature Relaxation Model: A Nash Equilibrium Framework for Cosmic Acceleration}
+\title{Game-Theoretic Cosmology and the Curvature Relaxation Model}
 
-\author{L. Geiger}
-\email{https://orcid.org/0009-0005-7296-1534}
+\author{Lukas Geiger}
+\homepage{https://orcid.org/0009-0005-7296-1534}
+
 \affiliation{Independent Researcher, Bernau, Germany}
 
-\date{\today}
+\date[]{Paper~I in the CRM series \enspace $\cdot$ \enspace December 2026}
 
 \begin{abstract}
-We develop a game-theoretic framework for cosmology in which spacetime evolution is modeled as a Nash equilibrium between a metastable quantum vacuum (null space) and a spacetime bubble. The central result is the \textit{Curvature Relaxation Model} (CRM), which explains accelerated expansion not through dark energy but through a diminishing curvature return potential $\Omega_\Phi(a) = \Phi_0 \cdot \tanh(k(a - a_{\mathrm{trans}}))$ -- a geometric ``memory'' of the Big Bang energy concentration. Tested against 1,590 Pantheon+ SN~Ia data points \cite{Scolnic2022} with both diagonal and full covariance errors, the CRM yields $\Delta\chi^2 = -12.2$ ($-11.2$) and $\Delta\mathrm{AIC} = -8.2$ ($-7.2$) relative to $\Lambda$CDM; the 5-fold cross-validation mean is slightly lower for CRM but, without fold-level variance estimates, should be treated as comparable rather than decisive. MCMC analysis gives $\Omega_m = 0.368 \pm 0.024$; four alternative saturation functions yield comparable results, confirming robustness. The phenomenological Pantheon+ fit produces a phantom-like effective diagnostic, $w_{\mathrm{eff}}(z)<-1$, but current DESI DR2 constraints favor $w_0>-1$, $w_a<0$ in the relevant $w_0w_a$CDM combinations \cite{DESI2025}; persistent phantomness is therefore treated as a tension to be resolved, not as a fundamental CRM prediction. The more robust late-time signature is a later acceleration onset ($z_{\mathrm{acc}} = 0.52$ vs.\ $0.84$), testable with Euclid, Roman, and DESI. The later acceleration implies an extended matter-dominated growth phase, naturally explaining the JWST ``Universe Breakers'' at $z > 7$ \cite{Labbe2023} and the El~Gordo anomaly \cite{Asencio2023}. The bounded fitted background approaches a de~Sitter state without a Big Rip; perturbative stability is not established by this saturation argument. The game-theoretic axioms possess an exact thermodynamic equivalence connecting to the Jacobson tradition \cite{Jacobson1995}. Analysis code is publicly available.\footnote{\url{https://github.com/research-line/crm-cosmology}}
+We study a flat late-time expansion model in which a bounded curvature term grows with the scale factor. Game theory motivates the ansatz. Its testable content is a distance--redshift relation. We correct two numerical problems in the earlier analysis, an endpoint error in the distance integral and a rank-deficient ensemble of initial states. For 1\,590 Pantheon+ light curves with the full statistical and systematic covariance, the corrected minimum is $\chi^2=1399.13$ for the Curvature Relaxation Model (CRM) and $1402.92$ for flat $\Lambda$CDM. The nominal Akaike information criterion for CRM exceeds that for flat $\Lambda$CDM by $0.21$. The best-fit sharpness reaches the imposed upper bound. With 13 DESI DR2 baryon acoustic oscillation measurements and a free distance scale, the difference becomes $-2.07$. The fitted onset of acceleration depends on the data. A comparison with a contribution linear in the expansion rate shows that similar distances can conceal different equations of state. These fits constrain the background. They leave the field dynamics and perturbative stability open.
 \end{abstract}
 
 \keywords{game theory, Nash equilibrium, cosmology, dark energy, curvature return potential, Curvature Relaxation Model, Friedmann equation, Finsler gravity, accelerated expansion, equation of state}
 
-\thanks{AI tools (Claude, Anthropic; Copilot, Microsoft/GitHub; Gemini, Google DeepMind) were used for mathematical formalization, code development, and text generation. All physical hypotheses, scientific interpretation, and responsibility for the content lie solely with the author. The analysis code is available at \url{https://github.com/research-line/crm-cosmology}.}
-
-\thanks{Paper~I in the CRM series.}
-
 \maketitle
-
 
 % ===================================================================
 % 1. INTRODUCTION
@@ -59,20 +68,13 @@ We develop a game-theoretic framework for cosmology in which spacetime evolution
 \section{Introduction}
 \label{sec:introduction}
 
-The discovery of the accelerated expansion of the universe through observations of distant Type~Ia supernovae in 1998 by the teams of Perlmutter \cite{Perlmutter1999} and Riess and Schmidt \cite{Riess1998} marks a turning point in modern cosmology. The 2011 Nobel Prize in Physics was awarded for this discovery. The standard model of cosmology, $\Lambda$CDM, explains the acceleration through a cosmological constant~$\Lambda$ comprising approximately 68\% of the energy density of the universe \cite{Planck2020}. Despite its empirical success, $\Lambda$CDM faces profound conceptual problems:
+Type~Ia supernovae supplied early evidence for accelerated expansion~\cite{Riess1998,Perlmutter1999}. The flat $\Lambda$CDM interpretation of Planck observations assigns about $68\%$ of today's energy density to a cosmological constant~\cite{Planck2020}. Why this scale is so small compared with naive vacuum estimates depends on how vacuum contributions and their cancellation are treated~\cite{Weinberg1989}. The comparable matter and vacuum densities today also motivate a search for time dependence. Another motivation is the difference between the local distance-ladder value of $H_0$ near $73$ and the Planck inference near $67.4\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ for flat $\Lambda$CDM~\cite{Riess2022,Planck2020}. The relative distances used here cannot settle this last issue.
 
-\begin{enumerate}
-\item \textbf{The Cosmological Constant Problem:} The observed vacuum energy density is $\sim$60--120 orders of magnitude smaller than theoretical predictions from quantum field theory \cite{Weinberg1989}.
-\item \textbf{The Coincidence Problem:} Why are $\Omega_m$ and $\Omega_\Lambda$ of comparable magnitude precisely in the present epoch?
-\item \textbf{The $H_0$ Tension:} The local measurement of the Hubble parameter ($H_0 \approx 73$\,km/s/Mpc) differs significantly from the CMB-derived value ($H_0 \approx 67.4$\,km/s/Mpc) \cite{Planck2020, Riess2022}.
-\end{enumerate}
+The Dark Energy Spectroscopic Instrument (DESI) measurements \cite{DESI2024,DESI2025} motivate a comparison with evolving dark energy. In fits of $w(a)=w_0+w_a(1-a)$, the inferred preference for evolution depends on which supernova and CMB samples are included. A region with $w_0>-1$ and $w_a<0$ would be difficult to represent by the monotone profile considered here. We therefore also test a background with a time-dependent contribution proportional to $H$.
 
-Recent results from the \textit{Dark Energy Spectroscopic Instrument} (DESI) strengthen doubts about a strictly constant dark energy: the DESI DR1 analysis of baryon acoustic oscillations combined with CMB and supernova data shows a 2.5--3.9$\sigma$ preference for a model with time-dependent equation-of-state parameter $w(z)$ over $\Lambda$CDM \cite{DESI2024}. The subsequent DESI DR2 result \cite{DESI2025} reinforces this finding with higher statistical power: in $w_0w_a$CDM it favors the quadrant $w_0>-1$, $w_a<0$, with supernova-dependent preferences over $\Lambda$CDM ranging from 2.8--4.2$\sigma$. For example, the DESI+CMB+Union3 combination gives $w_0=-0.667\pm0.088$, $w_a=-1.09^{+0.31}_{-0.27}$. This is in potential tension with the phantom-like effective diagnostic of the phenomenological CRM fit ($w_\mathrm{eff} < -1$); see the Limitations discussion (Sec.~\ref{sec:discussion}) for a detailed assessment.
+A Finsler vacuum solution with exponential expansion~\cite{Pfeifer2025} and a statistical model with memory of cosmic histories~\cite{Trivedi2025} provide two distinct examples of mechanisms outside a constant vacuum term. They motivate comparisons, but neither supplies the particular profile used here.
 
-In parallel, theoretical works show that the acceleration could also be explained without dark energy: Pfeifer et al.\ \cite{Pfeifer2025} demonstrate within the framework of Finsler gravity that a generalized spacetime geometry naturally produces exponential expansion in vacuum. Trivedi and Venkatasubramanian \cite{Trivedi2025} show in their \textit{Cosmological Teleodynamics} that the universe operates like a ``giant potential game'' converging toward a continuous Nash equilibrium, where cosmic acceleration emerges as an emergent effect of dynamic memory in a self-gravitating medium.
-
-This paper connects these developments with an independent approach: starting from a game-theoretic model of the interaction between quantum vacuum and spacetime, the \textit{Curvature Relaxation Model} (CRM) is developed, which interprets accelerated expansion as a ``releasing brake'' rather than a ``new drive.''
-
+We study the Curvature Relaxation Model (CRM) as a phenomenological background motivated by a game-theoretic interpretation of vacuum and spacetime. The main empirical question is whether a bounded contribution to $H^2$ can be distinguished from a constant in distance ratios and relative distances. We revisit the \href{https://zenodo.org/records/21946248}{earlier numerical analysis}, showing which conclusions change when its distance calculation and posterior sampling are corrected.
 
 % ===================================================================
 % 2. GAME-THEORETIC FRAMEWORK
@@ -80,7 +82,7 @@ This paper connects these developments with an independent approach: starting fr
 \section{Game-Theoretic Framework: Null Space and Spacetime Bubble}
 \label{sec:gametheory}
 
-\textit{Epistemological status.} The game-theoretic framework developed in this section is a \emph{heuristic-conceptual} interpretive layer in the tradition of Jacobson's thermodynamic derivation of the Einstein equations \cite{Jacobson1995}. It provides physical intuition and motivates the functional form of the CRM, but it is not the operative dynamical framework. The operative dynamics is the Lagrangian formulation $\mathcal{L} = R/(16\pi G) + \gamma R^2 + \frac{1}{2}(\partial\phi)^2 - V_{\mathrm{PT}}(\phi)$ derived in Paper~III \cite{Geiger2026c}, from which all testable predictions follow. The game-theoretic picture should therefore be understood as an \emph{interpretive meta-framework}, not as an alternative fundamental dynamics.
+\textit{Epistemological status.} The game-theoretic framework developed in this section is a \emph{heuristic-conceptual} interpretive layer in the tradition of Jacobson's thermodynamic derivation of the Einstein equations \cite{Jacobson1995}. It provides physical intuition and motivates the functional form of the CRM, but it is not the operative dynamical framework. The intended operative dynamics is the candidate Lagrangian formulation audited in Paper~III \cite{Geiger2026c} (an optional $\gamma R^2$ term and a saturation scalar with a $V_0\tanh^2(\phi/\phi_0)$ plateau; Sec.~\ref{subsec:deductive}); the empirical results of the present paper do not depend on it. The game-theoretic picture should therefore be understood as an \emph{interpretive meta-framework}, not as an alternative fundamental dynamics.
 
 \subsection{Fundamental Assumptions}
 \label{subsec:assumptions}
@@ -88,23 +90,18 @@ This paper connects these developments with an independent approach: starting fr
 The proposed framework rests on the following assumptions:
 
 \begin{enumerate}
-\item There exists a metastable quantum vacuum state (hereafter: \textit{null space}) characterized by quantum fluctuations, with observable vacuum effects such as the Casimir force as the minimal physical analogy \cite{Casimir1948}. \textit{Ontological caveat:} The null space is a \emph{pre-geometric abstraction} -- a boundary condition for the variational problem -- not a concrete physical entity with independent spatiotemporal existence. Multiple UV-completion programs (Loop Quantum Gravity, Causal Set Theory, quantum error correction; see Paper~III \cite{Geiger2026c}, Appendix) are compatible with this abstraction.
-\item An extraordinarily large fluctuation extracts a one-time energy amount~$E_0$ from the null space, creating a concentration gradient.
-\item To encapsulate and controllably neutralize this gradient, spacetime emerges as a dynamic structure -- the \textit{spacetime bubble} (daughter system).
-\item A game-theoretic equilibrium exists between the null space (parent system) and the spacetime bubble.
+\item A hypothetical metastable state, called the \emph{null space} in the original proposal, supplies a boundary condition. The Casimir effect~\cite{Casimir1948} illustrates the relevance of boundary conditions in quantum theory. It provides no evidence for a pre-geometric reservoir.
+\item An initial fluctuation is postulated to create a concentration gradient. No absolute budget of globally conserved energy in an expanding universe is assumed.
+\item We hypothesise that spacetime dynamics relaxes this gradient at a finite rate.
+\item The two roles may be represented by a common-payoff game if suitable strategy sets and a payoff can be specified.
 \end{enumerate}
 
-These assumptions are formalized in the following sections.
+The following formalisation concerns the last assumption.
 
 \subsection{Agents and Objectives}
 \label{subsec:agents}
 
-The system is modeled as a two-player potential game:
-
-\begin{description}
-\item[\textbf{Null Space (Parent System):}] The primary objective is self-protection -- preservation of its structural integrity. It regulates the coupling strength to the spacetime bubble via effective boundary conditions (``gatekeeping''), enforces slow energy dissipation (damping), and forms buffer zones (horizon-like shells).
-\item[\textbf{Spacetime Bubble (Daughter System):}] The primary objective is the controlled return to the null state while simultaneously protecting the parent system. Strategies include cascaded gradient reduction, adiabatic return, and entropy management.
-\end{description}
+As a hypothesis, the parent system represents a preference for a small disturbance of the initial state. The daughter system represents progress towards relaxation. These roles motivate two inputs to a common payoff. They are labels for a mathematical model. We have no observations of independent cosmic decision makers or their choices.
 
 \subsection{Mathematical Formulation as a Potential Game}
 \label{subsec:potentialgame}
@@ -122,48 +119,23 @@ A strategy pair $(s_P^*, s_D^*)$ of null space and spacetime bubble constitutes 
 \Phi(s_P^*, s_D^*) &\geq \Phi(s_P, s_D^*) \quad \forall\, s_P \\
 \Phi(s_P^*, s_D^*) &\geq \Phi(s_P^*, s_D) \quad \forall\, s_D
 \end{align}
-Neither side can improve the overall potential by unilaterally deviating from its strategy without endangering the stability of the system.
+Here we assume a common payoff $\Phi$ and compare only admissible deviations.
 \end{definition}
 
-This is the standard unilateral-deviation criterion introduced by Nash \cite{Nash1950}, used here only as an interpretive two-player potential-game template.
+This is the unilateral-deviation criterion of Nash \cite{Nash1950} for a common-payoff game. It also applies when each player's payoff change under every unilateral move equals the change in $\Phi$. A continuous $\Phi$ on a nonempty compact product of strategy sets attains a maximum. Every such maximum satisfies both inequalities, since unilateral deviations are a subset of all admissible moves. A converse fails even for two binary choices. If $\Phi(0,0)=1$, $\Phi(1,1)=2$ and both off-diagonal entries are zero, both diagonal profiles are equilibria but only $(1,1)$ is a global maximum. These mathematical assumptions specify a conditional example. No cosmic strategy space has been measured.
 
-The central \textbf{conflict} is that excessively rapid reduction of~$G$ (immediate return) endangers $S_{\mathrm{parent}}$, while excessively slow reduction increases entropy and costs within the bubble. The Nash equilibrium therefore enforces a controlled, temporally extended neutralization.
+A trade-off is possible if increasing the return term reduces the structural term. One would have to choose these functions and their common units before the optimum could have physical content. The weights and the gradient symbol $G$ are local to this analogy. Elsewhere $G$ denotes Newton's constant.
 
-
-\subsection{Emergent Laws from the Equilibrium}
+\subsection{Conditions on a physical realization}
 \label{subsec:emergentlaws}
 
-\textit{Caveat on the game-theoretic framework:} The game-theoretic construction presented in Secs.~\ref{subsec:assumptions}--\ref{subsec:thermodynamic} provides \emph{interpretive motivation} for the CRM phenomenology---it does not constitute a formal derivation of the CRM potential $\Omega_\Phi(a)$ from first principles. The functional form $\Omega_\Phi(a) \propto \tanh(k(a - a_\mathrm{trans}))$ was chosen to fit Type~Ia supernova data; the game-theoretic narrative was constructed to make this choice physically intuitive. This is a legitimate methodological approach in phenomenological cosmology, but readers should be aware that the game-theoretic argument does not uniquely determine the CRM functional form. A formal derivation from a quantum gravity or effective field theory action remains outstanding.
+The equilibrium criterion is static. A physical theory would have to provide equations of motion, a conservation law and a causal propagation speed. A decreasing gradient, bounded fluxes and an entropy increase along a trajectory would be additional dynamical properties. None follows from the two unilateral inequalities. In particular, even a monotone decrease of a positive $G$ need not be asymptotic. The simple functions $G(u)=e^{-u}$ and $G(u)=\max(1-u,0)$ reach zero in different senses.
 
-From the game-theoretic equilibrium condition, physical regularities emerge (as heuristic consequences of the Nash equilibrium picture):
+An expanding branch is chosen below. Its future behavior follows from the sign and bounds of $H$, independently of an equilibrium interpretation.
 
-\begin{enumerate}
-\item \textbf{Energy conservation:} Conservative field equations arise as a necessary condition for stable gradient reduction.
-\item \textbf{Causal structure:} Shell formation by the null space enforces a maximum propagation speed for information and energy.
-\item \textbf{Entropic arrow of time:} ``Time'' within the bubble is the order along which the concentration gradient is leveled.
-\item \textbf{Flux limitation:} Maximum fluxes across the shell scale sublinearly with the internal excess, preventing runaway processes.
-\item \textbf{Asymptotic return:} The residual gradient $G \to 0$ approaches zero only asymptotically; there is no catastrophic finale.
-\end{enumerate}
-
-The last property is particularly significant for cosmology: it implies that the expansion of the universe never reverses but proceeds asymptotically -- consistent with observational data.
-
-
-\subsection{Thermodynamic Equivalence}
+\subsection{Limits of the thermodynamic analogy}
 \label{subsec:thermodynamic}
-
-The game-theoretic framework of the preceding sections has a precise equivalence in the language of thermodynamics and variational physics. This connection reflects a deep mathematical isomorphism between game theory and statistical mechanics \cite{Wolpert2006}:
-
-\begin{itemize}
-\item \textbf{Nash equilibrium} $\leftrightarrow$ \textbf{Thermodynamic equilibrium:} The state from which no subsystem can improve its objective unilaterally corresponds to the state of maximum entropy under constraints.
-\item \textbf{Potential function~$\Phi$} $\leftrightarrow$ \textbf{Entropy functional:} The global quantity extremized by the equilibrium strategies is the entropy of the coupled system.
-\item \textbf{Optimal strategy selection} $\leftrightarrow$ \textbf{Principle of least action:} Each agent's strategy corresponds to field equations arising from $\delta S = 0$.
-\item \textbf{Gradient reduction rate} $\leftrightarrow$ \textbf{Maximum Entropy Production Principle (MEPP):} Among all paths consistent with the boundary conditions, the system evolves along the one that maximizes entropy production \cite{Dewar2003}.
-\end{itemize}
-
-This equivalence is grounded in black-hole thermodynamics \cite{Hawking1974} and in a foundational result: Jacobson \cite{Jacobson1995} showed that the Einstein field equations can be derived from the proportionality of entropy and horizon area together with the Clausius relation $\delta Q = T\,dS$, establishing that general relativity itself is a thermodynamic equation of state. Recent work has extended this paradigm to non-Riemannian geometries incorporating torsion and non-metricity~\cite{JacobsonNonRiemannian2026}, suggesting that the thermodynamic route to gravity is more general than the metric framework and may naturally accommodate the additional geometric degrees of freedom (such as the CRM scalaron) as entropy-maximizing channels. If standard gravity follows from thermodynamics, it is natural to expect that \textit{modified} gravity -- here, the curvature relaxation mechanism -- follows from modified thermodynamic boundary conditions, namely the constraint that the parent vacuum (null space) remains structurally stable while entropy production in the daughter system is maximized.
-
-The saturation mechanism of Section~\ref{subsec:saturation} is thus directly interpretable as an approach to thermodynamic equilibrium: the $\tanh$ dynamics describes the entropy production rate of a system with finite capacity that evolves under the joint constraint of the second law and parent-system stability.
-
+Black-hole thermodynamics \cite{Hawking1974} and the local horizon argument of Jacobson \cite{Jacobson1995} motivate questions about entropy and gravity. The counterexample above explains why a unilateral optimum need not maximize an entropy functional, even if the common payoff is chosen to be entropy. The stationarity of an action is another condition. A derivation connecting these principles would require an explicit functional, admissible variations and a law of motion. The saturation law in Sec.~\ref{subsec:saturation} is a separate hypothesis.
 
 % ===================================================================
 % 3. THE CURVATURE RELAXATION MODEL
@@ -174,14 +146,7 @@ The saturation mechanism of Section~\ref{subsec:saturation} is thus directly int
 \subsection{Physical Motivation}
 \label{subsec:motivation}
 
-In the game-theoretic framework of the preceding section, spacetime is interpreted as a ``braking mechanism'' that prevents the immediate return of energy to the null space. The central physical insight is:
-
-\begin{quote}
-\textit{The observed accelerated expansion is not caused by a new form of energy but by a diminishing curvature return potential -- a kind of geometric ``memory'' of the initial energy concentration at the Big Bang.}
-\end{quote}
-
-The analogy is that of a stretched spring: initially, maximum tension (high curvature) produces strong restoring force. Over time, the tension relaxes, the restoring force decreases, and the expansion ``accelerates'' relative to the braked early phase -- like a car whose handbrake is slowly released.
-
+A relaxing degree of freedom can suggest a bounded response. The quantity added to the Friedmann equation below \emph{increases} towards saturation. What decreases is the remaining difference from its limiting value. Acceleration is a statement about $\ddot a$, so it must be calculated from the full expansion rate. This distinction prevents a decreasing mechanical restoring force from being read as a derivation of the observed expansion.
 
 \subsection{Modified Friedmann Equation}
 \label{subsec:friedmann}
@@ -195,13 +160,15 @@ H^2(a) = H_0^2 \left[\Omega_m\,a^{-3} + \Omega_\Lambda\right]
 In the CRM, the cosmological constant is replaced by a time-dependent curvature return potential:
 \begin{equation}
 H^2(a) = H_0^2 \left[\Omega_m\,a^{-3} + \Omega_\Phi(a)\right]
-\label{eq:friedmann_cfm}
+\label{eq:friedmann_crm}
 \end{equation}
+
+\paragraph{Covariant status.} Equation~\eqref{eq:friedmann_crm} prescribes only a homogeneous expansion. Paper~III~\cite{Geiger2026c} tests a canonical scalar and an optional $R^2$ term. Its inverse problem places restrictions on how much ordinary matter can be retained. Paper~IV~\cite{Geiger2026d} analyses a separate vector and scalar proposal. The effective density and pressure below are defined by the expansion and a choice of separately conserved matter. These definitions alone do not specify physical stress perturbations.
 
 The curvature return potential is defined as:
 \begin{equation}
 \Omega_\Phi(a) = \Phi_0 \cdot \frac{\tanh\!\big(k\cdot(a - a_{\mathrm{trans}})\big) + s}{1 + s}
-\label{eq:potential_cfm}
+\label{eq:potential_crm}
 \end{equation}
 where $s = \tanh(k \cdot a_{\mathrm{trans}})$ is a normalization shift ensuring $\Omega_\Phi(0) = 0$, and:
 \begin{itemize}
@@ -215,35 +182,27 @@ The specific parameter values are determined from the fit to the Pantheon+ data 
 \subsection{Dynamic Saturation Mechanism}
 \label{subsec:saturation}
 
-The $\tanh$ parameterization is not an \textit{ad hoc} chosen fitting function but arises as the exact solution of a physically motivated \textbf{dynamic saturation mechanism}. The central assumption is: the spacetime bubble possesses a finite absorption capacity for the curvature return. The return rate is proportional to the remaining capacity:
+Let $t=a_{\rm trans}>0$. Introduce an auxiliary variable $X$ by the initial value problem
 \begin{equation}
-\frac{d\Omega_\Phi}{da} = k \cdot \left[1 - \left(\frac{\Omega_\Phi}{\Phi_0}\right)^{\!2}\right]
-\label{eq:saturation_ode}
+ X'=k(1-X^2),\qquad X(t)=0,\qquad k>0.
+ \label{eq:saturation_ode}
 \end{equation}
-This equation describes a classical saturation process from dynamical systems theory: at small $\Omega_\Phi$, the potential grows nearly linearly (the ``brake'' releases at full rate); at $\Omega_\Phi \to \Phi_0$, saturation occurs (maximum capacity is reached, the brake is fully released). The exact solution of Eq.~\eqref{eq:saturation_ode} is:
+The prime denotes differentiation with respect to $a$. Separation of variables gives
 \begin{equation}
-\Omega_\Phi(a) = \Phi_0 \cdot \tanh\!\big(k\cdot(a - a_{\mathrm{trans}})\big)
+ X(a)=\tanh[k(a-t)],\qquad F(a)=\frac{X(a)+s}{1+s}.
+ \label{eq:saturation_unshifted}
 \end{equation}
-where $a_{\mathrm{trans}}$ represents the integration constant (transition point). The saturation mechanism is ubiquitous in physics and appears in formally identical form in numerous systems:
-\begin{itemize}
-\item Ferromagnetism: spontaneous magnetization $M(T) \sim \tanh(T_C/T)$
-\item BCS superconductivity: energy gap $\Delta(T) \sim \tanh(T_C/T)$
-\item Soliton physics: kink solution $\phi(x) = \phi_0 \tanh(kx)$
-\item Nonlinear optics: saturation absorption $\alpha(I) \propto 1/(1 + I/I_{\mathrm{sat}})$
-\end{itemize}
-All these systems share the property of an ordered transition from one state to another with finite capacity -- \textit{exactly} the behavior that the game-theoretic framework predicts for the Nash equilibrium between null space and spacetime bubble. The $\tanh$ form is thus not postulated but \textit{derived} from the underlying mechanism. \textit{Microscopic realization:} The saturation ODE~\eqref{eq:saturation_ode} is not merely postulated at the phenomenological level but is later shown to emerge microscopically from a P\"oschl-Teller potential in the effective Lagrangian (Paper~III \cite{Geiger2026c}): the $\cosh^{-2}$ potential admits $\tanh$-type kink solutions as universal mean-field dynamics, providing a rigorous field-theoretic foundation for the saturation mechanism.
-
-To verify robustness, four different saturation functions were tested (Section~\ref{subsec:funcforms}). All yield $\Delta\chi^2 \approx -9$ to $-12$ relative to $\Lambda$CDM -- the data ``see'' a saturation process, independent of the exact mathematical formulation.
+Here $s=\tanh(kt)$. The fitted term is $\Omega_\Phi(a)=\Phi_0 F(a)$. The shift enforces $F(0)=0$ and changes the equation for the physical profile.
+\begin{equation}
+ F'=\frac{k}{1+s}\left[1-\big((1+s)F-s\big)^2\right].
+ \label{eq:shifted_profile}
+\end{equation}
+Only $X$ obeys Eq.~\eqref{eq:saturation_ode} in this parametrization. The equation supplies a simple bounded profile. A covariant theory would also have to specify its degrees of freedom and their dynamics. Section~\ref{subsec:funcforms} quantifies the dependence on the profile.
 
 \subsection{Physical Interpretation of the Parameters}
 \label{subsec:interpretation}
 
-\textbf{Early times} ($a \to 0$, $z \to \infty$): $\Omega_\Phi \to 0$. The ``brake'' operates at full strength -- the expansion follows matter dominance as in $\Lambda$CDM. There is no dark component.
-
-\textbf{Transition epoch} ($a \approx a_{\mathrm{trans}}$, $z \approx 1.5$): $\Omega_\Phi$ increases. The ``brake'' begins to release. This occurred approximately 10.3 billion years ago.
-
-\textbf{Today} ($a = 1$, $z = 0$): $\Omega_\Phi \to \Phi_0$. The maximum effect is reached; the potential effectively acts like~$\Lambda$.
-
+For $a\to0$, $\Omega_\Phi$ vanishes. The late-time approximation omits radiation and should not be extrapolated to recombination. The slope $F'$ peaks at $a=t$. Acceleration starts when $\ddot a$ changes sign, a different condition. With $m=\Omega_m$ the flatness constraint gives $\Omega_\Phi(1)=1-m$ and $\Omega_\Phi(\infty)=\Phi_0$. We write $S(a)=F(a)/F(1)$ below.
 
 \subsection{Effective Equation-of-State Parameter}
 \label{subsec:weff}
@@ -254,36 +213,36 @@ w_{\mathrm{eff}}(a) = -1 - \frac{1}{3}\,\frac{d\ln\Omega_\Phi}{d\ln a}
 \label{eq:weff}
 \end{equation}
 
-Its time evolution is presented in Table~\ref{tab:weff}.
+For a separately conserved diagnostic component the logarithmic derivative is well defined at every $a>0$. Using the addition formula for the hyperbolic tangent gives
+\begin{equation}
+ \delta\equiv-(1+w_{\rm eff})
+ =\frac{ak\cosh(kt)}{3\sinh(ka)\cosh[k(a-t)]}>0 .
+ \label{eq:deltaCRM}
+\end{equation}
+The strict sign is imposed by the ansatz. At high sharpness, subtraction from unity can lose all significant digits. We evaluate $\ln\delta$ before computing quantiles. Table~\ref{tab:weff} uses the posterior specified in Sec.~\ref{subsec:mcmc}.
 
-\begin{table}[htbp]
-\centering
-\caption{Time evolution of the effective equation-of-state parameter $w_{\mathrm{eff}}(z)$: $\Lambda$CDM vs.\ CRM. The $1\sigma$ uncertainties are from the MCMC posterior analysis (Section~\ref{subsec:mcmc}).}
+\begin{table}[t]
+\caption{Pointwise posterior quantiles of $\delta$ from Pantheon+. The last column changes only the prior on $k$ to a uniform density in $\ln k$. Intervals for $w_{\rm eff}=-1-\delta$ have reversed endpoints.}
 \label{tab:weff}
-\begin{tabular}{ccccc}
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrrrr@{}}
 \toprule
-$z$ & $w$ ($\Lambda$CDM) & $w$ (CRM) & $1\sigma$ range & $\Delta w$ \\
+$z$ & $P_{16}$ & $P_{50}$ & $P_{84}$ & $P_{50}^{\ln k}$\\
 \midrule
-0.0 & $-1.000$ & $-1.355$ & $[-1.371;\;-1.339]$ & $\mathbf{-0.355}$ \\
-0.3 & $-1.000$ & $-1.433$ & $[-1.645;\;-1.355]$ & $\mathbf{-0.433}$ \\
-0.5 & $-1.000$ & $-1.450$ & $[-1.730;\;-1.358]$ & $\mathbf{-0.450}$ \\
-0.8 & $-1.000$ & $-1.456$ & $[-1.759;\;-1.359]$ & $\mathbf{-0.456}$ \\
-1.0 & $-1.000$ & $-1.454$ & $[-1.749;\;-1.359]$ & $\mathbf{-0.454}$ \\
-1.5 & $-1.000$ & $-1.444$ & $[-1.696;\;-1.357]$ & $\mathbf{-0.444}$ \\
-2.0 & $-1.000$ & $-1.432$ & $[-1.644;\;-1.355]$ & $\mathbf{-0.432}$ \\
+$$0.0$$ & $1.06\cdot10^{-18}$ & $2.69\cdot10^{-12}$ & $9.20\cdot10^{-6}$ & $3.54\cdot10^{-6}$ \\
+$$0.3$$ & $4.22\cdot10^{-11}$ & $3.70\cdot10^{-6}$ & $0.00441$ & $0.00194$ \\
+$$0.5$$ & $4.23\cdot10^{-8}$ & $0.00244$ & $0.111$ & $0.0401$ \\
+$$0.8$$ & $3.96\cdot10^{-5}$ & $0.533$ & $7.64$ & $0.345$ \\
+$$1.0$$ & $9.44\cdot10^{-4}$ & $2.40$ & $12.3$ & $0.556$ \\
+$$1.5$$ & $0.120$ & $5.23$ & $10.9$ & $1.25$ \\
+$$2.0$$ & $0.586$ & $5.21$ & $9.26$ & $1.70$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Within the phenomenological Pantheon+ tanh fit, the effective diagnostic in Table~\ref{tab:weff} is consistently below $w=-1$. This should not be read as a fundamental phantom-field prediction: it is a diagnostic of the fitted ansatz and must be confronted with the DESI DR2 preference for $w_0>-1$, $w_a<0$ and with the Lagrangian formulation of Paper~III. The relevant falsification test is therefore whether the curvature-relaxation sector can reproduce the late-time expansion history and the later acceleration transition without requiring a persistent physical phantom component.
-
-
-% ===================================================================
-% 4. NUMERICAL TESTS
-% ===================================================================
+The large spread near the transition reflects uncertainty in its location. A steep fractional change in a small rest density need not dominate $H^2$. The rows sample a common posterior and cannot be interpreted as independent detections of $w<-1$.
 \section{Numerical Tests and Model Comparison}
 \label{sec:numerics}
-
 
 \subsection{Flatness Constraint}
 \label{subsec:flatness}
@@ -299,127 +258,138 @@ is imposed. This yields for the amplitude:
 \end{equation}
 The CRM thus has three cosmological degrees of freedom ($\Omega_m$, $k$, $a_{\mathrm{trans}}$) plus one nuisance parameter ($M$), totaling four effective parameters -- only two more than $\Lambda$CDM.
 
-\subsection{Data: Pantheon+}
+A second amplitude would be redundant in the flat distance formula used here. If $U^2=m a^{-3}+\phi F(a)$, set $N=U^2(1)>0$. Then
+\begin{equation}
+ E^2=\frac{U^2}{N}=\frac{m}{N}a^{-3}+
+ \left(1-\frac{m}{N}\right)S(a).
+\end{equation}
+Integrating $1/U$ instead of $1/E$ shifts all model magnitudes by $-2.5\log_{10}N$. A free intercept absorbs the shift. We withdraw the earlier interpretation of $N=1.423$ as a measured deviation from flatness. A test of curvature requires a curvature term and the corresponding transverse distance.
+
+\subsection{Pantheon+ light curves}
 \label{subsec:pantheonplus}
 
-The test is performed against the Pantheon+ data set \cite{Scolnic2022}, a large public catalog of spectroscopically confirmed Type~Ia supernovae. The release contains 1,701 light curves for 1,550 unique SNe~Ia; after applying the $z > 0.01$ mask used here to avoid peculiar-velocity dominance, 1,590 SN~Ia light-curve data points enter the fit, spanning $z = 0.0102$ to $z = 2.2614$. The observable is the bias-corrected apparent B-band magnitude \texttt{m\_b\_corr}. The analysis is performed both with diagonal errors and with the full statistical-systematic covariance matrix (STAT+SYS) of the Pantheon+ data set.
+We use the \href{https://github.com/PantheonPlusSH0ES/DataRelease/tree/82af1443540fa9e046c317545c9b93cbbad573f8/Pantheon\%2B_Data/4_DISTANCES_AND_COVAR}{public Pantheon+ release} \cite{Scolnic2022,Brout22a}.
+The cut $z_{\rm HD}>0.01$ retains 1\,590 of 1\,701 light curves, with 1\,473 distinct identifiers (CID). We apply the same index array to the observations and to both axes of the statistical plus systematic covariance. We symmetrize the tiny rounding asymmetry by $C\leftarrow(C+C^\top)/2$. No external absolute-magnitude calibration enters the fit.
 
-\subsection{Methodology}
+\subsection{Distance integral and correction}
 \label{subsec:methodology}
 
-\textbf{Distance computation:} The luminosity distance is computed via cumulative trapezoidal integration on a fine $z$-grid ($N = 2{,}000$ support points) and interpolated onto the data redshifts. This procedure is numerically stable (error $< 10^{-5}$) and enables fast evaluation during optimization.
-
-\textbf{Nuisance parameter:} The absolute magnitude offset $M = M_B + 5\log_{10}(c/H_0) + 25$, which absorbs the absolute magnitude and the Hubble constant, is analytically marginalized:
+Write $y_j=1/E(jh)$ on a uniform grid in redshift with spacing $h$. The \href{https://github.com/research-line/crm-cosmology/blob/3a8a65a4c59fb535586829a94cd9f15c01eaaf82/scripts/paper3/cfm_enhanced_analysis.py}{earlier implementation} summed both endpoints with full weight. Resetting the zeroth entry left all subsequent sums unchanged. For $j\ge1$,
 \begin{equation}
-M_{\mathrm{best}} = \frac{\sum_i w_i (m_i^{\mathrm{obs}} - \mu_i^{\mathrm{th}})}{\sum_i w_i}, \quad w_i = \sigma_i^{-2}
+ I_j^{\rm old}=h\sum_{\ell=0}^j y_\ell,\qquad
+ I_j^{\rm old}-I_j^{\rm trap}=\tfrac h2(y_0+y_j).
+ \label{eq:endpoint}
 \end{equation}
+The fractional error is largest at small redshift. For a fixed $\Lambda$CDM test curve the resulting magnitude error reaches $0.240$ mag at the low end of the sample. This redshift dependence survives a constant intercept. We now use cumulative Simpson integration with 4\,001 nodes up to $1.05\max z_{\rm HD}$ and cubic interpolation. Separate adaptive quadrature checks the fitted points.
+\begin{align}
+ D_i&=\int_0^{z_{{\rm HD},i}}\frac{dz}{E(z)},\nonumber\\
+ v_i&=m_{b,i}^{\rm corr}-5\log_{10}[(1+z_{{\rm HEL},i})D_i],\nonumber\\
+ \chi^2_{\rm SN}&=v^\top C^{-1}v-
+ \frac{(\mathbf{1}^\top C^{-1}v)^2}
+ {\mathbf{1}^\top C^{-1}\mathbf{1}} .
+ \label{eq:SNprofile}
+\end{align}
+The last line profiles a common intercept. A Cholesky solve avoids explicit inversion. The older integral also used $z_{\rm HD}$ in the prefactor. Table~\ref{tab:results} separates the two changes. A separate sort of equal redshifts can permute rows. Reproducing two rounded earlier numbers with aligned rows does not determine the historical ordering.
 
-\textbf{Optimization:} Parameter determination via \textit{Differential Evolution} (global evolutionary optimizer) with subsequent L-BFGS-B refinement (\textit{polish}).
-
-\textbf{MCMC uncertainties:} For the flat CRM, parameter uncertainties are determined using \textit{emcee} \cite{ForemanMackey2013} (32~walkers, 3,000~steps, 500~burn-in). The posterior distributions yield $1\sigma$ confidence intervals for all parameters including derived quantities $\Phi_0$ and $z_{\mathrm{trans}}$.
-
-\textbf{Model selection:} In addition to $\chi^2$, the Akaike Information Criterion (AIC~$= \chi^2 + 2k$) and the Bayesian Information Criterion (BIC~$= \chi^2 + k \ln n$) are computed, where $k$ is the number of effective parameters and $n$ the number of data points. To check for overfitting, a 5-fold cross-validation is additionally performed. The complete analysis code is publicly available.\footnote{\url{https://github.com/research-line/crm-cosmology}}
-
-\subsection{Results}
+\subsection{Results for the normalized model}
 \label{subsec:results}
 
-Three models are fitted: flat $\Lambda$CDM (2~parameters), CRM with flatness constraint (4~parameters), and CRM without constraint (5~parameters).
+We vary $m\in[0.10,0.50]$, $t\in[0.20,0.75]$ and $0.5\le k\le50$ for CRM and $m\in[0.05,0.60]$ for flat $\Lambda$CDM. Both matter-density optima are interior. We use a bounded scalar search for $\Lambda$CDM and two differential-evolution searches followed by least squares for CRM. We report the lowest values found.
 
-\begin{table}[htbp]
-\centering
-\caption{Fitted parameters and goodness of fit: $\Lambda$CDM vs.\ CRM against Pantheon+ (1,590~SN~Ia data points after the $z>0.01$ mask). For CRM~(flat), $1\sigma$ MCMC uncertainties are given.}
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\makeatletter\def\@captype{table}\makeatother
+\caption{Full covariance and refitted parameters. The first two rows use the old redshift prefactor. The last row changes only the upper limit on $k$ relative to the preceding row. Differences use unrounded minima.}
 \label{tab:results}
-\begin{tabular}{lccc}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
- & $\Lambda$CDM & CRM (flat) & CRM (free) \\
+Distance & $\chi^2_\Lambda$ & $\chi^2_{\rm CRM}$ & $\Delta\chi^2$\\
 \midrule
-Free parameters $k$ & 2 & 4 & 5 \\
-$\Omega_m$ & 0.244 & $0.368^{+0.025}_{-0.023}$ & 0.552 \\
-$\Omega_\Lambda$ / $\Omega_\Phi(z{=}0)$ & 0.756 & 0.636 & 0.872 \\
-$\Phi_0$ (derived) & -- & $0.988^{+0.615}_{-0.221}$ & 1.292 \\
-$k$ (transition sharpness) & -- & $1.44^{+1.22}_{-0.84}$ & 1.98 \\
-$a_{\mathrm{trans}}$ ($z_{\mathrm{trans}}$) & -- & 0.75 (0.33) & 0.80 (0.25) \\
-$\Omega_{\mathrm{total}}$ & 1.000 & 1.000 & 1.423 \\
-\midrule
-$\chi^2$ (diagonal) & 729.0 & 716.8 & 715.9 \\
-$\chi^2$ (full cov.) & 1432.0 & 1420.8 & -- \\
-$\chi^2/\mathrm{dof}$ & 0.459 & 0.452 & 0.452 \\
-AIC (diagonal) & 733.0 & 724.8 & 725.9 \\
-AIC (full cov.) & 1436.0 & 1428.8 & -- \\
-BIC & 743.7 & 746.3 & 752.8 \\
+Old sum & $1432.00$ & $1420.80$ & $-11.20$\\
+Trapezoid & $1403.71$ & $1400.01$ & $-3.70$\\
+Corrected, $k\le50$ & $1402.92$ & $1399.13$ & $-3.79$\\
+Corrected, $k\le12$ & $1402.92$ & $1401.26$ & $-1.66$\\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{minipage}\par\medskip
 
-The CRM with flatness constraint yields $\Omega_m = 0.368 \pm 0.024$ (MCMC). \textit{Tension note:} This value exceeds the Planck CMB value $\Omega_m^{\mathrm{Planck}} = 0.315 \pm 0.007$ by $\Delta\Omega_m = 0.053$, corresponding to $\approx 2.1\sigma$ (adding the uncertainties in quadrature: $\sigma_{\mathrm{tot}} = \sqrt{0.024^2 + 0.007^2} \approx 0.025$). This discrepancy is not a minor offset; it may indicate that the phenomenological $\Omega_\Phi(a)$ potential partially absorbs matter energy density, or that the SN~Ia-only fit is insufficient to constrain $\Omega_m$ without CMB and BAO data. A joint fit including CMB and BAO is required to assess this tension. The fitted transition redshift $z_{\mathrm{trans}} = 0.33$ ($a_{\mathrm{trans}} = 0.75$) lies at later cosmic times than theoretically expected. The transition sharpness $k = 1.44^{+1.22}_{-0.84}$ describes a smooth transition with a broad posterior -- the data prefer a transition but allow a range of transition sharpnesses.
+With the corrected distance the $\Lambda$CDM minimum is at $m=0.33158$. For CRM it is at $(m,k,t)=(0.34141,50,0.56443)$. Here $\Omega_\Phi(1)=0.65859$. The upper bound on $k$ is active. The earlier improvement of $12.2$ with diagonal errors and $11.2$ with the full covariance is superseded. Only comparisons using the same weights and data have a direct meaning.
 
-\textit{Note on $\chi^2/\mathrm{dof} < 1$:} The reduced chi-squared values ($\chi^2/\mathrm{dof} = 0.452$--$0.459$) are substantially below~1.0 for both models. This is characteristic of Pantheon+ SN~Ia analyses using the diagonal covariance matrix, which is known to overestimate individual measurement uncertainties (statistical scatter exceeds the systematic floor). The effect is not model-specific: both $\Lambda$CDM and CRM show the same $\chi^2/\mathrm{dof} \approx 0.46$, confirming that the AIC/BIC differences are not driven by error overestimation but reflect genuine differences in fit quality. The full covariance matrix analysis ($\chi^2/\mathrm{dof} \approx 0.91$, approaching unity) provides a more calibrated error model.
-
-\textbf{Full covariance matrix:} Repeating the analysis with the full statistical-systematic covariance matrix confirms the results: $\Delta\chi^2 = -11.2$ and $\Delta\mathrm{AIC} = -7.2$ (compared to $-12.2$ and $-8.2$ with diagonal errors). The slight reduction is explained by the inclusion of systematic correlations between neighboring supernovae.
-
-\subsection{Model Selection}
+\subsection{Complexity and prediction}
 \label{subsec:modelselection}
 
-\begin{table*}[htbp]
-\centering
-\caption{Model comparison: CRM vs.\ $\Lambda$CDM. Negative values favor the CRM.}
+We use differences CRM minus $\Lambda$CDM. For $p$ fitted parameters and $N$ rows the nominal penalties are $2p$ (AIC) and $p\ln N$ (BIC). A common intercept cancels. In the joint fit a common scale $A=c/(H_0r_d)$ also cancels from the count. Correlated observations, weak identification and a boundary optimum limit the interpretation of both penalties.
+
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\makeatletter\def\@captype{table}\makeatother
+\caption{Corrected fits with $k\le50$. Positive differences favor the reference model. The number of additional parameters is two.}
 \label{tab:comparison}
-\begin{tabular}{lcc}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-\textbf{Criterion} & CRM (flat) vs.\ $\Lambda$CDM & CRM (free) vs.\ $\Lambda$CDM \\
+Data & $N$ & $\Delta\chi^2$ & $\Delta{\rm AIC}$ & $\Delta{\rm BIC}$\\
 \midrule
-$\Delta\chi^2$ & $\mathbf{-12.2}$ & $-13.1$ \\
-$\Delta$AIC & $\mathbf{-8.2}$ & $-7.1$ \\
-$\Delta$BIC & $+2.6$ & $+9.0$ \\
-\midrule
-5-fold $\langle\chi^2/n\rangle$ & $\mathbf{0.4499}$ & $0.4498$ \\
-$\Lambda$CDM: $\langle\chi^2/n\rangle$ & \multicolumn{2}{c}{$0.4519$} \\
+SN & 1590 & $-3.79$ & $+0.21$ & $+10.96$\\
+SN + BAO & 1603 & $-6.07$ & $-2.07$ & $+8.69$\\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{minipage}\par\medskip
 
-\textbf{Interpretation:} Two selection criteria favor the flat CRM over $\Lambda$CDM outright, $\chi^2$ ($-12.2$) and AIC ($-8.2$), while the raw cross-validation mean is slightly lower for CRM ($0.4499$ vs.\ $0.4519$). The BIC, which more strongly penalizes additional parameters, favors $\Lambda$CDM ($\Delta\mathrm{BIC} = +2.6$). According to the Kass--Raftery scale \cite{KassRaftery1995}, this lies in the ``positive evidence'' range against the more complex model. Cross-validation is the most direct overfitting check, but no fold-level standard deviation is reported; the 0.4\% difference should therefore be treated as comparable generalization, not as decisive evidence for CRM.
+For a predictive test we keep every CID in a single fold. We fit the shape on four folds and condition the fifth on the training data. For fixed shape this uses the Schur complement of the training covariance and propagates the fitted intercept uncertainty. The sum of conditional quadratic losses differs by $-4.12$ to $-3.32$ over five random groupings, but by $+5.83$ when grouping by median redshift. Refitting the offset on the test data, as in the earlier check, would answer a different question.
 
+An alternative integrates over the shapes. Let $B(D)$ denote the ratio of marginal likelihoods for CRM and $\Lambda$CDM on data $D$. With training folds $T$ and test fold $V$, the difference in summed predictive deviance is
+\begin{equation}
+ -2\sum_V [\ln B(T\cup V)-\ln B(T)] .
+\end{equation}
+For this check use uniform priors on the CRM fitting box, the same $m$ interval in both models and a uniform intercept on $[15,30]$ mag. The ordered score is $-0.752$ for a uniform $k$ prior and $+0.405$ for a uniform $\ln k$ prior. The sign depends on the weighting of curves. Overlapping training sets prevent interpretation of this sum as a Bayes factor.
 
-\subsection{MCMC Posterior Analysis}
+\subsection{Sampling diagnostic and revised intervals}
 \label{subsec:mcmc}
 
-Parameter uncertainties are determined using \textit{emcee} \cite{ForemanMackey2013} (32~walkers, 3,000~steps, 500~burn-in, acceptance rate: 63\%). \textit{Convergence note:} Formal convergence diagnostics (Gelman--Rubin $\hat{R}$ statistic \cite{GelmanRubin1992}; effective sample size $N_\mathrm{eff}$) were not reported in the original analysis. The acceptance rate of 63\% lies within the standard emcee target range (20--70\%\thinspace\%), and visual inspection of the walker trajectories showed no obvious non-convergence, but quantitative convergence certification (e.g., $\hat{R} < 1.01$, $N_\mathrm{eff}/\mathrm{chain} > 50$) is recommended for publication-ready results. The results for the flat CRM are given in Table~\ref{tab:results} as $1\sigma$ uncertainties. The posterior distribution of $\Omega_m$ is nearly Gaussian with $\Omega_m = 0.368^{+0.025}_{-0.023}$. The transition sharpness $k$ shows a broad, asymmetric posterior ($k = 1.44^{+1.22}_{-0.84}$), meaning the data prefer a transition but constrain the sharpness less strongly. The derived quantities $\Phi_0 = 0.988^{+0.615}_{-0.221}$ and $z_{\mathrm{trans}} = 0.35$ (MCMC posterior median; the point estimate in Table~\ref{tab:results} gives $0.33$) are consistent within the broad posterior of $a_{\mathrm{trans}}$. The MCMC-computed $w(z)$ confidence bands (Table~\ref{tab:weff}) show that $w = -1$ lies outside the $1\sigma$ range for all redshifts.
+In the earlier \texttt{emcee} analysis \cite{ForemanMackey2013}, initial values were clipped at $t=0.74$ near a solution at $0.75$. A stretch proposal $y+Z(x-y)$ preserves a common coordinate. In four reruns with 32 walkers and 2\,500 retained steps, all 320\,000 states had $t=0.74$, despite acceptance near $63\%$. This demonstrates a failure mode of the code. The exact historical random state is unknown. We withdraw the former chain intervals and the value $w_{\rm eff}(1)=-1.355$ as a current estimate.
 
-\textbf{Interpretation of $\Omega_m = 0.368$:} The CRM value exceeds the Planck CMB value ($\Omega_m^{\mathrm{Planck}} = 0.315 \pm 0.007$), which is typical for pure supernova fits. In the CRM context, this deviation has a possible physical interpretation: the model may be absorbing part of the density classified as ``dark energy'' in $\Lambda$CDM as a dynamic curvature effect. Since $\Omega_\Phi(a)$ vanishes at early times (unlike $\Omega_\Lambda = \mathrm{const.}$), $\Omega_m$ must be compensatorily higher to maintain the overall fit. This should not be read as independent support from weak-lensing surveys: lensing constraints primarily probe combinations such as $S_8$ and have their own tensions with Planck, so a joint SN+CMB+BAO+lensing fit is required before the higher SN-only $\Omega_m$ can be interpreted physically.
+For Table~\ref{tab:weff} we instead integrate the corrected SN likelihood with eight scrambled Sobol sequences of $2^{17}$ points each. Integrating out a common flat intercept contributes a shape-independent factor. We use independent uniform priors over the CRM intervals above with the sampling lower limit $k=0.3$. The marginal medians and central 68\% intervals are
+\begin{align*}
+ m&=0.340\quad[0.321,0.361],\\
+ k&=29.16\quad[12.71,43.43],\\
+ t&=0.500\quad[0.302,0.570].
+\end{align*}
+Changing only the sharpness prior to uniform in $\ln k$ lowers the median to $13.43$. Marginal medians do not specify the curve of maximum likelihood.
 
-
-\subsection{Robustness: Alternative Functional Forms}
+\subsection{Which profile is constrained?}
 \label{subsec:funcforms}
 
-To verify whether the results depend on the specific choice of the $\tanh$ form, four different saturation functions are tested under identical conditions:
+Alongside $S$ we test a logistic function $L(a)=[1+\exp(-2k(a-t))]^{-1}$ and $P(a)=a^k/(a^k+t^k)$, each divided by its value at unity. A fourth profile replaces $\tanh u$ by $\mathrm{erf}(u/\sqrt{2})$ in both terms of $S$. The logistic curve has a nonzero early limit. Nevertheless, for fixed $a>0$,
+\begin{equation}
+ \frac{S(a)}{L(a)/L(1)}=
+ \frac{1-\exp(-2ka)}{1-\exp(-2k)}
+ \xrightarrow[k\to\infty]{}1 .
+\end{equation}
+This explains the near coincidence in Table~\ref{tab:funcforms}. All four SN optima reach $k=50$. Their $\chi^2$ values span less than $0.08$. The numerical value of $k$ does not imply the same width in the four conventions.
 
-\begin{table}[htbp]
-\centering
-\caption{Comparison of alternative functional forms for $\Omega_\Phi(a)$. All models use the flatness constraint and have $k=4$ parameters.}
+\begin{table}[t]
+\caption{Lowest $\chi^2$ values found, with the original diagonal calculation shown only for comparison. The last two columns use the full SN covariance. The joint fit includes DESI DR2.}
 \label{tab:funcforms}
-\begin{tabular}{lcccc}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-\textbf{Functional form} & $\chi^2$ & AIC & $\Delta\chi^2$ vs.\ $\Lambda$CDM & $\Omega_m$ \\
+Profile & Old SN & SN & SN + BAO\\
 \midrule
-$\tanh$ (standard CRM) & 716.8 & 724.8 & $-12.2$ & 0.364 \\
-Logistic function & 717.5 & 725.5 & $-11.5$ & 0.368 \\
-Error function (erf) & 716.7 & 724.7 & $-12.3$ & 0.367 \\
-Power law & 720.1 & 728.1 & $\phantom{0}-8.9$ & 0.364 \\
+$\Lambda$CDM & $729.00$ & $1402.92$ & $1416.14$\\
+$\tanh$ & $716.81$ & $1399.13$ & $1410.07$\\
+$L$ & $717.50$ & $1399.13$ & $1410.07$\\
+$\mathrm{erf}$ & $716.74$ & $1399.21$ & $1409.48$\\
+$P$ & $720.05$ & $1399.21$ & $1410.42$\\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\textbf{Result:} All four functional forms yield $\Delta\chi^2 \approx -9$ to $-12$ relative to $\Lambda$CDM. The $\tanh$ form is neither the only possible nor the ``best-fitting'' -- it represents a robust class of saturation functions. This refutes the objection that the CRM results depend on a specific functional choice. The $\Omega_m$ values converge at $\approx 0.36$--$0.37$ for all forms, underscoring the physical consistency.
-
-
 \subsection{Phantom Background and Stability Scope}
 \label{subsec:phantom}
 
-An effective $w<-1$ does not by itself establish a physical ghost or a finite-time singularity. For a separately conserved component with constant $w<-1$, the familiar scaling $\rho\propto a^{-3(1+w)}$ grows with $a$ and can lead to a Big Rip \cite{Caldwell1998}. The CRM background ansatz differs in the following respects:
+An effective $w<-1$ alone establishes neither a ghost nor a finite-time singularity. For contrast, if a separately conserved component with constant $w<-1$ dominates an expanding flat Friedmann model at late times, $H\propto a^{-3(1+w)/2}$ asymptotically. The proper-time integral $\int_1^\infty da/(aH)$ then converges. For the fitted CRM profile it diverges.
 
 \begin{enumerate}
-\item \textbf{Bounded background contribution:} The saturation equation (Eq.~\ref{eq:saturation_ode}) gives $\Omega_\Phi(a)\to\Phi_0$. In the adopted Friedmann ansatz, this contribution remains finite.
+\item \textbf{Bounded background contribution.} The shifted profile in Eq.~\eqref{eq:shifted_profile} gives $\Omega_\Phi(a)\to\Phi_0$.
 \item \textbf{Asymptotic de Sitter background:} With the matter contribution decaying, $H$ approaches a finite constant and $w_{\mathrm{eff}}\to-1$. This is a statement about the homogeneous background, not a proof of stability against perturbations.
 \item \textbf{No Big Rip in this ansatz:} A bounded late-time $H$ implies that $a$ cannot diverge in finite proper time. This conclusion is conditional on the background ansatz and is narrower than the absence of all phantom pathologies.
 \item \textbf{Effective geometric description:} An effective equation of state assigned to geometric terms is not identical to the stress-energy tensor of a physical phantom field \cite{Sotiriou2010}. This distinction does not remove the need to check kinetic signs, gradient instabilities, and the validity of the CRM field equations.
@@ -429,105 +399,86 @@ An effective $w<-1$ does not by itself establish a physical ghost or a finite-ti
 \textit{The saturation ansatz excludes a background Big Rip under its stated assumptions. No ghost-free or perturbative-stability conclusion follows from saturation alone.}
 \end{quote}
 
-
-\subsection{Deceleration Parameter and $H_0$ Implications}
+\subsection{When does the expansion accelerate?}
 \label{subsec:deceleration}
+For $a=(1+z)^{-1}$ write $q=-1+(1+z)E_{,z}/E$. In the normalized model,
+\begin{equation}
+ q(a)=-1+\frac{3ma^{-3}-(1-m)aS'(a)}{2E^2(a)} .
+\end{equation}
+Table~\ref{tab:qz} refers to fitted curves, with no error bars implied. Increasing redshift runs backwards in time. The corrected SN fit reverses the earlier ordering of the acceleration epochs. The joint fit brings the two epochs closer together. The former inference of extra growth time from a delayed transition is withdrawn. Predicting growth requires perturbation equations. Neither the early galaxies discussed in the JWST literature \cite{Labbe2023,BoylanKolchin2023} nor the cluster El Gordo \cite{Asencio2023} is explained by this shift in $q$ alone.
 
-\textbf{Deceleration parameter $q(z)$:} The deceleration parameter provides an additional, independently testable prediction. In the CRM, the transition from decelerated to accelerated expansion ($q = 0$) occurs at $z_{\mathrm{acc}} = 0.52$ -- significantly later in cosmic time than in the $\Lambda$CDM model ($z_{\mathrm{acc}} = 0.84$). Furthermore, the CRM predicts a stronger present-day acceleration: $q_0^{\mathrm{CRM}} = -0.81$ compared to $q_0^{\Lambda\mathrm{CDM}} = -0.63$.
-
-\textbf{Implication for structure formation:} A later onset of cosmic acceleration ($z_{\mathrm{acc}} = 0.52$ instead of $0.84$) means that gravitationally bound structures (galaxy clusters, large-scale filaments) \textit{could grow undisturbed for longer} before the acceleration suppressed growth. The matter-dominated era -- during which gravity drives structure growth -- lasted significantly longer in the CRM than in the standard model.
-
-\textbf{Empirical evidence for early massive structures:} Several independent observations put the $\Lambda$CDM model under significant tension regarding structure formation:
-\begin{enumerate}
-\item \textbf{JWST ``Universe Breakers'':} The James Webb Space Telescope has discovered galaxies at $z > 7$ (approximately 500--700\,Myr after the Big Bang) that are far more massive than permitted by hierarchical structure formation in $\Lambda$CDM \cite{Labbe2023}. Boylan-Kolchin \cite{BoylanKolchin2023} demonstrates quantitatively that the stellar mass density of these objects exceeds the available baryon budget within $\Lambda$CDM halos -- a ``timing problem'' of structure formation.
-\item \textbf{El~Gordo (ACT-CL~J0102$-$4915):} This extremely massive galaxy cluster at $z \approx 0.87$ with mass $M_{200} \approx 2.1 \times 10^{15}\,M_\odot$ represents a $> 6\sigma$ tension with $\Lambda$CDM, since an object of this mass at this age with the observed collision velocity is statistically nearly impossible \cite{Asencio2023}.
-\item \textbf{Protocluster SPT2349$-$56:} Already 1.4\,Gyr after the Big Bang ($z = 4.3$), this protocluster exhibits at least 14 gas-rich galaxies with a total star formation rate of $\sim\!6{,}500\,M_\odot$/yr -- far more mature than predicted by $\Lambda$CDM \cite{Miller2018}.
-\end{enumerate}
-
-The CRM offers a natural explanation for all three observations: since the acceleration only begins at $z_{\mathrm{acc}} = 0.52$ (instead of $z_{\mathrm{acc}} = 0.84$), gravitationally bound structures had more cosmic time for undisturbed growth. The CRM prediction is directly testable through galaxy cluster counts and weak gravitational lensing surveys (Euclid, Vera C.\ Rubin Observatory).
-
-\begin{table}[htbp]
-\centering
-\caption{Deceleration parameter $q(z)$: $\Lambda$CDM vs.\ CRM.}
+\begin{table}[t]
+\caption{Current deceleration and zero of $q$ for the fitted $\tanh$ and reference curves. The first row reproduces a superseded calculation with diagonal errors.}
 \label{tab:qz}
-\begin{tabular}{cccc}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-$z$ & $q$ ($\Lambda$CDM) & $q$ (CRM) & $\Delta q$ \\
+ & \multicolumn{2}{c}{$q(0)$} & \multicolumn{2}{c}{$z_{\rm acc}$}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Data & $\Lambda$CDM & CRM & $\Lambda$CDM & CRM\\
 \midrule
-0.0 & $-0.634$ & $-0.805$ & $-0.171$ \\
-0.5 & $-0.217$ & $-0.017$ & $+0.200$ \\
-1.0 & $+0.082$ & $+0.321$ & $+0.240$ \\
-2.0 & $+0.346$ & $+0.467$ & $+0.121$ \\
+Old SN & $-0.634$ & $-0.805$ & $0.836$ & $0.515$ \\
+SN & $-0.503$ & $-0.488$ & $0.592$ & $0.860$ \\
+SN + BAO & $-0.544$ & $-0.507$ & $0.660$ & $0.693$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{$H_0$ implications:} The nuisance parameter $M$ absorbs both the absolute magnitude $M_B$ and $H_0$ via the relation $M = M_B + 5\log_{10}(c/H_0) + 25$. Using the SH0ES calibration ($M_B = -19.253$), the CRM yields $H_0 = 76.1\,\mathrm{km/s/Mpc}$ compared to $H_0 = 75.5\,\mathrm{km/s/Mpc}$ in $\Lambda$CDM -- a difference of $\Delta H_0 = +0.5\,\mathrm{km/s/Mpc}$. The $H_0$ tension is not resolved by the CRM alone, as the difference lies within the measurement uncertainty. A direct resolution requires the combination with CMB and BAO data.
-
-
-% ===================================================================
-% 5. COMPARISON WITH ALTERNATIVES
-% ===================================================================
+Acceleration ($q<0$) and a negative slope $dH/dz$ ($q<-1$) are distinct. At the sharp SN optimum the slope is negative between $z=0.722$ and $0.814$. This interval disappears in the joint optimum. The fitted error-function curve for SN alone has three crossings of $q=0$, near $0.574$, $0.602$ and $0.875$. Integrated distances alone give a poor determination of these derivatives. Neither the SN intercept nor a free BAO scale determines an absolute $H_0$.
 \section{Comparison with Alternative Models}
 \label{sec:alternatives}
 
-\subsection{$\Lambda$CDM (Standard Model)}
+\subsection{\texorpdfstring{$\Lambda$}{Lambda}CDM (Standard Model)}
 
-The $\Lambda$CDM model is extremely simple ($w = -1$, constant, two cosmological parameters) and fits all current data well. However, it suffers from the cosmological constant problem and the coincidence problem \cite{Weinberg1989}.
+Our reference is the flat late-time $\Lambda$CDM expansion with a constant residual $1-m$. This is a one-parameter shape after removing the absolute distance scale. The cosmological constant problem~\cite{Weinberg1989} motivates alternatives, but it does not supply evidence for a particular redshift dependence.
 
 \subsection{Quintessence}
 
-Quintessence models \cite{Caldwell1998} postulate a dynamic scalar field~$\phi$ with a time-dependent equation-of-state parameter. They can alleviate the coincidence problem but require a new field and its potential~$V(\phi)$ with many free parameters.
+A dynamical field can have a time-dependent equation of state~\cite{Caldwell1998}. A minimally coupled canonical scalar of positive density obeys $1+w_\phi=\dot\phi^2/\rho_\phi\ge0$. This sign is in direct conflict with identifying that scalar alone with the increasing residual at fixed matter content.
 
-\subsection{Modified Gravity: $f(R)$ Theories}
+\subsection{Modified Gravity: \texorpdfstring{$f(R)$}{f(R)} Theories}
 
-$f(R)$ gravity theories \cite{Starobinsky1980, Sotiriou2010} replace the Ricci scalar~$R$ in the Einstein--Hilbert action with a more general function. They offer a geometric explanation without dark energy but are mathematically complex and partly inconsistent with observations (gravitational lensing, CMB). The most widely studied late-time $f(R)$ model, Hu-Sawicki \cite{HuSawicki2007}, satisfies solar system constraints through the chameleon mechanism while producing viable cosmic acceleration; it serves as an important benchmark for the Lagrangian analysis in Paper~III \cite{Geiger2026c}. The purely quadratic $R^2$ term of the CRM does \textit{not} share this screening property, as discussed there.
+Metric $f(R)$ theories replace the Einstein--Hilbert curvature term with a function of $R$~\cite{Starobinsky1980,Sotiriou2010}. Constraints on the extra scalar degree of freedom depend on the function. The environmental dependence in the Hu--Sawicki model~\cite{HuSawicki2007} cannot be assumed for a purely quadratic correction.
 
 \subsection{Emergent Gravity (Verlinde)}
 
-Verlinde \cite{Verlinde2011, Verlinde2017} proposes that gravity is not a fundamental force but an emergent, entropic phenomenon. In de~Sitter spaces, the entropy associated with the cosmological horizon leads to an additional ``dark'' gravitational force that could explain galaxy behavior without dark matter. In a closely related approach, Padmanabhan \cite{Padmanabhan2012} derives cosmic expansion as an emergent phenomenon from the difference between surface and bulk degrees of freedom, with the cosmological constant arising from spacetime's approach to holographic equipartition -- a perspective that shares structural elements with the CRM's equilibrium framework.
+Verlinde~\cite{Verlinde2011,Verlinde2017} explores the emergence of gravitational forces from information and entropy. Padmanabhan~\cite{Padmanabhan2012} proposes an expansion law tied to a difference between surface and bulk degrees of freedom. These proposals illustrate distinct uses of thermodynamics. CRM would require its own identification of degrees of freedom and a derivation of their evolution.
 
 \subsection{Finsler Gravity}
 
-Pfeifer et al.\ \cite{Pfeifer2025} extend general relativity through Finsler geometry, in which the metric depends not only on position but also on velocity:
-\begin{equation}
-g_{\mu\nu}(x, y) = \frac{1}{2}\,\frac{\partial^2 F^2}{\partial y^\mu \partial y^\nu}, \quad y = \frac{dx}{d\lambda}
-\end{equation}
-The resulting Finsler--Friedmann equation produces exponential expansion even in vacuum -- without a cosmological constant.
-
+Pfeifer et al.~\cite{Pfeifer2025} study a geometry depending on both position and tangent direction in a kinetic description. They exhibit a vacuum solution with exponential expansion. The existence of such a solution does not fix a transition profile in a universe containing matter.
 
 \subsection{Cosmological Teleodynamics}
 
-Trivedi and Venkatasubramanian \cite{Trivedi2025} formulate a game-theoretic cosmology that exhibits remarkable parallels to the approach presented here. Their \textit{Cosmological Teleodynamics} describes the universe as a ``giant potential game'' converging toward a continuous Nash equilibrium. Cosmic acceleration appears as a ``statistically emergent effect of dynamic memory in a self-gravitating medium'' -- a formulation that conceptually corresponds to the ``geometric memory'' of the CRM.
-
+Trivedi and Venkatasubramanian~\cite{Trivedi2025} propose a statistical weighting of cosmic histories with a contribution from memory. To connect it to CRM one would have to derive a response on FLRW backgrounds and identify the relaxation variable and rate. A shared use of game theory supplies neither step.
 
 \subsection{Dynamical Spatial-Curvature Models}
 \label{subsec:dynamical_curvature}
 
-A distinct class of dark-energy-free approaches attributes late-time cosmic acceleration to a time-dependent effective spatial curvature rather than a cosmological constant. Stichel \cite{Stichel2016} formulates a relativistic ``darkon'' fluid model on a conformally flat spacetime geometry whose dynamical spatial curvature drives a transition from deceleration to late-time acceleration without an explicit dark-energy component. More recently, Esteban-Guti\'errez et al.\ \cite{EstebanGutierrez2025} investigate an FLRW background in which the spatial curvature parameter undergoes a smooth phenomenological transition between two asymptotic curvature regimes, fitting cosmic-chronometer and Type~Ia supernova data without invoking $\Lambda$. While these models share with the CRM the overarching objective of explaining late-time acceleration geometrically without a vacuum energy constant, their physical mechanism is structurally distinct: dynamical spatial-curvature models modify the Friedmann spatial curvature term~$k(t)/a^2$, whereas the CRM retains a spatially flat FLRW background ($k = 0$) and derives the effective saturation dynamics $\Omega_\Phi(a) = \Phi_0 \tanh(k a)$ from curvature-memory relaxation and thermodynamic equipartition.
-
+Stichel~\cite{Stichel2016} considers averaged dynamics with variable curvature. Esteban-Guti\'errez et al.~\cite{EstebanGutierrez2025} study a smooth late transition in a spatial curvature parameter. The present CRM distance calculation assumes spatial flatness throughout. Its dimensionless term $\Omega_\Phi(a)$ changes $H^2/H_0^2$. No varying spatial curvature is inserted into the distance relation. The sharpness $k$ is a profile parameter.
 
 \subsection{Synoptic Comparison}
 \label{subsec:synopse}
 
-\begin{table*}[htbp]
+Table~\ref{tab:synopse} distinguishes the quantity each theory seeks to explain from the curve fitted here. A statistical ranking would require distance predictions for the other two approaches.
+
+\begin{table*}[t]
 \centering
-\caption{Synoptic comparison of cosmological models without dark energy.}
+\caption{Different ways of modelling the expansion. Only the CRM entry is fitted in this comparison.}
 \label{tab:synopse}
 \begin{tabular}{llll}
 \toprule
 \textbf{Property} & \textbf{CRM} & \textbf{Finsler} & \textbf{Teleodynamics} \\
 \midrule
-Theor.\ basis & Standard GR + potential & Finsler geometry & Stat.\ mechanics + game theory \\
-Mechanism & Releasing ``brake'' & Velocity-dep.\ metric & Dynamic memory \\
-Dark energy & Not needed & Not needed & Not needed \\
-Empirical test & Pantheon+ (1,590 SN data points, $\Delta\chi^2{=}{-}12$) & Pending & Qualitative \\
-Prediction & $w(z)$ time variation & Exp.\ expansion & Nash convergence \\
-Complexity & Low (4 params.) & High & Medium \\
+Basis & FLRW + fitted profile & Finsler geometry & Statistical mechanics\\
+Mechanism & Saturation & Velocity dependence & Memory\\
+Effective term & $\Omega_\Phi(a)$ & Model dependent & Model dependent\\
+Test here & Pantheon+, $\Delta\chi^2=-3.79$ & No fit & No fit\\
+Observable & $w_{\rm eff}(a)$ & Model dependent & Model dependent\\
+SN parameters & Four including intercept & --- & ---\\
 \bottomrule
 \end{tabular}
 \end{table*}
-
 
 % ===================================================================
 % 6. COMPLEMENTARITY AND UNIFICATION
@@ -535,36 +486,18 @@ Complexity & Low (4 params.) & High & Medium \\
 \section{Complementarity and Possible Unification}
 \label{sec:complementarity}
 
-\subsection{Three Models, One Insight}
+\subsection{A common background test}
 
-All three approaches -- CRM, Finsler gravity, and Cosmological Teleodynamics -- share a fundamental insight:
-\begin{quote}
-\textit{``The accelerated expansion is not a new `thing' but a property of the geometry or the statistical structure of the universe itself.''}
-\end{quote}
-
-\subsection{Hypothesis: CRM as an Effective Description}
-
-A fascinating possibility is that the three models describe different aspects of the same phenomenon. By analogy with the relationship between thermodynamics and statistical mechanics, the following hierarchy could hold:
-
-\begin{itemize}
-\item \textbf{Finsler gravity} (microscopic, fundamental): All moments of the 1-particle distribution function contribute to gravity.
-\item \textbf{CRM} (macroscopic, phenomenological): The time-dependent potential $\Phi(a)$ effectively encodes the contribution of higher moments.
-\item \textbf{Teleodynamics} (systemic, game-theoretic): The Nash equilibrium dynamics describes the global optimization.
-\end{itemize}
-
-Mathematically, this complementarity can be represented as a hierarchical relationship:
+A proposed connection between different theories must first specify how their observables correspond. Consider a flat background in the same time and redshift convention, with a fixed separately conserved pressureless matter fraction $m$ and negligible radiation. From a candidate expansion $E=H/H_0$ define
 \begin{equation}
-\begin{split}
-\underbrace{G_{\mu\nu}^{\mathrm{Finsler}}(x, y)}_{\substack{\text{Finsler gravity}\\\text{(microscopic)}}}
-&\;\xrightarrow{\;\langle\cdot\rangle_{\mathrm{eff}}\;}
-\underbrace{G_{\mu\nu} + 8\pi G\,\Omega_\Phi(a)\,g_{\mu\nu}}_{\substack{\text{CRM: modified}\\\text{Einstein equation}}} \\
-&\;\xleftarrow{\;\delta\Phi/\delta s_i = 0\;}
-\underbrace{\max_{s_P, s_D} \Phi(s_P, s_D)}_{\substack{\text{Teleodynamics:}\\\text{Nash equilibrium}}}
-\end{split}
-\label{eq:complementarity}
+ \mathcal R_m(a)=E^2(a)-m a^{-3}.
+ \label{eq:complementarity}
 \end{equation}
-where the left arrow describes the effective averaging over the velocity-dependent degrees of freedom of Finsler geometry and the right arrow represents the variational condition of the game-theoretic potential that determines the temporal behavior of $\Omega_\Phi(a)$.
+For an exact CRM reduction one needs $\mathcal R_m=(1-m) S(a)$ across a specified interval with the \emph{same} $k$ and $t$ throughout. This gives a direct check on any proposed averaging of a more detailed model. In particular a frozen residual or a decreasing segment at this $m$ is incompatible with a finite strictly increasing CRM profile.
 
+\subsection{What agreement would establish}
+
+If this test succeeds, and light propagation is that of the same flat metric, the two descriptions give identical normalised background distances on the paths in the interval. This follows by integrating the same $1/E$ from the observer. Equality at a finite set of redshifts does not imply equality of the functions. Even exact agreement on an interval leaves the response of the two metric potentials and the growth of matter undetermined. A microscopic relation to Finsler gravity or a statistical construction from teleodynamics would have to match those quantities as well.
 
 % ===================================================================
 % 7. TESTABILITY AND PREDICTIONS
@@ -572,57 +505,72 @@ where the left arrow describes the effective averaging over the velocity-depende
 \section{Testability and Predictions}
 \label{sec:testability}
 
-\subsection{Observable Signatures}
+\subsection{Which distances distinguish the models?}
 
-\textbf{1.~Equation-of-state diagnostic:} The phenomenological Pantheon+ fit yields $|\Delta w| \approx 0.4$ relative to $\Lambda$CDM, but DESI DR2 moves the physical target away from persistent phantomness and toward a $w_0>-1$, $w_a<0$ trajectory. The ESA mission Euclid \cite{Euclid2024}, the Nancy Grace Roman Space Telescope, and DESI can test whether this is better described by curvature relaxation or by a generic $w_0w_a$CDM parametrization.
+We treat the Pantheon+ block and the 13 \href{https://github.com/CobayaSampler/bao_data/tree/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2}{DESI DR2 BAO measurements} \cite{DESI2025} as independent blocks, retaining the covariance within each. For $D(z)=\int_0^z du/E(u)$ the predicted BAO ratios are
+\begin{align}
+ D_M/r_d&=A D,\qquad D_H/r_d=A/E,\nonumber\\
+ D_V/r_d&=A(zD^2/E)^{1/3}.
+\end{align}
+We fit one positive $A$ for all redshifts. No CMB, nucleosynthesis or local calibration enters here. The joint fit in Table~\ref{tab:comparison} has $(m,k,t)\simeq(0.329,11.13,0.442)$, inside the stated ranges. Table~\ref{tab:missions} specifies which observations can test each claim.
 
-\textbf{2.~Deceleration parameter:} The CRM predicts an earlier transition to accelerated expansion ($z_{\mathrm{acc}} = 0.52$ vs.\ $\Lambda$CDM: $z_{\mathrm{acc}} = 0.84$) as well as a stronger present-day acceleration ($q_0 = -0.81$ vs.\ $-0.63$). This is testable independently of $w(z)$.
-
-\textbf{3.~Structure growth:} A modified growth rate $f \cdot \sigma_8$ is predicted, measurable through weak gravitational lensing and galaxy cluster counts. Initial empirical hints are already provided by the JWST ``Universe Breakers'' at $z > 7$ \cite{Labbe2023}, the El~Gordo anomaly ($> 6\sigma$ tension with $\Lambda$CDM; \cite{Asencio2023}), and unexpectedly mature protoclusters at $z > 4$ \cite{Miller2018} -- all consistent with the CRM prediction of an extended growth phase.
-
-\textbf{4.~CMB integral effects:} A modified ISW effect (\textit{Integrated Sachs--Wolfe}) in CMB temperature cross-correlations.
-
-\subsection{Future Missions}
-
-\begin{table}[htbp]
-\centering
-\caption{Relevant observational missions for the CRM test.}
+\begin{table}[t]
+\caption{Scope of the distance tests.}
 \label{tab:missions}
-\small
-\begin{tabular}{llcl}
+\centering\small
+\begin{tabular}{@{}ll@{}}
 \toprule
-\textbf{Mission} & \textbf{Launch} & $\sigma(w)$ & \textbf{Relevance} \\
+Observable & Information\\
 \midrule
-Euclid & 2023 & ${\approx}\,0.02$ & BAO + lensing \\
-Roman & 2026--2027 & ${\approx}\,0.03$ & SN to $z \approx 2$ \\
-DESI & 2021-- & ${\approx}\,0.04$ & BAO + growth \\
+Relative SN fluxes & Integral and intercept\\
+$D_H/r_d$ & Local rate, common scale\\
+$D_M/r_d$ & Integral, same scale\\
+Growth and lensing & Perturbation model needed\\
 \bottomrule
 \end{tabular}
 \end{table}
 
+\subsection{A linear expansion-rate term as a control}
 
-\subsection{Model Distinguishability}
+A proposal based on topological sectors of quantum chromodynamics motivates a vacuum contribution of order $H\Lambda_{\rm QCD}^3$ in an adiabatic limit \cite{VwZ26}. Its time dependence requires an additional assumption. We compare the exponential switch of Lee et al.\ \cite{Lee26exp} with CRM. We divide by the present value of the switch so that flatness fixes the present amplitude. Write $x=1+z$, and use $z_c$ for the location parameter to avoid confusion with deceleration.
+\begin{align}
+ G(z)&=\frac{1+\exp(-z_c/d)}{1+\exp[(z-z_c)/d]},\nonumber\\
+ E^2&=mx^3+(1-m)[(1-\lambda)S+\lambda E G].
+ \label{eq:crqcm85}
+\end{align}
+The positive solution with $0\le\lambda\le1$ interpolates between CRM and the late-time EXP background. The mixed model, denoted CRQCM here, is an exploratory ansatz. It has no assumed microscopic coupling. The two endpoints make different predictions. At $\lambda=0$ Eq.~\eqref{eq:deltaCRM} fixes the sign. At $\lambda=1$ define $f=mx^3/E^2$ and $u=x/[d(1+\exp((z_c-z)/d))]$. Logarithmic differentiation of the residual density gives
+\begin{equation}
+ 1+w_{\rm EXP}=\frac{3f-2u}{3(1+f)} .
+\end{equation}
+The crossing of $-1$ is therefore determined by $3f=2u$, not by $z_c$ alone.
 
-\begin{table}[htbp]
-\centering
-\caption{Comparison of predictions: $\Lambda$CDM vs.\ CRM (Pantheon+ fit). The $1\sigma$ uncertainties are from the MCMC analysis.}
+\begin{table}[t]
+\caption{Exploratory SN and BAO comparison in the common ranges below. $p_s$ counts shape parameters. Both fitted scales are common. Differences in AIC refer to $\Lambda$CDM.}
 \label{tab:predictions}
-\begin{tabular}{lcc}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-\textbf{Property} & $\Lambda$CDM & CRM \\
+Model & $p_s$ & $\chi^2$ & $\Delta{\rm AIC}$\\
 \midrule
-$w(z{=}0)$ & $-1.000$ & $-1.36 \pm 0.02$ \\
-$w(z{=}0.5)$ & $-1.000$ & $-1.45^{+0.09}_{-0.28}$ \\
-$w(z{=}1)$ & $-1.000$ & $-1.45^{+0.10}_{-0.30}$ \\
-$w(z{=}2)$ & $-1.000$ & $-1.43^{+0.08}_{-0.21}$ \\
-Time variation & None & Yes (consistently $w < -1$) \\
-$\Delta w$ (measurable) & -- & $\approx -0.4$ \\
-$q_0$ (today) & $-0.63$ & $-0.81$ \\
-$z_{\mathrm{acc}}$ (transition) & 0.84 & 0.52 \\
+$\Lambda$CDM & 1 & $1416.139$ & $0$\\
+CRM & 3 & $1410.065$ & $-2.07$\\
+EXP & 3 & $1410.156$ & $-1.98$\\
+CRQCM & 6 & $1406.201$ & $+0.06$\\
+CRQCM with $S=1$ & 4 & $1406.491$ & $-3.65$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
+Table~\ref{tab:predictions} uses $m\in[0.05,0.60]$, $k\in[0.05,12]$, $t\in[0,1.2]$, $z_c\in[0,3]$ and $d\in[0.05,3]$. At $t=0$ the continuous extension is $S(a)=\tanh(ka)/\tanh k$. The mixed fit reaches $k=12$ and $d=0.05$. Raising only the sharpness limit to 50 moves the optimum from $\lambda=0.241$ to $0.891$. Each endpoint leaves one set of parameters unidentified. The penalty is descriptive. Holding $S=1$ costs only $0.29$ in $\chi^2$ and removes two parameters. Thus the improvement cannot be attributed to the CRM profile alone.
+
+With independent uniform priors on these ranges, $\lambda\in[0,1]$, the intercept in $[15,30]$ mag and $A\in[5,80]$, the joint $\ln B$ relative to $\Lambda$CDM is $-0.064$ for CRM, $+0.145$ for EXP and $+0.747$ for CRQCM. Uniform priors in $\ln k$ and $\ln d$ where present give $-1.377$, $-0.224$ and $-0.162$. In five-fold prediction of SN groups with BAO retained in training, the logarithmic choice favors CRM over the mixture for a random split (seed 42) and reverses the order for groups sorted by redshift. We find no robust preference for the mixture or evidence identifying a QCD origin.
+\subsection{Explicit Falsification Gates}
+\label{subsec:falsification_gates}
+
+The ``no cosmological constant, no particle dark matter'' programme of this series is treated as a falsifiable hypothesis, not as an axiom. Three gates apply.
+(i)~\emph{Background.} Our operational rejection rule is $\Delta{\rm BIC}>+6$ relative to flat $\Lambda$CDM on a specified joint analysis of the Planck acoustic scale, big-bang nucleosynthesis, DESI DR2 BAO and Type~Ia supernovae. Neither row of Table~\ref{tab:comparison} implements that data combination. The positive nominal BIC differences already caution against a strong preference. A separately conserved canonical scalar with positive energy density has $w\ge-1$ (Paper~III~\cite{Geiger2026c}). A robust $5\sigma$ detection of $w<-1$ for that component under those assumptions would exclude that interpretation. These conditions do not identify a general effective geometric term with the canonical scalar.
+(ii)~\emph{Galaxies and clusters.} A replacement for particle dark matter must account for spatially resolved gravity. A homogeneous residual alone cannot produce a localised lensing signal. Paper~II discusses merging clusters. Paper~IV~\cite{Geiger2026d} shows why a test of the acceleration scale in an empirical rotation law still leaves the force derived from an action to be established.
+(iii)~\emph{Particles.} An independently confirmed $\geq 5\sigma$ detection of a non-baryonic dark-matter species with $\Omega_{\mathrm{DM,p}}/\Omega_{\mathrm{DM,tot}} \geq 0.5$ would refute the exclusive replacement claim and restrict curvature-memory effects to a sub-component of the dark sector.
 
 % ===================================================================
 % 8. DISCUSSION
@@ -633,75 +581,49 @@ $z_{\mathrm{acc}}$ (transition) & 0.84 & 0.52 \\
 \subsection{Strengths of the Approach}
 
 \begin{enumerate}
-\item \textbf{Conceptual elegance:} No new form of energy required; the acceleration is a ``releasing constraint,'' not a ``new drive.''
-\item \textbf{Game-theoretic foundation:} The emergence of physical laws from equilibrium conditions offers a novel explanatory framework, independently supported by the work of Trivedi and Venkatasubramanian \cite{Trivedi2025}.
-\item \textbf{Empirical validation:} The CRM fits 1,590 Pantheon+ SN~Ia data points better than $\Lambda$CDM by $\chi^2$ and AIC ($\Delta\chi^2 = -12.2$, $\Delta\mathrm{AIC} = -8.2$) and shows comparable cross-validation performance (0.4499 vs.\ 0.4519, difference of 0.4\%).
-\item \textbf{Testability:} Specific, quantitative predictions for $w(z)$ and $z_{\mathrm{acc}}$ that are verifiable within a decade.
-\item \textbf{Empirical support:} The CRM prediction of an extended growth phase ($z_{\mathrm{acc}} = 0.52$) offers a natural explanation for the JWST ``early galaxy tension'' \cite{Labbe2023, BoylanKolchin2023}, the El~Gordo anomaly \cite{Asencio2023}, and unexpectedly mature protoclusters \cite{Miller2018}.
-\item \textbf{Convergence of independent approaches:} CRM, Finsler gravity, and Cosmological Teleodynamics independently arrive at the same conclusion: dark energy is not necessary.
-\item \textbf{Reproducibility:} Analysis code and data are publicly available (\url{https://github.com/research-line/crm-cosmology}).
+\item Flatness fixes the present residual density and separates the amplitude from the shape of the transition.
+\item The sign of $1+w_{\rm eff}$ and the bounded future expansion rate follow directly from the specified profile.
+\item The endpoint identity in Eq.~\eqref{eq:endpoint} gives a reproducible explanation for much of the change in fit quality. The loss of rank in the initial states is a separate issue.
 \end{enumerate}
 
 \subsection{Limitations and Open Questions}
 
 \begin{enumerate}
-\item \textbf{Phenomenological character and tanh derivation:} The CRM is not a fundamental theory. The $\tanh$ functional form for $\Omega_\Phi(a)$ was chosen on phenomenological grounds (smooth saturation, physically motivated shape) and subsequently shown to be the exact solution of a saturation ODE~\eqref{eq:saturation_ode}. This logical order should be noted: the ODE was \textit{constructed to have} $\tanh$ as a solution, not derived from first principles; the relationship is therefore motivational, not deductive. Four alternative functional forms yield comparable results (Section~\ref{subsec:funcforms}), confirming that results are not specific to $\tanh$, but also confirming that no particular shape is privileged by the current level of theory. A derivation from a fundamental quantum gravity or effective field theory action remains outstanding.
-\item \textbf{Parameter freedom and BIC penalty:} Four effective parameters versus two in $\Lambda$CDM lead to a BIC disadvantage of $\Delta\mathrm{BIC} = +2.6$. The BIC applies a stronger complexity penalty than the AIC ($k\ln n$ vs.\ $2k$), and a positive $\Delta$BIC cannot be dismissed as marginal: on the Kass--Raftery (1995) scale, $\Delta\mathrm{BIC} = 2$--$6$ constitutes ``positive'' evidence against the more complex model. The cross-validation performance (0.4499 vs.\ 0.4519, a difference of $0.4\%$) is consistent with the BIC verdict and does not provide decisive evidence \textit{for} the CRM: without fold-level variance estimates, the 0.4\% difference cannot be assessed for statistical significance (it could be within noise). An honest summary is: AIC favors CRM, BIC favors $\Lambda$CDM, cross-validation is inconclusive. Decisive model discrimination will require CMB and BAO data.
-\item \textbf{Missing CPL benchmark:} The AIC advantage ($\Delta\mathrm{AIC} = -8.2$) is computed only against $\Lambda$CDM (2 parameters). The $w_0w_a$CDM (CPL) model \cite{Chevallier2001, Linder2003} has the same parameter count as the CRM (flat) and also allows phantom crossing. Without a direct $\Delta\chi^2$ comparison against CPL, it cannot be excluded that the CRM's improved fit reflects a generic benefit of adding flexibility to the late-time equation of state rather than a specific signature of the curvature relaxation mechanism. Such a comparison is deferred to Paper~II.
-\item \textbf{Phantom regime:} The fitted effective $w<-1$ and the bounded background are discussed in Section~\ref{subsec:phantom}. The absence of a Big Rip in this ansatz is not a proof of ghost freedom or perturbative stability; these remain separate tests of the actual CRM action \cite{Sotiriou2010}.
-\item \textbf{Model comparison:} The comparison in this paper is restricted to $\Lambda$CDM. A fairer benchmark for the phantom crossing behavior would include the $w_0w_a$CDM (CPL) parametrization \cite{Chevallier2001, Linder2003}, which also allows $w < -1$. Such a comparison is presented in Paper~II.
-\item \textbf{Outstanding tests:} CMB predictions (ISW effect, CMB power spectrum), BAO signatures, and gravitational lensing effects remain to be computed. The analysis with the full covariance matrix (Section~\ref{subsec:results}) does however confirm the results of the diagonal analysis.
-\item \textbf{Microscopic basis:} What is $\Phi$ at the quantum level? The connection to a theory of quantum gravity is outstanding. The possible relationship to Finsler gravity (Section~\ref{sec:complementarity}) could bridge this gap.
-\item \textbf{$H_0$ tension:} The $H_0$ analysis (Section~\ref{subsec:deceleration}) shows $\Delta H_0 = +0.5\,$km/s/Mpc between CRM and $\Lambda$CDM -- too small to resolve the $H_0$ tension. A resolution requires the combination with CMB and BAO data.
-\item \textbf{DESI DR2 tension and resolution via the Lagrangian theory:} The phenomenological Pantheon+ fit in this paper yields $w_{\mathrm{eff}} < -1$ (phantom-like diagnostic). However, DESI DR2 \cite{DESI2025} reports preferred $w_0w_a$CDM solutions in the quadrant $w_0>-1$, $w_a<0$; the published DESI+CMB+Union3 row gives $w_0=-0.667\pm0.088$, $w_a=-1.09^{+0.31}_{-0.27}$, while Pantheon+ and DESY5 combinations give different but still non-phantom $w_0$ values. We now treat this as a direct tension with the original phenomenological tanh reading and defer a quantitative resolution to the Lagrangian formulation in Paper~III~\cite{Geiger2026c}: the $f(R) = R + 2\gamma R^2$ sector is expected to approach $w=-1$ from above, rather than requiring a persistent physical phantom component. The value $w=-1.355$ is therefore a fitted effective diagnostic, not a prediction of the fundamental theory. Reconstructed scalar-tensor theories \cite{Efstratiou2026} provide one model-dependent example in which non-minimal couplings $F(\phi)R$ accommodate effective phantom crossing and reduce the inferred $H_0$ tension. This does not establish a general no-go theorem for phantom crossing in metric $f(R)$ gravity, nor does it establish a stable crossing in CRM. Both the background evolution and perturbative stability must be checked for the actual CRM action. Kovacs~\cite{Kovacs2026} is directionally relevant because its proposed covariant extension also lists $w\geq -1$ as a candidate consequence of the curvature-occupation kinetic structure, but that manuscript explicitly presents the cosmological extension as contingent and not yet a completed perturbation theory. We therefore regard $w\geq -1$ as the natural CRM target to test, not as a result already established by Paper~I.
+\item An equilibrium interpretation supplies neither the covariant equations nor their initial data. Matching a field theory to $F$ over a redshift interval is a separate requirement. Scalar--tensor reconstructions \cite{Efstratiou2026} illustrate how much additional structure may enter that step.
+\item For the same late-time data, the two-parameter equation of state $w_0+w_a(1-a)$ \cite{Chevallier2001,Linder2003} gives $\chi^2=1411.28$ over $-3\le w_0\le0$, $-5\le w_a\le3$ and $0.05\le m\le0.60$. A difference near unity from CRM, conditional on these choices, gives little discrimination. A comparison of distance fits does not settle a discrepancy between inferred equations of state.
+\item Neither profile fixes the acoustic scale, the primordial abundances or the absolute local expansion rate here. A full test needs perturbations, a treatment of early physics and new observations outside the data used to design the profiles.
+\item The model permits a phenomenological residual in a universe containing matter. Extending it to a replacement of non-baryonic dark matter, for instance by a MOND-like mechanism \cite{Milgrom1983}, imposes additional tests discussed in Papers~II--IV.
 \end{enumerate}
-
 
 \subsection{Philosophical Implications}
 
-If the CRM (or a related model) is confirmed, this would have profound consequences:
-
-\begin{itemize}
-\item \textbf{Dark energy is not a ``thing'':} It would be a geometric memory, not a physical field.
-\item \textbf{The universe ``knows'' about its beginning:} The geometry possesses a ``memory.''
-\item \textbf{Paradigm shift:} From ``What drives the acceleration?'' to ``Why did the expansion brake earlier?''
-\end{itemize}
-
-This would be comparable to the transition from ``What drives the planets?'' (Ptolemy: spheres) to ``How do planets move in the geometry of space?'' (Kepler, Newton, Einstein).
+Relative distances constrain an expansion law. Distinguishing a geometric interpretation from a physical stress tensor requires predictions in a second sector, such as a definite relation between lensing and the growth of matter perturbations.
 
 \subsection{Hierarchical Nash Equilibria}
 \label{subsec:hierarchical_nash}
 
-The two-player model of Section~\ref{sec:gametheory} (null space vs.\ spacetime bubble) represents only the first level of an emergent hierarchy. Paper~IV \cite{Geiger2026d} demonstrates that the Nash equilibrium of the cosmological game generates \emph{daughter dynamics}: the scalar sector (scalaron) that provides the cosmological background is itself insufficient to stabilize dissipative structures (galaxies) at the galactic scale. A second equilibrium level -- a timelike unit vector field $A_\mu$, derived from the Maximum Entropy Production Principle -- is required to produce flat rotation curves and the Radial Acceleration Relation. The hierarchical structure is thus:
-\begin{quote}
-\textit{Null space} $\to$ \textit{Scalar sector} (Paper~III) $\to$ \textit{Vector sector} (Paper~IV) $\to$ \textit{Standard physics}.
-\end{quote}
-Each level is a Nash equilibrium that, when exhausted, necessitates the next degree of freedom. The two-player framework of this paper provides the conceptual template; Papers~III and~IV supply the Lagrangian realization.
+The two-player interpretation of Sec.~\ref{sec:gametheory} motivates a possible hierarchy. Papers~III and IV \cite{Geiger2026c,Geiger2026d} discuss scalar and vector degrees of freedom. To make the extension a statement about Nash equilibria one would have to specify strategies, payoffs and admissible deviations at every level and show that the candidate dynamics realizes them. Here the hierarchy serves as a conceptual guide.
 
-\subsection{Deductive Structure of the Model}
+\subsection{Status of the Theoretical Construction}
 \label{subsec:deductive}
 
-A distinguishing feature of the CRM is that its Lagrangian is not assembled \textit{ad hoc} from independent phenomenological terms, but follows from a deductive chain that begins with two assumptions and terminates at testable predictions:
+Earlier editions described the action as fully determined by two assumptions. We withdraw that claim. Three statements with different logical status must be separated.
 
 \begin{enumerate}
-\item \textbf{Axiom~1 (Initial condition):} A metastable quantum vacuum (null space) admits a large fluctuation that creates a concentration gradient -- the nascent spacetime.
-\item \textbf{Axiom~2 (Evolution principle):} The system evolves along the path that maximizes entropy production while preserving the structural integrity of the null space (equivalently: the principle of least action under the boundary condition of parent-system stability; see Section~\ref{subsec:thermodynamic}).
+\item \textbf{Level A (empirical fit):} Paper~I fits the saturating background family of Eq.~\eqref{eq:potential_crm} to Pantheon+ data (Sec.~\ref{sec:numerics}).
+\item \textbf{Level B (conditional normal form).} For the auxiliary variable $X$, Eq.~\eqref{eq:saturation_ode} with $X(t)=0$ has the unique solution in Eq.~\eqref{eq:saturation_unshifted}. The fitted ratio $\Omega_\Phi/\Phi_0=F$ obeys Eq.~\eqref{eq:shifted_profile}. Neither the choice of independent variable nor the rate law follows from the equilibrium interpretation alone.
+\item \textbf{Level C (candidate field theory).} In signature $(-+++)$ one candidate density without the measure is
+\begin{equation}
+ \mathcal L=\frac{R}{16\pi G}+\gamma R^2
+ -\frac12(\nabla\phi)^2 - V(\phi).
+ \label{eq:candidate}
+\end{equation}
+The curvature correction is optional. For $\gamma=0$, a fixed canonical plateau of the form $V_0\tanh^2(\phi/\phi_0)$ faces the specific obstruction in Paper~III. An assignment of field parameters to a fitted profile is a separate inverse problem.
 \end{enumerate}
 
-From these two assumptions, the following chain of deductions -- presented here in retrospect; its rigorous derivation is the subject of Paper~III -- leads to the CRM action (Paper~III, Eq.~(8)):
-\begin{itemize}
-\item Axiom~2 requires a \textit{controlled, time-extended} neutralization of the gradient $\to$ Einstein--Hilbert term $R/(16\pi G)$ (conservative field equations as necessary condition).
-\item The gradient has finite magnitude but the return must not destabilize the vacuum $\to$ \textit{saturation} of the return rate $\to$ P\"oschl-Teller scalar field with $\tanh$-dynamics.
-\item Minimality (ghost-freedom + renormalizability at one loop) strongly favors $R^2$ as the leading gravitational correction (note: this represents a physically motivated selection principle, not a formal uniqueness theorem) $\to$ Starobinsky term $\gamma R^2$.
-\item The scalaron ($R^2$ degree of freedom) produces an $a^{-\beta}$ power-law term that replaces particle dark matter at the cosmological level; trace coupling to $T_{\mu\nu}$ automatically suppresses this term during the radiation era (BBN protection).
-\item On galactic scales, the same $R^2$ scalaron enhances gravity by $\mu \to 4/3$ at sub-Compton scales (Paper~III), coinciding with the MOND phase-space factor $V_3/V_2 = 4/3$ (Paper~II).
-\item Solar system compatibility, by contrast, does \textit{not} follow from this chain. For a purely quadratic $f(R)$ the quantity $f_{RR}$ is constant, so the scalaron mass is curvature- and hence density-independent and no chameleon screening operates. An earlier version of this paper claimed such screening; that claim is withdrawn, and compatibility with local gravity tests is left open (Paper~III \cite{Geiger2026c}).
-\end{itemize}
+The motivation was an initially disturbed state and a preference for a finite relaxation rate. A principle of maximum entropy production does not follow from these assumptions. Equating it to stationarity of an action would require the missing variational argument of Sec.~\ref{subsec:thermodynamic}. We choose a bounded response as a hypothesis that can be confronted with data.
 
-The resulting Lagrangian $\mathcal{L} = R/(16\pi G) + \gamma R^2 + \frac{1}{2}(\partial\phi)^2 - V_{\mathrm{PT}}(\phi)$ has its \textit{form} fully determined by the two axioms; only the \textit{numerical values} of $\gamma$, $V_0$, and $\phi_0$ are fixed by data. This deductive closure -- from assumptions to a unique Lagrangian to falsifiable predictions -- is what elevates the CRM from a phenomenological fit to a theoretical framework.
-
-\textit{Scope of the series.} What this series claims is the background expansion history and the cosmological fits reported in Papers~I--III. The $f(R)$ perturbation sector and the local-gravity sector are \textit{not} claimed. Two points must be stated plainly. First, the analytic sector with $\gamma \sim H_0^{-2}$, from which the scalaron mass and the Compton wavelength are derived, does not satisfy the Cassini bound on the post-Newtonian parameter $\gamma_{\mathrm{PPN}}$: without a screening mechanism the fifth force is unsuppressed in the solar system (Paper~III \cite{Geiger2026c}). Second, none of the published fits of this series contains $\gamma$ as a parameter: the Planck fit of Paper~III varies $(\alpha_{M,0}, n)$ alongside the standard cosmological parameters, and the Pantheon+ fit of Paper~II varies $(\Omega_m, k, a_{\mathrm{trans}}, M)$. The cosmological fits are therefore carried by a separate effective-field-theory parametrization of the perturbation sector, not by a numerical evaluation of the analytic sector; the two are distinct parametrizations rather than two branches of a single calculation. Translating the constraint $\alpha_{M,0} \sim 10^{-3}$ into the $f(R)$ identification used here gives a coupling roughly four orders of magnitude smaller than the analytic sector assumes, and of opposite sign. Whether a single $f(R)$ model covers both regimes is an open question of this series and is not decided here.
-
+For metric $f(R)=R+\varepsilon R^2$, $\varepsilon=16\pi G\gamma>0$, the trace equation has a scalar mass squared $1/(6\varepsilon)$. Its independence of density rules out screening by a density-dependent scalar mass in this particular theory. An earlier screening argument is withdrawn. The timing of oscillations matters if one attempts to interpret the power in Paper~II as a scalaron contribution. A numerical factor $4/3$ also occurs in an unscreened linear limit of metric $f(R)$ gravity under separate normalisation assumptions. Neither occurrence derives a galactic force law. The local tests and the independent field content of Paper~IV must be assessed separately.
 
 % ===================================================================
 % 9. CONCLUSION AND OUTLOOK
@@ -709,24 +631,9 @@ The resulting Lagrangian $\mathcal{L} = R/(16\pi G) + \gamma R^2 + \frac{1}{2}(\
 \section{Conclusion and Outlook}
 \label{sec:conclusion}
 
-This paper has shown:
+A bounded, increasing curvature term yields a definite background prediction, $w_{\rm eff}<-1$ at every finite $a>0$, with a finite asymptotic expansion rate. Its inferred size depends strongly on how the sharpness is weighted. Correcting a distance-integral error reduces the improvement over flat $\Lambda$CDM for Pantheon+ to $\Delta\chi^2=-3.79$. The two extra parameters leave the nominal AIC nearly tied. The onset of acceleration inferred from the corrected fit is earlier than in the reference fit. It gives no support to the previous explanation of enhanced growth through later acceleration.
 
-\begin{enumerate}
-\item A game-theoretic framework for cosmology -- the Nash equilibrium between null space and spacetime bubble -- naturally leads to a model in which physical laws appear as emergent equilibrium conditions. The game-theoretic axioms possess an exact thermodynamic equivalence (Nash equilibrium $\leftrightarrow$ thermodynamic equilibrium, $\tanh$ saturation $\leftrightarrow$ MEPP dynamics), grounding the framework in the Jacobson tradition of gravity as a thermodynamic equation of state \cite{Jacobson1995}.
-\item The resulting \textit{Curvature Relaxation Model} (CRM) explains accelerated expansion without dark energy and passes the test against 1,590 Pantheon+ SN~Ia data points after the $z>0.01$ mask \cite{Scolnic2022}: $\Delta\chi^2 = -12.2$ (diagonal) / $-11.2$ (full covariance matrix), $\Delta\mathrm{AIC} = -8.2$ / $-7.2$, and comparable cross-validation performance (0.4499 vs.\ 0.4519).
-\item Model selection is mixed: $\chi^2$ and AIC favor CRM, BIC favors $\Lambda$CDM, and 5-fold cross-validation is comparable but not decisive without fold-level variance estimates. Four alternative functional forms yield $\Delta\chi^2 \approx -9$ to $-12$, reducing but not eliminating the risk that the improvement reflects extra late-time flexibility.
-\item MCMC-based parameter uncertainties ($\Omega_m = 0.368 \pm 0.024$) and the homogeneous-background analysis (no Big Rip, asymptotically de~Sitter) support phenomenological consistency, while publication-ready convergence diagnostics and a direct CPL/CMB/BAO comparison remain necessary.
-\item The CRM makes testable predictions: a later acceleration transition ($z_{\mathrm{acc}} = 0.52$ vs.\ $0.84$ in $\Lambda$CDM) and a distinctive effective equation-of-state history that must be checked against DESI BAO, CMB, and supernova combinations rather than interpreted as persistent physical phantomness. Already now, the CRM prediction of an extended growth phase finds empirical support from JWST observations of unexpectedly massive galaxies at high redshifts \cite{Labbe2023, BoylanKolchin2023} and the statistically improbable existence of massive clusters such as El~Gordo \cite{Asencio2023}.
-\item The convergence of three independent approaches (CRM, Finsler gravity, Cosmological Teleodynamics) points toward a possible paradigm shift: \textit{dark energy as an independent entity may be superfluous.}
-\end{enumerate}
-
-\textbf{Next steps} include: (a)~testing against Planck CMB and DESI BAO data (the full Pantheon+ covariance matrix has already been taken into account), (b)~computation of CMB power spectrum and structure growth predictions ($f\sigma_8$), (c)~exploration of the connection between CRM and Finsler geometry, (d)~development of a covariant formulation of $\Phi(a)$ from the Ricci scalar~$R$, (e)~investigation of quantum mechanical foundations of the curvature return potential, and (f)~combination with local distance ladder data for direct $H_0$ determination.
-
-\textbf{Outlook: Unification with MOND -- A universe without a dark sector?} A particularly fascinating perspective opens up through the combination of the CRM with \textit{Modified Newtonian Dynamics} (MOND) \cite{Milgrom1983}. While the CRM eliminates dark energy as a geometric effect, MOND replaces dark matter through modified gravitational dynamics on galactic scales. Both frameworks converge on the prediction that structures form earlier and more efficiently than in $\Lambda$CDM -- the CRM through an extended matter-dominated era ($z_{\mathrm{acc}} = 0.52$), MOND through effectively stronger gravity at low accelerations \cite{Asencio2023}. A preliminary analysis with a purely baryonic universe ($\Omega_m = \Omega_b \approx 0.05$) and an extended geometric potential $\Omega_\Phi(a) = \Phi_0 \cdot f_{\mathrm{tanh}}(a) + \alpha \cdot a^{-\beta}$ yields $\Delta\chi^2 = -26.3$ and $\Delta\mathrm{AIC} = -16.3$ relative to $\Lambda$CDM -- \textit{substantially outperforming both the standard CRM and $\Lambda$CDM}. The MCMC posterior analysis yields $\beta = 2.02 \pm 0.20$, which corresponds exactly to the scaling of spatial curvature ($a^{-2}$). ``Dark matter'' would thus be a dynamic curvature effect, not a particle. This result requires a full relativistic treatment (e.g., TeVeS or AeST \cite{Bekenstein2004,Skordis2021}) and will be analyzed in detail in a companion paper.
-
-\begin{quote}
-\textit{``Sometimes the most elegant explanation is not a new force, but a relaxing constraint.''}
-\end{quote}
+Including DESI DR2 with a free scale gives a modest nominal AIC advantage for CRM and a positive BIC difference. The data also admit a vacuum-inspired term linear in $H$. A mixed fit reduces $\chi^2$ further, but a constant in place of its CRM profile performs almost as well. Measurements of the expansion rate in narrow redshift intervals, combined with a consistent model of growth, could test this distinction. The physical origin of the residual remains open.
 
 % ===================================================================
 % BIBLIOGRAPHY
@@ -740,23 +647,32 @@ The author thanks the developers of \texttt{CLASS} \cite{Blas2011} and
 \texttt{emcee} \cite{ForemanMackey2013} for making their codes publicly
 available.
 
-\paragraph{AI tools.}
-AI-based tools (Claude by Anthropic; Copilot by Microsoft/GitHub; Gemini by Google DeepMind) were used
-for code development, numerical analysis, literature review, and editorial
-support. All physical hypotheses, mathematical derivations, and scientific
-interpretation are solely the author's work.
 \end{acknowledgments}
 
 \paragraph{Funding information.}
 This research received no external funding.
 
-\paragraph{Data availability.}
-The Pantheon+ supernova data \cite{Scolnic2022} are publicly available.
-All analysis code and numerical results are available at
-\url{https://github.com/research-line/crm-cosmology}
-(DOI: \href{https://doi.org/10.5281/zenodo.18728936}{10.5281/zenodo.18728936}).
+\paragraph{Data and code.}
+Links to the public observations appear with the respective analyses. The \href{https://github.com/research-line/crm-cosmology}{series repository} contains historical scripts. Their results must be read with the corrections reported here. Versioned manuscripts are archived under the \href{https://doi.org/10.5281/zenodo.18728935}{series DOI}.
+
+\section*{AI disclosure}
+AI systems were used extensively for research discussions, source checks, mathematical analysis, code development, numerical tests, writing, translation and typesetting. Earlier work used Claude (Anthropic), Copilot (Microsoft/GitHub) and Gemini (Google). The revision used OpenAI Codex and Gemini, including separate critical reviews of selected claims. Computational checks include saved results, checksums and comparisons of independent implementations for the revised distance calculations. These reviews have a stated scope and do not constitute external peer review. The author is responsible for the published content.
 
 \begin{thebibliography}{99}
+
+\bibitem{Brout22a}
+D. Brout et al., The Pantheon+ Analysis: Cosmological Constraints,
+\href{https://arxiv.org/abs/2202.04077}{Astrophys. J. \textbf{938}, 110 (2022)}.
+
+\bibitem{VwZ26}
+L. van Waerbeke and A. Zhitnitsky,
+DESI results and dark energy from QCD topological sectors.
+\href{https://doi.org/10.1103/16mj-vjg9}{Phys. Rev. D \textbf{114}, 103509 (2026)}.
+
+\bibitem{Lee26exp}
+D. H. Lee et al., Evolving Dark Energy Is Vacuum Energy After All,
+\href{https://doi.org/10.3847/1538-4357/aeb9cc}{Astrophys. J. \textbf{1012}, 172 (2026)},
+\href{https://arxiv.org/abs/2606.20036v3}{arXiv:2606.20036v3}.
 
 \bibitem{Riess1998}
 Riess, A.\,G.\ et al.\ (1998).
@@ -842,12 +758,6 @@ Emergent Perspective of Gravity and Dark Energy.
 \textit{Research in Astronomy and Astrophysics}, 12(8), 891.
 \href{https://doi.org/10.1088/1674-4527/12/8/003}{DOI: 10.1088/1674-4527/12/8/003}.
 
-\bibitem{Euclid2024}
-Euclid Collaboration (2025).
-Euclid Quick Data Release (Q1) -- Data release overview.
-ESA/Euclid Consortium.
-\href{https://doi.org/10.48550/arXiv.2503.15302}{DOI: 10.48550/arXiv.2503.15302}.
-
 \bibitem{Casimir1948}
 Casimir, H.\,B.\,G.\ (1948).
 On the attraction between two perfectly conducting plates.
@@ -876,19 +786,13 @@ DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmologic
 Efstratiou, D., Paraskevas, E.\,A.\ \& Perivolaropoulos, L.\ (2026).
 Addressing the DESI DR2 phantom-crossing anomaly and enhanced $H_0$ tension with reconstructed scalar-tensor gravity.
 \textit{Physical Review D}, 113(12), 123525.
-\href{https://doi.org/10.1103/PhysRevD.113.123525}{DOI: 10.1103/PhysRevD.113.123525}.
+\href{https://doi.org/10.1103/zdcg-4sdf}{DOI: 10.1103/zdcg-4sdf}.
 
 \bibitem{Scolnic2022}
 Scolnic, D.\ et al.\ (2022).
 The Pantheon+ Analysis: The Full Data Set and Light-curve Release.
 \textit{The Astrophysical Journal}, 938(2), 113.
 \href{https://doi.org/10.3847/1538-4357/ac8b7a}{DOI: 10.3847/1538-4357/ac8b7a}.
-
-\bibitem{KassRaftery1995}
-Kass, R.\,E.\ \& Raftery, A.\,E.\ (1995).
-Bayes Factors.
-\textit{Journal of the American Statistical Association}, 90(430), 773--795.
-\href{https://doi.org/10.1080/01621459.1995.10476572}{DOI: 10.1080/01621459.1995.10476572}.
 
 \bibitem{ForemanMackey2013}
 Foreman-Mackey, D.\ et al.\ (2013).
@@ -914,29 +818,11 @@ The El Gordo galaxy cluster challenges $\Lambda$CDM for any plausible collision 
 \textit{The Astrophysical Journal}, 954(2), 162.
 \href{https://doi.org/10.3847/1538-4357/ace62a}{DOI: 10.3847/1538-4357/ace62a}.
 
-\bibitem{Miller2018}
-Miller, T.\,B.\ et al.\ (2018).
-A massive core for a cluster of galaxies at a redshift of 4.3.
-\textit{Nature}, 556(7702), 469--472.
-\href{https://doi.org/10.1038/s41586-018-0025-2}{DOI: 10.1038/s41586-018-0025-2}.
-
 \bibitem{Milgrom1983}
 Milgrom, M.\ (1983).
 A modification of the Newtonian dynamics as a possible alternative to the hidden mass hypothesis.
 \textit{The Astrophysical Journal}, 270, 365--370.
 \href{https://doi.org/10.1086/161130}{DOI: 10.1086/161130}.
-
-\bibitem{Skordis2021}
-Skordis, C.\ \& Z{\l}o\'snik, T.\ (2021).
-New Relativistic Theory for Modified Newtonian Dynamics.
-\textit{Physical Review Letters}, 127(16), 161302.
-\href{https://doi.org/10.1103/PhysRevLett.127.161302}{DOI: 10.1103/PhysRevLett.127.161302}.
-
-\bibitem{Bekenstein2004}
-Bekenstein, J.\,D.\ (2004).
-Relativistic gravitation theory for the modified Newtonian dynamics paradigm.
-\textit{Physical Review D}, 70(8), 083509.
-\href{https://doi.org/10.1103/PhysRevD.70.083509}{DOI: 10.1103/PhysRevD.70.083509}.
 
 \bibitem{HuSawicki2007}
 Hu, W.\ \& Sawicki, I.\ (2007).
@@ -949,24 +835,6 @@ Jacobson, T.\ (1995).
 Thermodynamics of Spacetime: The Einstein Equation of State.
 \textit{Physical Review Letters}, 75(7), 1260--1263.
 \href{https://doi.org/10.1103/PhysRevLett.75.1260}{DOI: 10.1103/PhysRevLett.75.1260}.
-
-\bibitem{JacobsonNonRiemannian2026}
-Martinez, J.\,N., Rodriguez-Ruiz, J.\,F.\ \& Rodriguez, Y.\ (2026).
-Jacobson's thermodynamic approach to classical gravity applied to non-Riemannian geometries: remarks on the simplicity of Nature.
-\textit{Preprint}, arXiv:2602.00422.
-\href{https://doi.org/10.48550/arXiv.2602.00422}{DOI: 10.48550/arXiv.2602.00422}.
-
-\bibitem{Dewar2003}
-Dewar, R.\ (2003).
-Information theory explanation of the fluctuation theorem, maximum entropy production and self-organized criticality in non-equilibrium stationary states.
-\textit{Journal of Physics A: Mathematical and General}, 36(3), 631--641.
-\href{https://doi.org/10.1088/0305-4470/36/3/303}{DOI: 10.1088/0305-4470/36/3/303}.
-
-\bibitem{Wolpert2006}
-Wolpert, D.\,H.\ (2006).
-Information Theory -- The Bridge Connecting Bounded Rational Game Theory and Statistical Physics.
-In: \textit{Complex Engineered Systems}, Springer, 262--290.
-\href{https://doi.org/10.1007/3-540-32834-3_12}{DOI: 10.1007/3-540-32834-3\_12}.
 
 \bibitem{Harris2020}
 Harris, C.\,R.\ et al.\ (2020).
@@ -985,12 +853,6 @@ Hunter, J.\,D.\ (2007).
 Matplotlib: A 2D Graphics Environment.
 \textit{Computing in Science \& Engineering}, 9(3), 90--95.
 \href{https://doi.org/10.1109/MCSE.2007.55}{DOI: 10.1109/MCSE.2007.55}.
-
-\bibitem{GelmanRubin1992}
-Gelman, A.\ \& Rubin, D.~B.\ (1992).
-Inference from Iterative Simulation Using Multiple Sequences.
-\textit{Statistical Science}, 7(4), 457--472.
-\href{https://doi.org/10.1214/ss/1177011136}{DOI: 10.1214/ss/1177011136}.
 
 \bibitem{Chevallier2001}
 Chevallier, M.\ \& Polarski, D.\ (2001).
@@ -1011,22 +873,12 @@ The Cosmic Linear Anisotropy Solving System (CLASS) II: Approximation schemes.
 \href{https://doi.org/10.1088/1475-7516/2011/07/034}{DOI: 10.1088/1475-7516/2011/07/034}.
 
 \bibitem{Geiger2026c}
-Geiger, L.\ (2026).
-Microscopic Foundations of the Curvature Relaxation Model: From Quantum Geometry to Macroscopic Saturation.
-Companion paper (Paper~III), submitted simultaneously.
-\href{https://doi.org/10.5281/zenodo.18728936}{DOI: 10.5281/zenodo.18728936}.
+L. Geiger, Candidate Field Dynamics for the Curvature Relaxation Model.
+\href{https://doi.org/10.5281/zenodo.18728935}{CRM series, Paper~III (2026)}.
 
 \bibitem{Geiger2026d}
-Geiger, L.\ (2026).
-The Galactic--Cosmological Nexus: Connecting CRM to MOND Dynamics via Curvature Saturation.
-Companion paper (Paper~IV), submitted simultaneously.
-\href{https://doi.org/10.5281/zenodo.18728936}{DOI: 10.5281/zenodo.18728936}.
-
-\bibitem{Kovacs2026}
-G.~Kovacs (2026).
-Gravity Imprints, Time Fades: A Curvature-Memory Relaxation Model with Exact MOND Steady State.
-Non-peer-reviewed manuscript v4.4, March 2026.
-Available at \url{https://vixra.org/abs/2604.0006}.
+L. Geiger, Testing a Link between Cosmic Relaxation and Galaxy Dynamics.
+\href{https://doi.org/10.5281/zenodo.18728935}{CRM series, Paper~IV (2026)}.
 
 \bibitem{Stichel2016}
 Stichel, P.\,C.\ (2016).

@@ -1,0 +1,26 @@
+{
+  "TT": {
+    "filename": "COM_PowerSpect_CMB-TT-full_R3.01.txt",
+    "sha": "ccf3113604020536f6f13ccf51680a7316ad0f32da558eee7f625e613bdd5522",
+    "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_PowerSpect_CMB-TT-full_R3.01.txt",
+    "n": 2507,
+    "selected": 2471,
+    "lmax": 2508
+  },
+  "TE": {
+    "filename": "COM_PowerSpect_CMB-TE-full_R3.01.txt",
+    "sha": "8b2c97d8865ebfdfb2b23c3e6883a39820734b804ba6e353533657b3a2f71425",
+    "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_PowerSpect_CMB-TE-full_R3.01.txt",
+    "n": 1995,
+    "selected": 1967,
+    "lmax": 1996
+  },
+  "EE": {
+    "filename": "COM_PowerSpect_CMB-EE-full_R3.01.txt",
+    "sha": "c865c56fe215e17e45eeed1069ddcd7d13365735f439fd63cc9c9325db97d67f",
+    "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_PowerSpect_CMB-EE-full_R3.01.txt",
+    "n": 1995,
+    "selected": 1967,
+    "lmax": 1996
+  }
+}

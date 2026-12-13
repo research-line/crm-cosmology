@@ -7,6 +7,18 @@ and this project adheres to open-science preprint versioning tied to Zenodo arch
 
 ## [Unreleased]
 
+## [Papers 8.5](https://doi.org/10.5281/zenodo.25166700) - 2026-12-13
+
+This edition revises all eight core preprints. It restores qualifications from 8.0 that were missing in 8.1–8.4. The Python package retains version 1.3.2. The [calculation guide](scripts/validation/crm85/README.md) and its [German translation](scripts/validation/crm85/README_de.md) document inputs and fixed-parameter checks.
+
+- **Paper I** corrects a distance-integration error and the initialization of a sampler that left the transition parameter fixed. The revised Pantheon+ comparison gives a nominal ΔAIC of +0.21. Adding DESI DR2 with a free distance scale gives −2.07. A hybrid with a QCD-inspired term does not establish a preference for a new component.
+- **Paper II** withdraws a preference for a power near two. The historical compressed-data reconstruction gives +1.71 in AIC and +33.98 in BIC for eight parameters against two. It illustrates the sensitivity to the drag scale and baryon loading. The point at z = 0.15 is SDSS-MGS.
+- **Paper III** separates the canonical reconstruction bound, the single-plateau obstruction and the historical half-braiding proxy. It withdraws the significance inference from a one-sided prior and reports dynamical and quasistatic comparisons with their failed cases.
+- **Paper IV** corrects the current variation, gives a critical exterior solution and derives a charge bound. SPARC comparisons use identical radial samples, a quality subset and tests withholding one galaxy at a time.
+- The six completed pairs in the perturbation test, the missing pairing, fixed radius masks, eight PDF hashes and source hashes are explicit regression checks. Legacy figures and pre-8.5 analysis scripts are retained for historical comparison.
+
+## Earlier repository changes
+
 ### Changed
 - **Manuscript & Publication Artifact Synchronization, PyMuPDF Text-Layer Verification & Automated Contract Testing (RESEARCH_GITHUB_CHECK: 2026-11-07):**
   - Synchronized all 8 canonical manuscript TeX files and publication PDFs (Paper1_DE, Paper1_EN, Paper2_DE, Paper2_EN, Paper3_DE, Paper3_EN, Paper4_DE, Paper4_EN) from the OneDrive research workspace into papers/.

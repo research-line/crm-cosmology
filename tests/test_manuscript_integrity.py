@@ -2,6 +2,8 @@
 
 from pathlib import Path
 import re
+import hashlib
+import json
 import pytest
 
 try:
@@ -13,14 +15,14 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 PAPERS_DIR = REPO_ROOT / "papers"
 
 PAPERS = [
-    ("Paper1_DE", 15),
-    ("Paper1_EN", 14),
-    ("Paper2_DE", 21),
-    ("Paper2_EN", 20),
-    ("Paper3_DE", 35),
-    ("Paper3_EN", 23),
-    ("Paper4_DE", 20),
-    ("Paper4_EN", 19),
+    ("Paper1_DE", 11),
+    ("Paper1_EN", 11),
+    ("Paper2_DE", 11),
+    ("Paper2_EN", 10),
+    ("Paper3_DE", 14),
+    ("Paper3_EN", 13),
+    ("Paper4_DE", 12),
+    ("Paper4_EN", 11),
 ]
 
 
@@ -38,31 +40,53 @@ def test_manuscript_artifacts_presence_and_sizes():
         assert pdf_path.stat().st_size > 200_000, f"PDF file too small: {pdf_path.name}"
 
 
-def test_manuscript_pdf_page_counts_and_textlayer():
-    """Verify PDF page counts and ensure zero mojibake replacement characters."""
-    if fitz is None:
-        pytest.skip("PyMuPDF (fitz) not installed in current environment")
+def test_edition_manifest():
+    """Identify both the published PDFs and their LF-normalized TeX sources."""
+    path = REPO_ROOT / "scripts" / "validation" / "crm85" / "papers.json"
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    assert manifest["version"] == "8.5"
+    assert set(manifest["files"]) == {stem for stem, _ in PAPERS}
+    for stem, pages in PAPERS:
+        pdf = (PAPERS_DIR / f"{stem}.pdf").read_bytes()
+        tex = (PAPERS_DIR / f"{stem}.tex").read_bytes().replace(b"\r\n", b"\n")
+        record = manifest["files"][stem]
+        assert pages == record["pages"]
+        assert len(pdf) == record["bytes"]
+        assert hashlib.sha256(pdf).hexdigest() == record["pdf_sha256"]
+        assert hashlib.sha256(tex).hexdigest() == record["tex_sha256"]
+        assert tex.count(b"\\begin{document}") == tex.count(b"\\end{document}") == 1
+        assert tex.count(b"\\bibitem") == record["citations"]
 
+
+def _pages(path):
+    if fitz is not None:
+        with fitz.open(path) as doc:
+            return [page.get_text() for page in doc]
+    reader = pytest.importorskip("pypdf", reason="install the pdf extra for text checks").PdfReader(path)
+    return [page.extract_text() for page in reader.pages]
+
+
+def test_manuscript_pdf_page_counts_and_textlayer():
+    """Check each edition-specific page count, each page's text and the two languages."""
     total_pages = 0
     total_chars = 0
-
-    for stem, min_pages in PAPERS:
-        pdf_path = PAPERS_DIR / f"{stem}.pdf"
-        doc = fitz.open(pdf_path)
-        page_count = len(doc)
-        total_pages += page_count
-        assert page_count >= min_pages, f"{stem}.pdf page count {page_count} < expected min {min_pages}"
-
-        text = ""
-        for page in doc:
-            text += page.get_text()
-
+    for stem, expected in PAPERS:
+        pages = _pages(PAPERS_DIR / f"{stem}.pdf")
+        assert len(pages) == expected, stem
+        total_pages += len(pages)
+        text = "\n".join(pages)
         total_chars += len(text)
-        assert "\ufffd" not in text, f"Mojibake character \\ufffd detected in {stem}.pdf"
-        assert len(re.findall(r"\[\?\]", text)) == 0, f"Broken citation [?] detected in {stem}.pdf"
-
-    assert total_pages >= 160, f"Total page count {total_pages} unexpectedly low"
-    assert total_chars >= 600_000, f"Total text layer character count {total_chars} unexpectedly low"
+        assert all(len(page.strip()) > 850 for page in pages), stem
+        assert "\ufffd" not in text, stem
+        assert "[?]" not in text and "??" not in text, stem
+        assert "Lukas Geiger" in text, stem
+        if stem.endswith("_DE"):
+            assert text.count(" und ") > 70, stem
+            assert len(re.findall(r"[äöüÄÖÜß]", text)) > 360, stem
+        else:
+            assert text.count(" the ") > 180 and text.count(" und ") < 10, stem
+    assert total_pages == 93
+    assert total_chars > 360_000
 
 
 def test_manuscript_tex_zero_sensitive_leaks():

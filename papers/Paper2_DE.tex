@@ -1,12 +1,10 @@
-\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
-
-\usepackage{cmap}
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix,10pt,showkeys]{revtex4-2}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+\usepackage[ngerman]{babel}
 \input{glyphtounicode.tex}
 \pdfgentounicode=1
-\usepackage[ngerman]{babel}
 
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -15,9 +13,7 @@
 \usepackage{tabularx}
 \usepackage{xcolor}
 \usepackage{array}
-\usepackage{float}
-\usepackage{microtype}
-\usepackage{xurl}
+
 \usepackage{graphicx}
 \graphicspath{{../figures/}}
 \usepackage{tikz}
@@ -51,13 +47,17 @@
 \g@addto@macro\@arrayparboxrestore{\emergencystretch=3em\raggedright\let\\\tabularnewline}
 \makeatother
 
+\usepackage{microtype}
+\usepackage{xurl}
+\definecolor{CRMink}{HTML}{183D5B}
+\definecolor{CRMteal}{HTML}{006462}
 \usepackage{hyperref}
 \makeatletter
 \renewcommand*{\HyperDestNameFilter}[1]{ger.#1}
 \makeatother
 
 \hypersetup{
-    pdftitle={CRM-MOND-Vereinigung: Ein baryonisches Universum ohne Dunkle Materie},
+    pdftitle={Ein rein baryonischer Hintergrund? Krümmungsrelaxation mit MOND-inspirierter Dynamik im Test},
     pdfauthor={Lukas Geiger},
     pdflang={de-DE},
     bookmarksnumbered=true,
@@ -65,1155 +65,840 @@
     pdfpagemode=UseOutlines,
     pdfstartview={FitH},
     colorlinks=true,
-    linkcolor=black,
-    urlcolor=blue,
-    citecolor=black
+    linkcolor=CRMink,
+    urlcolor=CRMteal,
+    citecolor=CRMteal
 }
 
+\hypersetup{pdflang={de-DE},pdfdisplaydoctitle=true,
+  pdfsubject={Kosmologie, Arbeit II der CRM-Reihe},
+  pdfkeywords={Krümmungs-Rückgabemodell, MOND, Dunkle Materie, Dunkle Energie, baryonisches Universum, Pantheon+, modifizierte Gravitation, geometrische Kosmologie}}
+\setlength{\emergencystretch}{1.2em}
 \begin{document}
-
+\shorthandoff{"}
+\makeatletter
+\def\Dated@name{}
+\def\@keys@name{Schlagwörter: }
+\def\acknowledgmentsname{Danksagung}
+\makeatother
 % ===================================================================
 % TITELSEITE
 % ===================================================================
-
-\title{CRM-MOND-Vereinigung: Ein baryonisches Universum ohne Dunkle Materie \texorpdfstring{---}{--} Ersetzung des Teilchen-Darksektors durch Raumzeit-Geometrie}
-
+\title{Ein rein baryonischer Hintergrund? Krümmungsrelaxation mit MOND-inspirierter Dynamik im Test}
 \author{Lukas Geiger}
-\email{https://orcid.org/0009-0005-7296-1534}
-\affiliation{Unabh\"angiger Forscher, Bernau, Deutschland}
-
-\date{Oktober 2026}
-
+\homepage{https://orcid.org/0009-0005-7296-1534}
+\affiliation{Unabhängiger Forscher, Bernau, Deutschland}
+\date{Arbeit~II der CRM-Reihe \enspace $\cdot$ \enspace Dezember 2026}
 \begin{abstract}
-Wir schlagen ein vereinheitlichtes geometrisches Rahmenwerk vor, das sowohl Dunkle Energie als auch partikuläre Dunkle Materie durch Raumzeit-Krümmung ersetzt. Aufbauend auf dem Krümmungs-Rückgabemodell (CRM) \cite{Geiger2026} erweitern wir das Modell zu einem Universum mit ausschließlich baryonischer Materie ($\Omega_b \approx 0{,}05$), kompatibel mit MOND \cite{Milgrom1983}. Drei zentrale Neuerungen werden eingeführt: (i)~eine \textit{laufende Krümmungskopplung} $\beta_{\mathrm{eff}}(a)$, die von CDM-artig ($\beta \approx 2{,}8$) zu krümmungsartig ($\beta \approx 2{,}0$) übergeht; (ii)~eine skalenabhängige MOND-Hintergrundkopplung $\mu(a) = \sqrt{\pi}$ bei späten Zeiten, $\mu \to 1$ bei $z > 4000$, die Frühe Dunkle Energie überflüssig macht; und (iii)~ein geometrischer Potenzgesetz-Term $\alpha \cdot a^{-\beta}$, der die kosmologische Rolle der Dunklen Materie ersetzt. Gemeinsam getestet gegen 1.590 Pantheon+-Supernovae, Planck-CMB-Observablen und 9 BAO-Messungen erreicht die bevorzugte Variante $\Delta\chi^2 = -5{,}5$ gegenüber $\Lambda$CDM bei $H_0 = 67{,}3$\,km/s/Mpc mit null Früher Dunkler Energie, passt Planck exakt ($\ell_A = 301{,}471$, $\mathcal{R} = 1{,}7502$) und nutzt nur 6 freie Parameter. Die reine SN-Analyse liefert $\Delta\chi^2 = -26{,}3$ mit MCMC-Posterior $\beta = 2{,}02 \pm 0{,}20$, was Krümmungsskalierung bestätigt. Das Scalaron erzeugt testbare Signaturen: $\mu(k,a) \neq 1$, gravitational slip $\eta \neq 1$, aber Lensing $\Sigma = 1$ -- eine Kombination, die dieses Framework von CDM unterscheidet.
+Wir prüfen, ob ein baryonischer Hintergrund mit Krümmungsrelaxation und einem zusätzlichen Potenzgesetz die gewöhnlich einem dunklen Sektor zugeschriebenen Entfernungen nachbilden kann. Der korrigierte Fit an 1\,590 Lichtkurven von Pantheon+ ergibt $\chi^2=1398{,}72$ gegenüber $1402{,}92$ im flachen $\Lambda$CDM. Legt man den zusätzlichen Exponenten auf den Materiewert $\beta=3$ fest, steigt $\chi^2$ um nur $0{,}20$. Die frühere Folgerung eines bevorzugten Exponenten nahe zwei entfällt. Die Skalaronmasse in Arbeit~III verhindert im betrachteten Beispiel eine Deutung als früh oszillierende Materie. Der Nachfolgekandidat in Arbeit~IV bleibt offen. Unabhängig davon rekonstruieren wir eine Erweiterung auf frühe Zeiten mit laufendem Exponenten und MOND-inspiriertem Hintergrundfaktor. Bei neun historischen Messgrößen der baryonischen akustischen Oszillationen und zwei komprimierten Zielwerten der kosmischen Hintergrundstrahlung gewinnt eine Rekonstruktion mit acht Parametern $10{,}29$ in $\chi^2$ gegenüber einer Referenz mit zwei Parametern. Die nominalen Differenzen in AIC und BIC betragen $+1{,}71$ und $+33{,}98$. Die Wahl der Baryonenlast, des Verschiebungsparameters und der Datenbehandlung verändert die angepasste Expansionsskala. Ein eindeutiger Wert der Hubble-Konstanten folgt daraus nicht. Diese Rechnungen prüfen den Hintergrund. Eine Theorie ohne nichtbaryonische Dunkle Materie muss auch primordiale Häufigkeiten, Störungen, Galaxiendynamik und Gravitationslinsen in Haufen reproduzieren.
 \end{abstract}
-
 \keywords{Krümmungs-Rückgabemodell, MOND, Dunkle Materie, Dunkle Energie, baryonisches Universum, Pantheon+, modifizierte Gravitation, geometrische Kosmologie}
-
-\thanks{Arbeit~II in der CRM-Serie.}
-
 \maketitle
-
-
 % -------------------------------------------------------------------
 % 1. EINLEITUNG
 % -------------------------------------------------------------------
 \section{Einleitung: Das Problem des Dunklen Sektors}
 \label{sec:intro}
-
-Das kosmologische Standardmodell $\Lambda$CDM beschreibt das Energiebudget des Universums als bestehend aus etwa 5\% baryonischer Materie, 27\% kalter Dunkler Materie (CDM) und 68\% Dunkler Energie ($\Lambda$) \cite{Planck2020}. Trotz seines bemerkenswerten empirischen Erfolgs impliziert dieses Modell, dass \textit{95\% des Universums aus Entitäten bestehen, die niemals direkt nachgewiesen wurden}.
-
-Zwei unabhängige Forschungsrichtungen stellen dieses Bild in Frage:
-
-\begin{enumerate}
-\item \textbf{Das Curvature Relaxation Model (CRM; dt.\ Krümmungs-Rückgabemodell)} \cite{Geiger2026}: Das CRM ersetzt die kosmologische Konstante $\Lambda$ durch ein zeitabhängiges Krümmungs-Rückgabepotential $\Omega_\Phi(a)$ und erklärt die beschleunigte Expansion als geometrisches "`Gedächtnis"' statt als neue Energieform. Getestet an 1.590 Pantheon+-Supernovae liefert das CRM $\Delta\chi^2 = -12{,}2$ relativ zu $\Lambda$CDM.
-
-\item \textbf{Modifizierte Newtonsche Dynamik (MOND)} \cite{Milgrom1983}: MOND modifiziert die Gravitationsdynamik bei Beschleunigungen unterhalb von $a_0 \approx 1{,}2 \times 10^{-10}$\,m/s$^2$ und sagt galaktische Rotationskurven, die baryonische Tully-Fisher-Relation \cite{McGaugh2016} und die radiale Beschleunigungsrelation \cite{Lelli2017} erfolgreich vorher -- ohne Dunkle Materie zu benötigen (für einen umfassenden Überblick siehe \cite{FamaeyMcGaugh2012}).
-\end{enumerate}
-
-Die zentrale Frage dieses Papers lautet: \textit{Können beide Rahmenwerke zu einem einzigen Modell vereint werden, das den gesamten Teilchen-Darksektor durch Raumzeit-Geometrie ersetzt?}
-
+Das kosmologische Standardmodell beschreibt die Expansion und einen großen Teil der beobachteten Strukturbildung mithilfe einer kosmologischen Konstante und kalter Dunkler Materie \cite{Planck2020}. Zwei Fragen motivieren diese Arbeit. Kann ein begrenzter Krümmungsbeitrag die mit der späten Beschleunigung verbundenen Entfernungen wiedergeben? Kann eine veränderte Gravitationsdynamik einen Teil der Effekte erklären, die unsichtbarer Materie zugeschrieben werden?
+Arbeit~I \cite{Geiger2026} untersucht die erste Frage mit einem bestimmten Hintergrundprofil. Die modifizierte Newtonsche Dynamik (MOND) \cite{Milgrom1983,FamaeyMcGaugh2012} behandelt die zweite Frage in Systemen mit kleinen Beschleunigungen. Beide Beschreibungen betreffen verschiedene Messgrößen. Eine veränderte Kraft innerhalb einer Galaxie bestimmt die Friedmann-Gleichung nicht. Wir trennen deshalb jede weitere Annahme von ihrer jeweiligen Prüfung.
 \subsection{Die Kompatibilitätsfrage}
-
-Auf den ersten Blick befassen sich CRM und MOND mit unterschiedlichen "`dunklen"' Problemen:
-\begin{itemize}
-\item CRM ersetzt \textbf{Dunkle Energie} (kosmologische Expansion)
-\item MOND ersetzt \textbf{Dunkle Materie} (galaktische Dynamik)
-\end{itemize}
-
-Eine naive Kombination stößt jedoch auf eine fundamentale Spannung: Das Standard-CRM fittet $\Omega_m \approx 0{,}36$, was erhebliche Dunkle Materie impliziert ($\Omega_m - \Omega_b \approx 0{,}31$). Wenn MOND korrekt ist und Dunkle Materie nicht existiert, muss das Modell allein mit $\Omega_m = \Omega_b \approx 0{,}05$ funktionieren.
-
-\subsection{Strukturbildung: Gemeinsame Basis}
-
-Beide Rahmenwerke konvergieren in einer kritischen Vorhersage: Strukturen bilden sich \textit{früher und effizienter} als $\Lambda$CDM erlaubt.
-
-\begin{itemize}
-\item \textbf{CRM:} Der spätere Einsatz der kosmischen Beschleunigung ($z_{\mathrm{acc}} = 0{,}52$ vs.\ $0{,}84$) verlängert die materiedominierte Wachstumsphase \cite{Geiger2026}.
-\item \textbf{MOND:} Verstärkte Gravitationsanziehung bei niedrigen Beschleunigungen führt zu schnellerem gravitativen Kollaps auf großen Skalen \cite{Asencio2023}.
-\end{itemize}
-
-Diese gemeinsame Vorhersage wird durch mehrere Beobachtungsanomalien gestützt: die JWST-"`Universe Breakers"' bei $z > 7$ \cite{Labbe2023, BoylanKolchin2023}, der El~Gordo-Galaxienhaufen bei $z \approx 0{,}87$ (${>}6\sigma$ Spannung mit $\Lambda$CDM) \cite{Asencio2023} und unerwartet reife Protocluster bei $z > 4$ \cite{Miller2018}.
-
-% -------------------------------------------------------------------
-% 2. THEORETISCHES RAHMENWERK
-% -------------------------------------------------------------------
+Am korrigierten Supernovaminimum aus Arbeit~I beträgt der Koeffizient von $a^{-3}$ rund $0{,}341$. Beschränkt man ihn auf $0{,}05$ für die Baryonen und lässt den Rest ersatzlos weg, ändern sich die Entfernungen erheblich. Wir prüfen zuerst, ob ein anderer Hintergrundterm den fehlenden Beitrag liefern kann. Danach untersuchen wir, welche weiteren Voraussetzungen für die Berechnung einer akustischen Skala nötig sind. Abschnitt~\ref{sec:analysis} greift den \href{https://zenodo.org/records/21946248}{früheren Zahlenvergleich} auf.
+\subsection{Strukturbildung}
+Der korrigierte Supernovafit aus Arbeit~I liefert einen früheren Beschleunigungsbeginn als der entsprechende $\Lambda$CDM-Fit. Mit BAO wird der Unterschied kleiner. Eine längere Wachstumsphase durch spätere Beschleunigung lässt sich daraus nicht mehr begründen. Auch bei einer gemessenen Änderung des Hintergrunds bliebe die gravitative Reaktion auf Dichtestörungen zu bestimmen. Frühe Galaxienkandidaten \cite{Labbe2023,BoylanKolchin2023} und der massereiche Haufen El Gordo \cite{Asencio2023} erfordern verschiedene Rotverschiebungsbereiche, Auswahlfunktionen und Wachstumsrechnungen. Keiner dieser Befunde ist eine Vorhersage der vorliegenden Fits.
 \section{Theoretisches Rahmenwerk}
 \label{sec:theory}
-
-\subsection{Das erweiterte Krümmungs-Rückgabemodell}
-
-Im Standard-CRM \cite{Geiger2026} lautet die Friedmann-Gleichung:
-\begin{equation}
-H^2(a) = H_0^2 \left[\Omega_m\,a^{-3} + \Omega_\Phi(a)\right]
-\end{equation}
-mit
-\begin{equation}
-\Omega_\Phi(a) = \Phi_0 \cdot \frac{\tanh\!\big(k\cdot(a - a_{\mathrm{trans}})\big) + s}{1 + s}
-\end{equation}
-
-Für die Erweiterung auf ein Universum mit ausschließlich baryonischem Materieinhalt zerlegen wir das geometrische Potential in zwei Komponenten:
-\begin{equation}
-\begin{split}
-H^2(a) = H_0^2 \Big[&\mu_{\mathrm{eff}}\,\Omega_b\,a^{-3} + \underbrace{\Phi_0 \cdot f_{\mathrm{sat}}(a)}_{\text{geom.\ DE}} \\
-&+ \underbrace{\alpha \cdot a^{-\beta}}_{\text{geom.\ DM}} + f_{\mathrm{EDE}}(a)\Big]
-\end{split}
-\label{eq:extended_cfm}
-\end{equation}
-
-wobei:
-\begin{itemize}
-\item $\mu_{\mathrm{eff}}\,\Omega_b$ die MOND-verstärkte baryonische Materiedichte ist, wobei $\mu_{\mathrm{eff}} \approx 1{,}77$ die gravitative Verstärkung durch die MOND-Interpolationsfunktion auf kosmologischen Skalen kodiert.\footnote{Wir verwenden $\mu_{\mathrm{eff}}$ für die Hintergrund-MOND-Verstärkung und reservieren $\mu(k,a)$ für die modifizierte Poisson-Gleichung auf Störungsebene (Paper~III). Dies sind verschiedene Größen.}
-\item $\Phi_0 \cdot f_{\mathrm{sat}}(a)$ der Sättigungs-Ersatzterm für Dunkle Energie ist (aus dem dynamischen Sättigungsmechanismus)
-\item $\alpha \cdot a^{-\beta}$ ein Potenzgesetz-Term ist, der die \textit{kosmologische} Rolle der Dunklen Materie übernimmt
-\item $f_{\mathrm{EDE}}(a)$ ein parametrischer Beitrag Früher Dunkler Energie ist, der nahe der Rekombination aktiv ist
-\end{itemize}
-
-Die Flachheitsbedingung $H^2(a{=}1)/H_0^2 = 1$ ergibt:
-\begin{equation}
-\mu_{\mathrm{eff}}\,\Omega_b + \Phi_0 \cdot f_{\mathrm{sat}}(1) + \alpha = 1
-\end{equation}
-Beachte, dass bei $a=1$ der erste Term in Gl.~\eqref{eq:extended_cfm} $\mu_{\mathrm{eff}}\,\Omega_b$ ist, nicht $\Omega_b$ allein, da der MOND-Verstärkungsfaktor $\mu_{\mathrm{eff}}$ auf die baryonische Dichte zu allen Epochen einschließlich heute angewendet wird.
-
-\subsection{Spur-Kopplung und BBN-Konsistenz}
+\subsection{Hintergrund und Normierung}
+Es seien $E=H/H_0$, $a=1/(1+z)$ und $t=a_{\rm trans}$. Das verschobene Sättigungsprofil aus Arbeit~I und seine normierte Form lauten
+\begin{align}
+ F(a)&=\frac{\tanh[k(a-t)]+\tanh(kt)}{1+\tanh(kt)},\nonumber\\
+ S(a)&=F(a)/F(1),\qquad k>0,\quad t>0 .
+\end{align}
+Arbeit~I verwendet für späte Zeiten $E^2=ma^{-3}+(1-m)S(a)$. Im erweiterten Hintergrund schreiben wir $b=\Omega_b$. Der phänomenologische Faktor $\mu$ multipliziert den Baryonenterm. Zunächst nehmen wir konstante Parameter an und vernachlässigen Strahlung.
+\begin{align}
+ E^2&=\mu b a^{-3}+\alpha a^{-\beta}+\Phi_0 F(a),\nonumber\\
+ \Phi_0&=\frac{1-\mu b-\alpha}{F(1)} .
+ \label{eq:extended_cfm}
+\end{align}
+Diese Normierung erzwingt $E(1)=1$. Der Koeffizient $\mu b$ bestimmt in diesem Ansatz einen Teil der Expansion. Die physikalische Baryonendichte bleibt $b$. In den folgenden Rechnungen gibt es keinen gesonderten Beitrag früher Dunkler Energie. Weder $\alpha$ noch $\mu$ ist eine Messung einer Teilchensorte oder eines galaktischen Kraftgesetzes.
+\subsection{Status der Paper-II-Konstruktion}
+\label{sec:construction}
+Wir unterscheiden vier Stufen. Die ersten beiden liefern die Zahlenvergleiche dieser Arbeit.
+\begin{enumerate}
+\item \textbf{A. Späte Entfernungen.} Wir passen eine feste Potenz und ein Sättigungsprofil an Supernovae an, allein und mit BAO bei freier Skala.
+\item \textbf{B. Komprimierte frühe Zielwerte.} Wir prüfen laufende Potenz, Hintergrundfaktor und akustische Vorschriften unter festen frühen Annahmen in einem eigenen Fit.
+\item \textbf{C. Mögliche Felddynamik.} Arbeit~III \cite{Geiger2026c} betrachtet einen Skalar und eine quadratische Krümmungskorrektur. Die Skalaronmasse schränkt den Beginn der Oszillationen ein. Für die angegebene Masse ist die Deutung der zusätzlichen Potenz als staubartiges Skalaron bei der Rekombination nicht gestützt.
+\item \textbf{D. Vektorsektor.} Arbeit~IV \cite{Geiger2026d} untersucht einen Zugang zu MOND mit einem zeitartigen Vektor. Die Herleitung der Interpolationsfunktion, Linseneffekte in Haufen und lokale Gravitationstests bleiben offen.
+\end{enumerate}
+Für den Übergang von einer Stufe zur nächsten braucht man Feldgleichungen, eine Zuordnung der Parameter und die zugehörige Messgröße. Ein guter Fit auf einer Stufe genügt dafür nicht.
+\subsection{Spurgewichtung und primordiale Nukleosynthese}
 \label{subsec:trace_coupling}
-
-Eine kritische Randbedingung für den geometrischen DM-Term ist die Urknall-Nukleosynthese (BBN): Bei $a \sim 10^{-9}$ würde das naive Potenzgesetz $\alpha \cdot a^{-2}$ einen Wert von $\sim 10^{18}$ ergeben, die Friedmann-Gleichung vollständig dominieren und die vorhergesagten primordialen Elementhäufigkeiten zerstören. Der Term \textit{muss} während der Strahlungsära unterdrückt werden.
-
-Wir schlagen vor, dass der geometrische DM-Term nicht an die Energiedichte $\rho$ koppelt, sondern an die \textit{Spur des Energie-Impuls-Tensors}:
+Eine große Potenz von $1/a$ allein ist kein Maß für eine frühe Dominanz. Entscheidend ist das Verhältnis zur Strahlung $r a^{-4}$ mit $r=\Omega_r$. Wir schreiben den Zusatzterm als $Y=\alpha W(a)a^{-\beta(a)}$. Für die frühe Rechnung gilt
+\begin{align}
+ E^2&=r a^{-4}+\mu(a)b a^{-3}+Y+\Phi_0 F(a),\nonumber\\
+ \Phi_0 F(1)&=1-r-\mu(1)b-\alpha W(1).
+ \label{eq:extended_cfm_trace}
+\end{align}
+Für ein ideales Fluid und die Signatur $(-,+,+,+)$ gilt $T=-\rho+3p$. Eine Komponente mit $p=\rho/3$ trägt null bei, drucklose Baryonen tragen $-\rho_b$ bei. Das motiviert den Vergleich von $W=1$ mit der speziellen phänomenologischen Wahl
 \begin{equation}
-T \equiv g^{\mu\nu} T_{\mu\nu} = -\rho + 3p = -\rho(1 - 3w)
+ W(a)=\frac{\rho_b}{\rho_b+\rho_r}=\frac{ba}{ba+r}.
+ \label{eq:suppression}
 \end{equation}
-
-Diese Spur hat eine bemerkenswerte Eigenschaft: Für relativistische Materie (Strahlung, $w = 1/3$) verschwindet die Spur exakt:
+Mit den festen physikalischen Dichten von Stufe B erreicht $W$ den Wert $1/2$ erst bei $z\simeq534$, also nach der Rekombination. Bei $z_*=1089{,}80$ ist $W\simeq0{,}329$. Hier bezeichnet $r/b$ die Gleichheit der beiden Beiträge in diesem Verhältnis. Die Gleichheit der gesamten gravitierenden Materie und Strahlung kann zu einer anderen Zeit eintreten. Endliche Massen, Änderungen der relativistischen Freiheitsgrade und quantenmechanische Spuranomalien liegen außerhalb dieser Näherung.
 \begin{equation}
-T_{\mathrm{rad}} = -\rho_{\mathrm{rad}} + 3 \cdot \tfrac{1}{3}\rho_{\mathrm{rad}} = 0
+ \frac{Y}{r a^{-4}}=\frac{\alpha}{r}\,W(a)a^{4-\beta(a)} .
+ \label{eq:Yrad}
 \end{equation}
-
-Dies ist kein Zufall, sondern eine Konsequenz der \textit{konformen Symmetrie}: Masselose Felder sind konform invariant, und die Spur eines konform invarianten Energie-Impuls-Tensors verschwindet identisch. Während der strahlungsdominierten Ära ist die konforme Symmetrie exakt, und der geometrische DM-Term wird automatisch unterdrückt.
-
-Für nicht-relativistische Materie ($w \approx 0$) ist die Spur $T_{\mathrm{mat}} = -\rho_m \neq 0$, und der geometrische DM-Term wird aktiviert. Der Übergang erfolgt natürlich bei der Materie-Strahlungs-Gleichheit ($a_{\mathrm{eq}} \approx 1{,}8 \times 10^{-3}$), deutlich nach der BBN ($a_{\mathrm{BBN}} \sim 10^{-9}$).
-
-Die vollständige erweiterte Friedmann-Gleichung mit Spur-Kopplung lautet:
+Bei einem festen Exponenten unter vier geht das Verhältnis selbst für $W=1$ gegen null. Das gilt auch für das Profil in Gl.~\eqref{eq:running_beta} mit $\beta_e<4$, da $a^n\ln a\to0$ für $n>0$. Gleichung~\eqref{eq:suppression} liefert asymptotisch eine zusätzliche Potenz von $a$. Bei $a=10^{-9}$ ergibt die Referenzrekonstruktion mit $W=1$ aus Tabelle~\ref{tab:combined_fit} (EE) in dieser Näherung $Y/(r a^{-4})\simeq4{,}10\times10^{-7}$. Die frühere Behauptung, $a^{-2}$ allein würde die Strahlung dominieren, entfällt. Primordiale Häufigkeiten \cite{Pitrou2018} erfordern weiterhin eine thermische Entwicklung und eine Reaktionsrechnung.
+Zum Vergleich liefert die Spur der metrischen Feldgleichung für $f(R)=R+\varepsilon R^2$ bei minimaler Materiekopplung und $\Box=\nabla^\mu\nabla_\mu$
 \begin{equation}
-{H^2(a) = H_0^2 \left[\Omega_b\,a^{-3} + \Phi_0 \cdot f_{\mathrm{sat}}(a) + \alpha \cdot a^{-\beta} \cdot \mathcal{S}(a)\right]}
-\label{eq:extended_cfm_trace}
+ R-6\varepsilon\Box R=-8\pi G T.
+ \label{eq:trace_fR}
 \end{equation}
-wobei $\mathcal{S}(a)$ der Spur-Kopplungs-Unterdrückungsfaktor ist:
+Die Differentialgleichung erlaubt selbst bei $T=0$ homogene Lösungen. Für die Herleitung eines algebraischen Faktors wie $W$ wären weitere Näherungen, Anfangsdaten und ein konsistentes Erhaltungsgesetz für die Materie nötig.
+\subsection{Was eine feste Potenz nachbilden kann}
+Für $\mu=1$, $W=1$, $r=0$ und $\beta=3$ gilt exakt
 \begin{equation}
-\mathcal{S}(a) = \frac{|T|}{|T| + \rho_{\mathrm{rad}}} = \frac{\Omega_b\,a^{-3}}{\Omega_b\,a^{-3} + \Omega_r\,a^{-4}}
-= \frac{1}{1 + (a_{\mathrm{eq}}/a)}
-\label{eq:suppression}
+ E^2=(b+\alpha)a^{-3}+(1-b-\alpha)S(a).
+ \label{eq:beta3}
 \end{equation}
-mit $a_{\mathrm{eq}} = \Omega_r/\Omega_b \approx 1{,}8 \times 10^{-3}$ (unter Verwendung von $\Omega_r \approx 9 \times 10^{-5}$ und $\Omega_b \approx 0{,}05$ in diesem rein baryonischen Modell; beachte, dass bei Verwendung der effektiven Materiedichte $\mu_{\mathrm{eff}}\,\Omega_b \approx 0{,}089$ stattdessen $a_{\mathrm{eq}} \approx 1{,}0 \times 10^{-3}$ gilt). Dieser Faktor erfüllt:
-\begin{itemize}
-\item $\mathcal{S}(a \ll a_{\mathrm{eq}}) \approx a/a_{\mathrm{eq}} \to 0$ \quad (Strahlungsära: BBN geschützt)
-\item $\mathcal{S}(a \gg a_{\mathrm{eq}}) \approx 1$ \quad (Materie-/DE-Ära: voller geometrischer DM-Beitrag)
-\item $\mathcal{S}(a = 1) \approx 1 - 1{,}8\times10^{-3} \approx 1$ \quad (heute: SN-Fit unverändert)
-\end{itemize}
-
-\textbf{Auswirkung auf den Pantheon+-Fit:} Da alle Pantheon+-Supernovae bei $z < 2{,}3$ ($a > 0{,}30$) liegen, ist der Unterdrückungsfaktor im gesamten beobachteten Rotverschiebungsbereich $\mathcal{S} > 0{,}999$. Die MCMC-Ergebnisse ($\alpha$, $\beta$, $\chi^2$) bleiben bis auf numerische Präzision unverändert.
-
-\textbf{Lagrangian-Herkunft aus $f(R) = R + 2\gamma R^2$:} Paper~III \cite{Geiger2026c} zeigt, dass der Spur-Kopplungs-Unterdrückungsfaktor $\mathcal{S}(a)$ \textit{kein} ad~hoc-Postulat ist, sondern rigoros aus dem $R^2$-Sektor des CRM-Lagrangian folgt. Damit steht die Konstruktion in derselben $f(R)$-Gravitationslandschaft wie Hu--Sawicki-Screeningmodelle \cite{HuSawicki2007}, behält aber die CRM-spezifische Sättigungsmotivation; die Verwandtschaft betrifft allein das Umfeld, denn der rein quadratische CRM-Term reproduziert die Chamäleon-Abschirmung jener Klasse nicht \cite{Geiger2026c}. Die Spur der Feldgleichungen für $f(R) = R + 2\gamma R^2$ ergibt:
-\begin{equation}
-R + 12\gamma\,\Box R = -8\pi G\,T
-\label{eq:trace_fR}
-\end{equation}
-Dabei ist $T = g^{\mu\nu}T_{\mu\nu}$ die Spur des Materie-Energie-Impuls-Tensors. In der Strahlungsära gilt $T_{\mathrm{rad}} = 0$ (konforme Symmetrie), woraus $R + 12\gamma\,\Box R = 0$ folgt. Auf FLRW ergibt die abklingende Lösung $R \to 0$ in der Strahlungsära; die $R^2$-Korrektur, die den Scalaron und damit den geometrischen DM-Term speist, verschwindet also automatisch. Der Unterdrückungsfaktor $\mathcal{S}(a)$ in Gl.~\eqref{eq:suppression} ist somit die phänomenologische Parametrisierung dieses rigorosen $f(R)$-Resultats: Der geometrische DM-Term "`aktiviert"' sich genau dann, wenn $T \neq 0$ gilt, also wenn nichtrelativistische Materie dominiert. Das einzige echte Postulat ist die Wahl $f(R) = R + 2\gamma R^2$ -- die Spur-Kopplung ist eine \textit{Konsequenz}, kein Input. Paper~III leitet außerdem die Scalaron-Masse direkt aus der $f(R)$-Funktion her, $m_s^2 = 1/(12\gamma)$; für einen rein quadratischen $f(R)$-Term ist dies exakt und krümmungsunabhängig. Mit $\gamma \sim H_0^{-2}$ ergibt sich $m_s \approx 0{,}29\,H_0 \approx 4{,}2 \times 10^{-34}\,\mathrm{eV}$ als obere Schranke und eine kosmologische Compton-Wellenlänge $\lambda_C \approx 9{,}6 \times 10^{4}\,\mathrm{Mpc}$, also größer als der Hubble-Radius \cite{Geiger2026c}. Frühere Fassungen dieses Papers nannten stattdessen $m_s \sim \mathcal{O}(10)\,H_0$, $\lambda_C \gtrsim 100\,\mathrm{Mpc}$ und eine solarsystemische Screening-Länge $\lambda_C^{\mathrm{solar}} \sim 20\,\mathrm{m}$ aus einem Chamäleon-Mechanismus und folgerten Kompatibilität mit lokalen Gravitationstests. Diese Werte und diese Folgerung werden zurückgezogen: Da $f_{RR}$ für einen quadratischen Term konstant ist, ist die Scalaron-Masse dichteunabhängig und es wirkt kein Chamäleon-Screening; die Kompatibilität mit lokalen Gravitationstests ist daher nicht etabliert und bleibt offen \cite{Geiger2026c}.
-
-\textbf{Physikalische Interpretation:} Die Spur-Kopplung hat eine tiefe geometrische Bedeutung. Physikalisch repräsentiert der geometrische DM-Term das Krümmungs-"`Gedächtnis"' der anfänglichen Energiekonzentration. Während der Strahlungsära ist das Universum konform flach (Strahlung ist skalenfrei), und es gibt kein Krümmungsgedächtnis, das aufrechterhalten werden könnte. Der geometrische DM-Term aktiviert sich erst, wenn die konforme Symmetrie durch das Auftreten massiver (nicht-relativistischer) Materie gebrochen wird -- genau in der Epoche, in der CDM im Standardbild beginnen würde, Strukturen zu bilden.
-
-\subsection{Physikalische Interpretation des geometrischen DM-Terms}
-
-Der Term $\alpha \cdot a^{-\beta}$ mit $\beta \approx 2{,}0$ (aus MCMC) erfordert eine physikalische Interpretation:
-
-\begin{enumerate}
-\item \textbf{Skalierungsverhalten:} Das MCMC-Posterior ergibt $\beta = 2{,}02 \pm 0{,}20$, konsistent mit krümmungsartiger Skalierung ($a^{-2}$, d.\,h.\ $\beta = 2$). Dies ist die Skalierung der räumlichen Krümmung in der Friedmann-Gleichung, was auf einen geometrischen statt materiellen Ursprung hindeutet.
-
-\item \textbf{Interpretation:} Im Rahmenwerk von Paper~I repräsentiert dieser Term einen zweiten Gleichgewichtsmechanismus: Während der Sättigungsterm die "`lösende Bremse"' (Dunkle Energie) beschreibt, beschreibt der Potenzgesetz-Term die "`geometrische Trägheit"' der Krümmungsrückstellung -- ein residualer geometrischer Effekt, der mit der Expansion abklingt, aber langsamer als Materie.
-
-\item \textbf{Verbindung zu MOND:} In der relativistischen MOND-Theorie AeST (Aether-Skalar-Tensor) von Skordis \& Z{\l}o\'snik \cite{Skordis2021} erzeugen ein Skalarfeld und ein Vektorfeld einen effektiven Energie-Impuls-Tensor, der die Expansionsgeschichte modifiziert. Der Potenzgesetz-Term $\alpha \cdot a^{-\beta}$ kann möglicherweise als kosmologischer Abdruck dieser MOND-artigen Modifikation interpretiert werden.
-
-\item \textbf{Effektive Zustandsgleichung:} Der geometrische DM-Term hat eine effektive Zustandsgleichung $w_{\mathrm{DM,geom}} = \beta/3 - 1 = -0{,}33 \pm 0{,}07$, die praktisch identisch mit der Krümmungs-Zustandsgleichung ($w_k = -1/3$) ist. Die "`Dunkle Materie"'-Komponente ist von räumlicher Krümmung nicht unterscheidbar.
-\end{enumerate}
-
-\subsection{MOND auf galaktischen vs.\ kosmologischen Skalen}
-
-Eine wesentliche Unterscheidung muss aufrechterhalten werden:
-\begin{itemize}
-\item \textbf{Galaktische Skalen:} MOND modifiziert das Gravitationskraftgesetz unterhalb von $a_0$ und erklärt Rotationskurven und die Tully-Fisher-Relation \textit{ohne Dunkle Materie}.
-\item \textbf{Kosmologische Skalen:} Das erweiterte CRM ersetzt die \textit{kosmologische Rolle} der Dunklen Materie (Beitrag zu $H(z)$) durch ein geometrisches Potential, ohne eine Teilchenspezies zu benötigen.
-\end{itemize}
-
-Die beiden Mechanismen sind komplementär: MOND behandelt die lokale Dynamik, während der geometrische DM-Term die globale Expansionsgeschichte behandelt.
-
-\textit{Terminologie und mikroskopischer Status.} Der MOND-Verstärkungsfaktor $\mu_{\mathrm{eff}}$, der in diesem Paper eingeführt wird, fungiert als \emph{effektive MOND-Hintergrundkopplung} -- eine phänomenologische Parametrisierung dafür, wie MOND-Skalen-Physik in die Friedmann-Gleichung eingeht. Paper~IV \cite{Geiger2026d} liefert die mikroskopische Realisierung: Eine teleodynamische Kopplung $\mathcal{F}(A_\mu, \phi, T)$ zwischen dem Scalaron, einem zeitartigen Vektorfeld $A_\mu$ und der Materiespur $T$ erzeugt die MOND-Verstärkung dynamisch, wobei $a_0 = cH_0/(2\pi)$ als Konsistenzrelation statt als angepasster Parameter auftritt.
-
-\subsection{Die Effizienzhypothese: Warum keine Dunkle Materie?}
+Das entspricht Arbeit~I mit $m=b+\alpha$. Entfernungen trennen die beiden Koeffizienten in diesem Grenzfall nicht. Für $\beta=2$ skaliert die Potenz wie ein räumlicher Krümmungsbeitrag zu $H^2$. Eine gekrümmte Metrik würde jedoch zusätzlich die transversale Distanz ändern \cite{ClarksonBassettLu2008}. Bei konstantem $\beta$ und $W=1$ ergäbe getrennte Erhaltung für diesen Term $w_Y=\beta/3-1$. Der Wert nahe $-1/3$ bei $\beta\simeq2$ ist vom Dunkle-Energie-Parameter $w_0$ in einem DESI-Fit zu unterscheiden. Für das Restprofil aus Arbeit~I gilt $w_{\rm eff}<-1$. Es kann heute sehr nahe an $-1$ liegen.
+\subsection{Von Galaxien zur homogenen Expansion}
+In Galaxien prüft die empirische radiale Beschleunigungsrelation \cite{McGaugh2016,Lelli2017} den Zusammenhang zwischen gravitativer und baryonischer Beschleunigung. In den Hintergrundgleichungen verändert $\mu$ das Gewicht des Baryonenterms. Ein verbindendes Modell müsste sowohl die Reaktion auf eine lokalisierte Quelle als auch den homogenen Grenzfall bestimmen. Wir verwenden dafür verschiedene Symbole. Ein relativistisches Beispiel wie AeST \cite{Skordis2021} zeigt, welche zusätzliche Dynamik dabei nötig sein kann.
+\subsection{Die Effizienzhypothese}
 \label{subsec:efficiency}
-
-Eine kritische Frage bleibt: Das erweiterte CRM zeigt, dass die Daten ein Universum mit ausschließlich baryonischem Materieinhalt \textit{erlauben}, aber warum sollte das Universum so sein? Das CRM verlangt nicht, dass nicht-baryonische Materie nie existiert hat -- nur dass Baryonen das sind, was als Materieinhalt des heutigen Universums übrig geblieben ist, während die gravitativen Effekte der Dunklen Materie geometrisch sind (das Scalaron-Feld). Das Rahmenwerk von Paper~I liefert eine überzeugende Antwort.
-
-Im Gleichgewicht zwischen Nullraum und Raumzeitblase \cite{Geiger2026} erhält die Raumzeitblase ein endliches Energiebudget $E_0$ vom Nullraum. Ihr Ziel ist es, den Konzentrationsgradienten $G$ so effizient wie möglich zu neutralisieren und gleichzeitig das übergeordnete System zu schützen. Dies erzeugt ein Ressourcenallokationsproblem:
-
-\begin{itemize}
-\item \textbf{Baryonische Materie:} Wechselwirkt elektromagnetisch, bildet Sterne, produziert Strahlung, kollabiert zu Schwarzen Löchern und erzeugt Entropie mit maximalen Raten. Baryonen sind \textit{hocheffiziente Werkzeuge} zur Gradientenreduktion.
-
-\item \textbf{Dunkle Materie (hypothetisch):} Wechselwirkt nur gravitativ. Sie verklumpt, strahlt aber nicht, bildet keine Sterne und trägt im Vergleich zu einer äquivalenten Masse baryonischer Materie minimal zur Entropieproduktion bei.
-\end{itemize}
-
-In einem optimal konfigurierten Universum wäre die Zuweisung von 85\% des Energiebudgets an eine Komponente, die kaum zum primären Ziel (entropiegetriebene Gradientenreduktion) beiträgt, eine \textit{strategisch unterlegene Allokation}. Ein optimales System maximiert die Entropieproduktion pro Energieeinheit, indem es das gesamte Budget in "`aktive"' (baryonische) Materie kanalisiert.
-
-\begin{proposition}[Effizienzprinzip -- Konditionale Form]
-\textit{Wenn} das Gleichgewicht zwischen Nullraum und Raumzeitblase die Entropieproduktion pro Energieeinheit optimiert (Prämisse~P1), und \textit{wenn} baryonische Materie pro Masseneinheit mehr Entropie erzeugt als jede hypothetische Dunkle-Materie-Spezies (Prämisse~P2), \textit{dann} besteht der optimale Materieinhalt ausschließlich aus baryonischer Materie ($\Omega_m = \Omega_b$). Die gravitativen Effekte, die konventionell der Dunklen Materie zugeschrieben werden, sind stattdessen geometrische Konsequenzen des Krümmungsrückstellmechanismus (der $\alpha \cdot a^{-\beta}$-Term).
+Das Gleichgewichtsbild aus Arbeit~I regt einen Vergleich der Entropieproduktion bei festen Ressourcen an. Wir betrachten zulässige Aufteilungen desselben Gesamtbudgets. Dabei sei $J$ eine festgelegte Zielfunktion und $d$ der Anteil einer stoßfreien Komponente.
+\begin{proposition}[Bedingtes Effizienzkriterium]
+Hat jeder zulässige Zustand mit $d>0$ eine zulässige Alternative mit strikt größerem $J$, so gilt für jeden existierenden Maximierer $d=0$.
 \end{proposition}
-
-\textit{Logische Struktur:} Das Argument hat die Form $P1 \wedge P2 \Rightarrow S$, was deduktiv gültig ist. Prämisse~P2 ist empirisch fundiert: Baryonen bilden Sterne, treiben Nukleosynthese und speisen Schwarzloch-Akkretion, während Dunkle Materie (falls sie existierte) nur gravitativ wechselwirken und vernachlässigbar zur Entropieproduktion beitragen würde. Prämisse~P1 -- dass das Nash-Gleichgewicht maximale Entropieproduktion selektiert -- ist die \textit{zu testende Hypothese}. Sie wird durch den empirischen Erfolg des Modells ($\Delta\chi^2 = -26{,}3$) gestützt, ist aber nicht unabhängig bewiesen. Das Effizienzprinzip ist daher eine \textit{testbare konditionale Vorhersage}: Es würde durch den experimentellen Nachweis von Dunkle-Materie-Teilchen falsifiziert.
-
-Diese konditionale Formulierung vermeidet Zirkularität: Wir setzen die Abwesenheit Dunkler Materie nicht voraus, sondern leiten sie als Konsequenz von P1 her, das selbst empirisch überprüfbar ist.
-
-\textbf{Teleologischer Einwand (P1).} Ein wiederkehrender Einwand gegen MEPP-basierte und effizienzbasierte kosmologische Argumente ist, dass sie dem Universum scheinbar ein \textit{Ziel} oder eine \textit{Absicht} zuschreiben -- "`das Universum optimiert die Entropieproduktion"' -- was eine teleologische Struktur ist, die der fundamentalen Physik fremd ist. Das CRM-Rahmenwerk umgeht diesen Einwand insofern, als P1 als \textit{physikalisches Selektionsprinzip} in der Tradition der Maximum-Entropie-Statistik (Jaynes 1957) und des Prinzips der kleinsten Wirkung behandelt wird: Das Universum "`versucht"' nicht zu optimieren, sondern Konfigurationen, die zufällig die Entropieproduktion maximieren, sind statistisch überwältigend wahrscheinlicher (Boltzmann-Argument). P1 ist daher eine probabilistische, keine teleologische Aussage. Die präzise probabilistische Rechtfertigung für die Anwendung dieses Prinzips auf kosmologische Anfangsbedingungen wurde hier jedoch nicht geliefert und bleibt das zentrale offene Problem. Bis eine Herleitung von P1 aus ersten Prinzipien vorliegt, sollte die Effizienzhypothese als heuristisches Ordnungsprinzip behandelt werden, nicht als deduktives Argument.
-
-Der quantitative Test besteht darin, ob der geometrische Term $\alpha \cdot a^{-\beta}$ alle kosmologischen Signaturen reproduzieren kann, die traditionell der Dunklen Materie zugeschrieben werden (Expansionsgeschichte, akustische CMB-Maxima, Materiedichtespektrum). Der unten vorgestellte Pantheon+-Test adressiert die erste dieser Signaturen.
-
-\subsection{Der geometrische Phasenübergang}
+Ein Maximierer mit $d>0$ ließe eine strikte Verbesserung zu, im Widerspruch zur Maximalität. Die entscheidende Annahme ist die Existenz dieser Verbesserung. Eine stoßfreie Komponente kann den Gravitationskollaps und damit die Entropieproduktion der Baryonen beeinflussen. Ihre Abwesenheit folgt daher nicht aus einer geringen Strahlungseffizienz. Die vorliegende Rechnung begründet weder die Voraussetzung noch ein globales Optimierungsprinzip.
+\subsection{Zwei Beiträge und ihre Zeitskalen}
 \label{subsec:phase_transition}
-
-Die erweiterte Friedmann-Gleichung~\eqref{eq:extended_cfm} enthält zwei geometrische Terme: das Potenzgesetz $\alpha \cdot a^{-\beta}$ und die Sättigung $\Phi_0 \cdot f_{\mathrm{sat}}(a)$. Eine zentrale Erkenntnis ergibt sich: Dies sind keine unabhängigen Phänomene, sondern \textit{zwei Phasen eines einzigen geometrischen Prozesses} -- der Krümmungsrückstellmechanismus in verschiedenen Regimen.
-
-\begin{enumerate}
-\item \textbf{Frühes Universum ($a \ll a_{\mathrm{trans}}$):} Die Krümmungsrückstellung ist weit von der Sättigung entfernt. Das geometrische Potential wird vom Potenzgesetz-Term $\alpha \cdot a^{-2}$ dominiert, der wie räumliche Krümmung skaliert und die kosmologische Rolle der "`Dunklen Materie"' übernimmt -- als gravitatives Gerüst für die Strukturbildung.
-
-\item \textbf{Übergangsepoche ($a \approx a_{\mathrm{trans}}$):} Während das Universum expandiert, nähert sich die Krümmungsrückstellung ihrer Sättigungsgrenze $\Phi_0$. Der Potenzgesetz-Beitrag klingt ab, während der Sättigungsterm ansteigt.
-
-\item \textbf{Spätes Universum ($a \gtrsim a_{\mathrm{trans}}$):} Der Sättigungsterm dominiert und liefert ein nahezu konstantes geometrisches Potential, das die beschleunigte Expansion antreibt -- die Rolle, die konventionell der "`Dunklen Energie"' zugeschrieben wird.
-\end{enumerate}
-
-Dieses Bild liefert eine natürliche Interpretation: \textit{Dunkle Materie und Dunkle Energie sind nicht zwei verschiedene Substanzen, sondern zwei Phasen desselben geometrischen Phänomens.} Im frühen Universum verhält sich die Raumzeitgeometrie wie Dunkle Materie; im späten Universum verhält sich dieselbe Geometrie wie Dunkle Energie. Der "`Phasenübergang"' ist die Sättigung des Krümmungs-Rückgabepotentials.
-
-Das geometrische Potential ist ein zerfallendes Überbleibsel der anfänglichen Krümmungskonzentration des Urknalls. Früh liefert es gravitative Struktur ("`Dunkle Materie"'). Während es zerfällt und sättigt, liefert es beschleunigte Expansion ("`Dunkle Energie"'). Es gibt keinen Teilchen-Darksektor -- nur Geometrie in verschiedenen Stadien der Relaxation. Formal: Der kosmologische dunkle Sektor ist ein einzelnes geometrisches Phänomen -- das Krümmungs-Rückgabepotential $\Omega_\Phi$. Seine zwei scheinbaren Komponenten -- Dunkle Materie ($\alpha \cdot a^{-\beta}$, dominant zu frühen Zeiten) und Dunkle Energie ($\Phi_0 \cdot f_{\mathrm{sat}}$, dominant zu späten Zeiten) -- repräsentieren die ungesättigte und gesättigte Phase desselben Relaxationsprozesses.
-
-\subsection{Die laufende Krümmungskopplung}
+Die relativen Gewichte von $Y$ und $\Phi_0 F$ können sich bei der Expansion umkehren. Bei konstanten $\alpha,\beta,\Phi_0>0$ und $W=1$ nimmt der erste Term ab und der zweite zu. Auf $0<a<\infty$ gibt es dann genau einen Gleichstand. Sein Zeitpunkt muss weder mit $t$, dem Ort der größten Steigung von $F$, noch mit dem Beginn der Beschleunigung zusammenfallen. Bei laufendem Exponenten und Spurgewichtung muss die Monotonie erneut geprüft werden. Der Begriff Übergang bezeichnet hier einen Gewichtswechsel. Ein thermodynamischer Phasenübergang folgt daraus nicht.
+\subsection{Laufender Exponent und lokale Steigung}
 \label{subsec:running_beta}
-
-Die reine SN-Analyse mit konstantem $\beta \approx 2{,}02$ liefert einen exzellenten Fit an das Hubble-Diagramm, stößt aber im Vergleich mit CMB-Daten auf eine fundamentale Spannung: Die akustische Skala $\ell_A = \pi d_C(z_*)/r_s(z_*)$ wird als 316,9 vorhergesagt statt des Planck-Werts $301{,}5 \pm 0{,}14$ -- eine katastrophale $>100\sigma$-Diskrepanz. Die Ursache liegt darin, dass $\beta = 2$ zu langsam skaliert ($a^{-2}$) im Vergleich zu CDM ($a^{-3}$), wodurch der geometrische DM-Term bei $z \gg 1$ subdominant wird und eine falsche Frühuniversum-Physik liefert.
-
-Diese Spannung findet eine natürliche Auflösung im MOND-CRM-Rahmenwerk. Genau wie MOND zwei gravitative Regime postuliert, getrennt durch die Beschleunigungsskala $a_0$:
+Das Modell mit festem Exponenten wird an späte Daten angepasst. Den Zustand des Plasmas vor der Rekombination legt es nicht fest. Für die Rekonstruktion des früheren Vergleichs mit Distanzprioren übernehmen wir beide Asymptoten und setzen
 \begin{equation}
-\mu(x) = \begin{cases} 1 & \text{für } x \gg 1 \quad (\text{Newton}) \\ x & \text{für } x \ll 1 \quad (\text{MOND}) \end{cases}
+ \beta(a)=\beta_l+\frac{\beta_e-\beta_l}{1+u},
+ \qquad u=(a/a_t)^n,\qquad n>0.
+ \label{eq:running_beta}
 \end{equation}
-sollte die Krümmungskopplung $\beta$ zwischen zwei Regimen übergehen, die durch eine Krümmungsskala getrennt sind:
+Dabei ist $\beta_e$ der frühe Grenzwert. Wir halten $\beta_l=2{,}02$ nur für den Vergleich mit dem historischen Szenario fest. Der korrigierte Supernovafit zeichnet diesen Wert nicht aus. Die Skala $a_t$ kennzeichnet die Mitte des Exponentenübergangs und unterscheidet sich von der Sättigungsskala $t$. Einsetzen in Gl.~\eqref{eq:extended_cfm_trace} liefert
 \begin{equation}
-\beta_{\mathrm{eff}}(a) = \beta_{\mathrm{late}} + \frac{\beta_{\mathrm{early}} - \beta_{\mathrm{late}}}{1 + (a/a_t)^n}
-\label{eq:running_beta}
+ \begin{split}
+ E^2(a)={}& r a^{-4}+\mu(a)b a^{-3}+\Phi_0 F(a)\\
+ &+\alpha W(a)a^{-\beta(a)} .
+ \end{split}
+ \label{eq:running_friedmann}
 \end{equation}
-wobei $\beta_{\mathrm{late}} = 2{,}02$ (krümmungsartig, aus dem SN-Fit), $\beta_{\mathrm{early}} \approx 2{,}8$ (annähernd CDM-artig $a^{-3}$), $a_t$ der Übergangsskalenfaktor ist und $n$ die Schärfe des Übergangs steuert.
-
-\textit{Physikalische Motivation:} Zu frühen Zeiten ($z > z_t$) ist der Ricci-Skalar $R$ enorm, und der Krümmungsrückstellmechanismus wirkt mit voller Stärke und imitiert CDM. Während das Universum expandiert und die Krümmung unter eine kritische Schwelle fällt, schwächt sich das Rückstellpotential ab, und der geometrische Term relaxiert zu seiner Niedrig-Krümmungs-Form ($a^{-2}$). Die Übergangsrotverschiebung $z_t \approx 7\text{--}10$ fällt mit der Epoche zusammen, in der sich die ersten Galaxien bilden und MOND-Effekte auf galaktischen Skalen einsetzen -- dieselbe Krümmungsschwelle steuert sowohl den kosmologischen Hintergrundübergang als auch den Beginn modifizierter Gravitation auf kleinen Skalen.
-
-Die erweiterte Friedmann-Gleichung mit laufendem $\beta$ und MOND-Hintergrundkopplung lautet:
+Der Exponent einer laufenden Potenz unterscheidet sich von der lokalen Abklingrate. Für $D=d/d\ln a$ und $Y(a)=\alpha W(a)a^{-\beta(a)}>0$ liefert die Produktregel
+\begin{align}
+ B(a)&\equiv-D\ln Y=\beta+\ln(a)D\beta-D\ln W,\nonumber\\
+ D\beta&=-n(\beta_e-\beta_l)u/(1+u)^2 .
+ \label{eq:localindex}
+\end{align}
+Der letzte Term in $B$ verschwindet für $W=1$. Für Gl.~\eqref{eq:suppression} gilt $D\ln W=1-W$. Im ungewichteten Fall mit $\beta_e>\beta_l$ ergibt sich in der Mitte
 \begin{equation}
-\begin{split}
-H^2(a) = H_0^2 \Big[&\mu_{\mathrm{eff}}\,\Omega_b\,a^{-3} + \Omega_r\,a^{-4} \\
-&+ \Phi_0 \cdot f_{\mathrm{sat}}(a) + \alpha \cdot a^{-\beta_{\mathrm{eff}}(a)} \\
-&+ f_{\mathrm{EDE}}(a)\Big]
-\end{split}
-\label{eq:running_friedmann}
+ B(a_t)=\frac{\beta_e+\beta_l}{2}+
+             \frac{n(\beta_e-\beta_l)}{4}\ln(1/a_t) .
 \end{equation}
-mit $\mu_{\mathrm{eff}} = \sqrt{\pi} \approx 1{,}77$ (Abschnitt~\ref{subsec:sqrt_pi}) und der Flachheitsbedingung $E^2(a{=}1) = 1$, die $\Phi_0$ bestimmt.
-
-\subsection{Die MOND--CRM-Verbindung}
+Damit gilt $B(a_t)>\beta_e$ genau dann, wenn $n\ln(1/a_t)>2$. Die Referenzrekonstruktion EE liefert $\beta(a_t)=2{,}440$, aber $B(a_t)=3{,}451$ (Abb.~\ref{fig:duale_uebergaenge}). Die lokale Steigung kann also über den frühen Grenzwert hinausschießen, obwohl der Exponent monoton verläuft. Möchte man die lokale Steigung selbst vorgeben, ist $Y(a)=Y(1)\exp[-\int_1^a B(v)\,d\ln v]$ die passende Vorschrift. Nur bei getrennter Erhaltung ist die Zuordnung $w_Y=B/3-1$ möglich.
+\subsection{Was verbindet MOND mit dem Hintergrund?}
 \label{subsec:mond_cfm_connection}
-
-Die laufende-$\beta$-Parametrisierung~\eqref{eq:running_beta} offenbart eine tiefe strukturelle Verbindung zwischen CRM und MOND. Milgroms Beschleunigungsskala $a_0 \approx 1{,}2 \times 10^{-10}$\,m/s$^2$ ist empirisch mit dem Hubble-Parameter verknüpft über:
-\begin{equation}
-a_0 \approx \frac{c\,H_0}{2\pi} \approx \frac{c\,H_0}{5}
-\end{equation}
-Im CRM-Rahmenwerk erhält diese Koinzidenz eine natürliche Erklärung: Die Hubble-Beschleunigung $a_H = Hc$ legt die Krümmungsskala fest, und die MOND-Schwelle $a_0$ markiert die Grenze zwischen dem Hoch-Krümmungs-Regime (CDM-artig) und dem Niedrig-Krümmungs-Regime (geometrisch). Die drei Phasen des CRM+MOND-Universums sind:
-
-\begin{enumerate}
-\item \textbf{Phase~1 ($z > z_t \approx 7$, Newton/CDM-Regime):} $\beta_{\mathrm{eff}} \approx 2{,}8$, starke Krümmungsrückstellung liefert tiefe Potentialmulden. Auf galaktischen Skalen übersteigen Beschleunigungen $a_0$. Das Universum verhält sich identisch zu $\Lambda$CDM.
-
-\item \textbf{Phase~2 ($z \sim z_t$, Übergang):} $\beta_{\mathrm{eff}}$ fällt von $\sim$3 auf $\sim$2. Die Krümmungsrückstellung schwächt sich ab, Gravitationspotentiale flachen ab. Auf galaktischen Skalen nähern sich Beschleunigungen $a_0$, und MOND-Effekte beginnen sich zu manifestieren.
-
-\item \textbf{Phase~3 ($z < z_t$, MOND/geometrisches Regime):} $\beta_{\mathrm{eff}} \approx 2{,}02$, der geometrische Term skaliert wie Krümmung ($a^{-2}$). Auf galaktischen Skalen gilt $a < a_0$, und MOND erzeugt flache Rotationskurven ohne CDM-Halos. Kosmologisch treibt der Sättigungsterm die Beschleunigung an.
-\end{enumerate}
-
-Diese Drei-Phasen-Struktur liefert eine kausale Kette: \textit{Das Ende der Krümmungsrückstellung löst sowohl die kosmologische Beschleunigung als auch das galaktische MOND-Regime aus} -- beide sind zwei Erscheinungsformen desselben geometrischen Übergangs (dargestellt in Abbildung~\ref{fig:crm_mond_architektur}).
-
+Die galaktische Beschleunigungsskala $a_0$ liegt in derselben Größenordnung wie $cH_0/(2\pi)$ \cite{Milgrom1983,FamaeyMcGaugh2012}. Eine Übereinstimmung der Größenordnung bestimmt weder Rotverschiebung und Breite eines Übergangs noch die Kraft einer lokalen Quelle. Abbildung~\ref{fig:crm_mond_architektur} trennt die Beobachtungen, an denen eine gemeinsame Theorie zu prüfen wäre.
 \begin{figure*}[t]
 \centering
-\begin{tikzpicture}[
-    box/.style={draw=black!70, rounded corners=3pt, line width=0.7pt, inner sep=6pt, text width=5.2cm, align=left},
-    arrow/.style={-{Stealth[scale=1.0]}, thick, color=black!60},
-    banner/.style={draw=black!70, rounded corners=3pt, fill=boxgray, line width=0.7pt, inner sep=6pt, text width=16.8cm, align=left}
-]
-
-% Top Epoch Boxes
-\node[box, fill=boxblue] (epoch1) at (0,0) {
-    \raggedright
-    {\bfseries\footnotesize\textcolor{blue!70!black}{Epoche I: Scalaron-Aktivierung}}\par
-    {\scriptsize\bfseries $z > z_t \approx 9{,}2 \quad (a < 0{,}098)$}\par\vspace{3pt}
-    {\scriptsize
-    $\bullet$~Scalaron $R + 2\gamma R^2$ angetrieben durch Materiespur $T = -\rho_b + 3P_b \neq 0$\par
-    $\bullet$~Konformer Schutz: $T_{\mathrm{rad}} \equiv 0 \implies \text{BBN unberührt}$\par
-    $\bullet$~Laufende Kopplung $\beta_{\mathrm{eff}} \approx 2{,}82 \implies$ tiefe akustische Potentialmulden\par
-    $\bullet$~Standard-Gravitation $\mu(a) \to 1{,}00$ bei $z > 4000 \implies r_d = 146{,}9\,\mathrm{Mpc}$
-    }
-};
-
-\node[box, fill=boxamber] (epoch2) at (5.8,0) {
-    \raggedright
-    {\bfseries\footnotesize\textcolor{blue!70!black}{Epoche II: Cosmic-Dawn-Übergang}}\par
-    {\scriptsize\bfseries $z \sim z_t \approx 9{,}2 \quad (a \sim 0{,}098)$}\par\vspace{3pt}
-    {\scriptsize
-    $\bullet$~Krümmungsrelaxation: $a$ durchschreitet $a_t = 0{,}098$\par
-    $\bullet$~Übergang: $\beta_{\mathrm{eff}}(a)$ fällt von $2{,}82 \to 2{,}02$\par
-    $\bullet$~Beschleunigungsschwelle: $a_H \sim a_0 \approx cH_0/(2\pi)$\par
-    $\bullet$~Früher Strukturschub: löst JWST-Galaxien- und El-Gordo-Spannungen
-    }
-};
-
-\node[box, fill=boxteal] (epoch3) at (11.6,0) {
-    \raggedright
-    {\bfseries\footnotesize\textcolor{blue!70!black}{Epoche III: Geometrische DM \& Beschleunigung}}\par
-    {\scriptsize\bfseries $z < z_t \quad (a > 0{,}098 \to 1{,}0)$}\par\vspace{3pt}
-    {\scriptsize
-    $\bullet$~Geometrische DM als Krümmungsträgheit: $\alpha a^{-2{,}02}$ ($w_{\mathrm{geom}} = -1/3$)\par
-    $\bullet$~Sättigung $\Phi_0 f_{\mathrm{sat}}(a)$ treibt Beschleunigung (kein $\Lambda$, $w \to -1$)\par
-    $\bullet$~MOND-Kopplung $\mu(a) \to \sqrt{\pi} \approx 1{,}7725$ eliminiert EDE-Bedarf\par
-    $\bullet$~Flache galaktische Rotationskurven ohne partikuläre Dunkle-Materie-Halos
-    }
-};
-
-% Connecting Arrows
-\draw[arrow] (epoch1.east) -- node[above, font=\tiny\bfseries, text=black!70] {Krümmungszerfall} (epoch2.west);
-\draw[arrow] (epoch2.east) -- node[above, font=\tiny\bfseries, text=black!70] {MOND-Onset} (epoch3.west);
-
-% Bottom Banner
-\node[banner] (banner) at (5.8,-3.2) {
-    \raggedright
-    {\footnotesize\bfseries Empirische Multi-Probe-Verifikation \& Unterscheidbare Signaturen:}\par\vspace{2pt}
-    {\scriptsize
-    \textbf{Beobachtungs-Fits:} Gemeinsamer Fit erreicht $\Delta\chi^2 = -5{,}5$ vs.\ $\Lambda$CDM ($N=1590$ Pantheon+ SNe, Planck CMB $\ell_A = 301{,}471$, $\mathcal{R} = 1{,}7502$, und 9 BAO-Punkte) mit null EDE und 6 freien Parametern.\par\vspace{2pt}
-    \textbf{Falsifizierbare Signaturen:} Gravitational Slip $\eta = \Phi/\Psi \neq 1$, modifiziertes Störungswachstum $\mu(k,a) \neq 1$, ungestörtes Gravitationslinsen $\Sigma = (\Phi+\Psi)/2 = 1$, und verschwindender Wirkungsquerschnitt $\sigma_{\chi} \equiv 0$.
-    }
-};
-
-\draw[arrow] (epoch2.south) -- (banner.north);
-
+\begin{tikzpicture}[font=\small,
+ cell/.style={draw=CRMink!55,rounded corners=2pt,text width=4.63cm,minimum height=1.55cm,inner sep=6pt,align=left},
+ flow/.style={-{Stealth[length=2mm]},thick,draw=CRMink}]
+\node[cell,fill=boxblue] (a) at (0,0) {\textbf{A. Relative Entfernungen}\\[2pt]Feste Potenz, freier Versatz und freie BAO-Skala};
+\node[cell,fill=boxamber] (b) at (5.70,0) {\textbf{B. Akustische Distanzen}\\[2pt]Laufende Potenz, Last und Verschiebungsparameter};
+\node[cell,fill=boxteal] (c) at (11.40,0) {\textbf{C/D. Felddynamik}\\[2pt]Störungen, lokales Kraftgesetz und Linseneffekt};
+\node[cell] (a1) at (0,-2.36) {\textbf{Entartung}\\[2pt]Bei $\beta=3$ ist in den Distanzen nur $b+\alpha$ sichtbar.};
+\node[cell] (b1) at (5.70,-2.36) {\textbf{Empfindlichkeit}\\[2pt]Verschiedene Ansätze treffen die Zielwerte bei anderem $H_0$.};
+\node[cell] (c1) at (11.40,-2.36) {\textbf{Offene Tests}\\[2pt]Ein homogener Term allein liefert keine lokalen Linsenmaxima.};
+\draw[flow] (a)--(a1);
+\draw[flow] (b)--(b1);
+\draw[flow] (c)--(c1);
 \end{tikzpicture}
-\caption{Drei-Epochen-Architektur des vereinheitlichten Krümmungs-Rückgabemodells (CRM) mit MOND. Das Rahmenwerk ersetzt sowohl Dunkle Energie als auch partikuläre Dunkle Materie durch Raumzeit-Krümmungsdynamik über die kosmische Zeit.}
+\caption{Drei Prüfungen einer möglichen Verbindung. Jede Spalte nennt den Beobachtungsbereich und die Grenze der vorliegenden Rechnung. Die Pfeile bezeichnen Folgerungen innerhalb einer Prüfung.}
 \label{fig:crm_mond_architektur}
 \end{figure*}
-
-
-\subsection{Die \texorpdfstring{$\sqrt{\pi}$}{sqrt(pi)}-Vermutung: Dimensionaler Ursprung von \texorpdfstring{$\mu_{\mathrm{eff}}$}{mu\_eff}}
+\subsection{Der vorgegebene späte Faktor}
 \label{subsec:sqrt_pi}
-
-Der verfeinerte gemeinsame Fit (Abschnitt~\ref{subsec:joint_fit}) liefert $\mu_{\mathrm{eff}} = 1{,}77$, was numerisch nicht von $\sqrt{\pi} = 1{,}7725$ zu unterscheiden ist (Abweichung 0,2\%). Wir schlagen -- als Vermutung, die eine unabhängige Herleitung erfordert -- vor, dass dies die \textit{dimensionale Geometrie} des gravitativen Phasenraums widerspiegeln könnte statt einer bloßen numerischen Koinzidenz.
-
-\textbf{Schlüsselbeobachtung:} Die Volumina der Einheits-$n$-Sphäre sind:
-\begin{equation}
-V_1 = 2, \qquad V_2 = \pi, \qquad V_3 = \frac{4\pi}{3}
-\end{equation}
-Der Standard-MOND-Verstärkungsfaktor für galaktische Rotationskurven ist:
-\begin{equation}
-\mu_{\mathrm{eff}}^{\mathrm{gal}} = \frac{V_3}{V_2} = \frac{4}{3}
-\label{eq:mu_gal}
-\end{equation}
--- das Verhältnis der 3D- (Sphäre) zur 2D-(Scheiben-)gravitativen Phasenraumvolumina. Dies ist der klassische MOND-$4/3$-Faktor, passend für Galaxien, wo Gravitation in 3D wirkt und sich die Scheibengeometrie der Galaxie auf eine 2D-Ebene projiziert.
-
-Für die kosmologische Expansion ist die Geometrie grundlegend anders: Die Friedmann-Gleichung beschreibt ein homogenes, isotropes Universum, dessen Expansion durch einen einzigen Skalenfaktor $a(t)$ parametrisiert wird. Die relevante geometrische Größe ist kein Verhältnis von Phasenraumvolumina, sondern die \textit{Projektionsamplitude} der 2-Sphäre auf den Beobachtungsraum:
-\begin{equation}
-\mu_{\mathrm{eff}}^{\mathrm{cosmo}} = \sqrt{V_2} = \sqrt{\pi} \approx 1{,}7725
-\label{eq:mu_cosmo}
-\end{equation}
-
-\begin{conjecture}[$\sqrt{\pi}$"=Vermutung]
-Die MOND"=Gra\-vi\-ta\-ti\-ons\-ver\-stär\-kung auf kosmologischen Skalen ist $\mu_{\mathrm{eff}} = \sqrt{\pi}$ und entsteht aus der Quadratwurzel der Einheitskreisfläche. Dies verknüpft sich mit dem Gauß-Integral $\Gamma(1/2) = \sqrt{\pi} = \int_{-\infty}^{\infty} e^{-t^2}\,dt$ und spiegelt die thermodynamische Normierung gravitativer Moden auf der kosmologischen 2-Sphäre wider.
-\end{conjecture}
-
-\textbf{Numerologischer Vorbehalt.} Die Übereinstimmung zwischen dem gefitteten $\mu_{\mathrm{eff}} = 1{,}77$ und $\sqrt{\pi} \approx 1{,}7725$ auf 0,2\%-Niveau ist suggestiv, stellt aber keine Herleitung dar. Numerische Koinzidenzen dieser Präzision sind in der Physik ohne physikalischen Gehalt nicht ungewöhnlich (Numerologie-Problem). Die Vermutung ist durch das obige geometrische Argument physikalisch motiviert, aber diese Motivation ist post-hoc: Die geometrische Interpretation wurde \emph{nach} dem Fit der Daten an den numerischen Wert gefunden, nicht \emph{vor} dem Fit hergeleitet. Eine unabhängige theoretische Herleitung von $\sqrt{\pi}$ aus der MOND-Wirkung oder dem CRM-Lagrangian ist erforderlich, um eine physikalisch bedeutsame Verbindung von einem numerischen Zufall zu unterscheiden. Bis eine solche Herleitung existiert, sollte die $\sqrt{\pi}$-Vermutung nicht in Abstract oder Einleitung so verwendet werden, als handle es sich um etablierte Physik.
-
-Diese Vermutung liefert bemerkenswerte quantitative Vorhersagen. Setzt man $\mu_{\mathrm{eff}} = \sqrt{\pi}$ \textit{exakt} und fittet die verbleibenden 6 Parameter gegen SN + CMB + BAO-Daten, ergibt sich:
-\begin{center}
-\begin{tabular}{lcc}
-\toprule
-& CRM+MOND ($\mu = \sqrt{\pi}$) & $\Lambda$CDM \\
-\midrule
-$H_0$ [km/s/Mpc] & $\mathbf{69{,}0}$ & 67,4 \\
-$r_d$ [Mpc] & 143,3 & 147,2 \\
-$\ell_A$ & 301,471 & 301,428 \\
-$\mathcal{R}$ & 1,7502 & 1,7496 \\
-$\chi^2_{\mathrm{total}}$ & $\mathbf{704{,}2}$ & 710,3 \\
-$\Delta\chi^2$ & $\mathbf{-6{,}1}$ & 0 \\
-\bottomrule
-\end{tabular}
-\end{center}
-Mit $H_0 = 69$\,km/s/Mpc liegt das Modell \textit{zwischen} dem Planck- ($67{,}4$) und dem SH0ES-Wert ($73{,}0$) und könnte so die Hubble-Spannung überbrücken. Die effektive Baryonendichte ist:
-\begin{equation}
-\Omega_{b,\mathrm{eff}} = \sqrt{\pi}\,\Omega_b \approx 1{,}77 \times 0{,}047 = 0{,}083
-\end{equation}
-und der gesamte "`materieartige"' Beitrag ist:
-\begin{equation}
-3\sqrt{\pi}\,\Omega_b \approx 0{,}250 \approx \Omega_{\mathrm{CDM}}^{\Lambda\mathrm{CDM}}
-\end{equation}
-Dies legt nahe, dass die Dunkle-Materie-Dichte in $\Lambda$CDM ($\Omega_{\mathrm{CDM}} \approx 0{,}265$) ein geometrisches Artefakt ist: das $3\sqrt{\pi}$-Fache der physikalischen Baryonendichte. Mit aktualisierten Planck-2018-Best-Fit-Werten ($\Omega_b = 0{,}0493$, $\Omega_{\mathrm{CDM}} = 0{,}2660$) trifft die Vorhersage $3\sqrt{\pi}\,\Omega_b = 0{,}2606$ das beobachtete $\Omega_{\mathrm{CDM}}$ auf \textbf{1,3\%} -- eine falsifizierbare, parameterfreie Vorhersage.
-
-\textit{Verbindung zur Sättigungs-ODE:} Der Faktor $\sqrt{\pi}$ erscheint auf natürliche Weise in der Thermodynamik des CRM. Die Sättigungs-ODE $d\Omega_\Phi/da = k(1 - \Omega_\Phi^2/\Phi_0^2)$ hat eine $\tanh$-Lösung, und die Zustandssumme dieses $\cosh^{-2}$-Systems (Pöschl-Teller) beinhaltet Gauß-Integrale mit $\sqrt{\pi}$-Normierung. Die Gel'fand-Yaglom-Methode, angewandt auf den Pöschl-Teller-Operator auf $[0,L]$, liefert funktionale Determinantenverhältnisse $\sqrt{\det} = 1{,}677$ für $\lambda = 1$, nahe an $\sqrt{\pi} = 1{,}7725$. Dieselbe mathematische Struktur, die den Sättigungsmechanismus erzeugt, bestimmt auch den MOND-Verstärkungsfaktor auf dem kosmologischen Hintergrund.
-
-% -------------------------------------------------------------------
-% 3. DATENANALYSE UND ERGEBNISSE
-% -------------------------------------------------------------------
+Eine frühere Motivation bezog sich auf die Volumina $V_2=\pi$ und $V_3=4\pi/3$ von Einheitskugeln. Für diese dimensionslosen Zahlen gilt
+\begin{align}
+ V_3/V_2&=4/3,\label{eq:mu_gal}\\
+ \sqrt{V_2}&=\sqrt{\pi}.\label{eq:mu_cosmo}
+\end{align}
+Für ein System das Verhältnis und für ein anderes die Wurzel zu nehmen, ist eine Wahl. Hier verbindet kein Symmetrieargument beide Operationen. Der Faktor $4/3$ aus einem Grenzfall der metrischen $f(R)$-Gravitation erfordert dessen Voraussetzungen. Er liefert keine MOND-Interpolationsfunktion. Für die Rekonstruktion mit frühen Zielwerten verwenden wir $\mu_l=\sqrt{\pi}$ als feste Szenariovorgabe. Ein Fit mit festem $\mu_l$ kann diesen Wert weder messen noch eine numerische Übereinstimmung bestätigen. Der folgende Fit mit festem Exponenten verwendet $\mu=1$.
 \section{Datenanalyse und Ergebnisse}
 \label{sec:analysis}
-
-\subsection{Daten und Methodik}
-
-Wir verwenden den Pantheon+-Katalog \cite{Scolnic2022} mit 1.590 Typ~Ia-Supernovae mit $z > 0{,}01$ (Rotverschiebungsbereich $0{,}01$--$2{,}26$). Leuchtkraftentfernungen werden mittels kumulativer Trapezintegration auf einem feinen Rotverschiebungsgitter ($N = 2.000$) berechnet. Der Störparameter~$M$ wird analytisch marginalisiert. Die Parameteroptimierung verwendet differentielle Evolution mit L-BFGS-B-Feinschliff.
-
-Zur besseren Nachvollziehbarkeit trennt Tabelle~\ref{tab:evidence_gate_ledger} die Evidenzebenen von den offenen Prüfgates. Dadurch wird der SN-Befund nicht als abgeschlossene Vollkosmologie gelesen.
-
-\begin{table*}[t]
-\centering
-\caption{Evidenz- und Prüfgate-Übersicht für die zentralen Datenschichten in Paper II.}
+\subsection{Zwei Datenvergleiche}
+Tabelle~\ref{tab:evidence_gate_ledger} trennt die Kalibrierungsvorschriften. Wir bilden Differenzen der Fitstatistiken nur bei gleichen Beobachtungen und gleicher Behandlung der Hilfsparameter. Die angegebenen numerischen Minima entstammen Suchläufen mit mehreren Startwerten. Randlösungen, nichtlineare Entartungen und Kovarianzen zwischen Zeilen verhindern eine einfache Umrechnung von Fitdifferenzen in Nachweissignifikanzen.
+\begin{table}[!htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Daten und Kalibrierung. Die beiden komprimierten Zielwerte in B dienen der internen Prüfung. Keine der Stufen enthält eine Likelihood für CMB-Spektren.}
 \label{tab:evidence_gate_ledger}
-\footnotesize
-\begin{tabular}{@{}llll@{}}
+\begin{tabular}{@{}lll@{}}
 \toprule
-\parbox[t]{0.17\textwidth}{\raggedright \textbf{Ebene}} & \parbox[t]{0.21\textwidth}{\raggedright \textbf{Datenobjekt}} & \parbox[t]{0.26\textwidth}{\raggedright \textbf{Aktuelle Darstellung}} & \parbox[t]{0.24\textwidth}{\raggedright \textbf{Offenes Prüfgate}} \\
+Stufe & Daten & Skala\\
 \midrule
-\parbox[t]{0.17\textwidth}{\raggedright SN-Hintergrundfit} & \parbox[t]{0.21\textwidth}{\raggedright 1.590 Pantheon+-SNe Ia mit $z>0{,}01$} & \parbox[t]{0.26\textwidth}{\raggedright Modellvergleich und MCMC-Posterior stützen einen krümmungsartigen Term mit $\Delta\chi^2=-26{,}3$ gegenüber $\Lambda$CDM.} & \parbox[t]{0.24\textwidth}{\raggedright Mit alternativen SN-Kovarianzen und unabhängigen Low-$z$-Systematik-Schnitten wiederholen.} \\
-\parbox[t]{0.17\textwidth}{\raggedright Generalisierungstest} & \parbox[t]{0.21\textwidth}{\raggedright 5-Fold-Kreuzvalidierung auf Pantheon+} & \parbox[t]{0.26\textwidth}{\raggedright Der prädiktive $\chi^2/n$ auf Testdaten liegt für Erweitertes CRM+MOND leicht unter $\Lambda$CDM.} & \parbox[t]{0.24\textwidth}{\raggedright Folds, Seeds und Störparameterbehandlung stress-testen, bevor der Gewinn als robuste Generalisierung gilt.} \\
-\parbox[t]{0.17\textwidth}{\raggedright Komprimierter gemeinsamer Hintergrund} & \parbox[t]{0.21\textwidth}{\raggedright Pantheon+ plus Planck-Distanzprioren und 9 BAO-Punkte} & \parbox[t]{0.26\textwidth}{\raggedright Die Variante mit laufender Kopplung erreicht null Frühe Dunkle Energie und einen konkurrenzfähigen gemeinsamen Hintergrundfit.} & \parbox[t]{0.24\textwidth}{\raggedright Komprimierte Priors durch vollständige Boltzmann- und CMB-Likelihood-Analyse ersetzen.} \\
-\parbox[t]{0.17\textwidth}{\raggedright Laufende Kopplung und MOND-Brücke} & \parbox[t]{0.21\textwidth}{\raggedright Optimierte $\beta_{\mathrm{eff}}(a)$- und $\mu(a)$-Profile} & \parbox[t]{0.26\textwidth}{\raggedright Nachfolgende Tabellen zeigen, dass Skalenabhängigkeit das CMB-Schallhorizont-Problem konstanter $\beta$ entfernen kann.} & \parbox[t]{0.24\textwidth}{\raggedright Profile aus einer kovarianten Wirkung herleiten und Stabilität über die Rotverschiebung testen.} \\
-\parbox[t]{0.17\textwidth}{\raggedright Perturbations- und Lensing-Sektor} & \parbox[t]{0.21\textwidth}{\raggedright Boltzmann-Code-Pfad, Lensing- und Bullet-Cluster-Logik} & \parbox[t]{0.26\textwidth}{\raggedright Als Validierungsprogramm dargestellt, nicht als abgeschlossener Datensatztest.} & \parbox[t]{0.24\textwidth}{\raggedright CRM-Perturbationsgleichungen angeben und gegen CMB-Spektren, Wachstum und Lensing-Surveys testen.} \\
+A & Nur SN & Freier Versatz\\
+A & SN + DESI DR2 & Freies $H_0r_d$\\
+B & SN + $\ell_A,\mathcal R$ + BAO & Berechnetes $r_d$\\
 \bottomrule
 \end{tabular}
-\end{table*}
-
-\subsection{Ergebnisse: Modellvergleich}
-
-\begin{table*}[t]
-\centering
-\caption{Modellvergleich anhand von 1.590 Pantheon+-Supernovae.}
+\end{table}
+Für Stufe A verwenden wir 1\,590 Lichtkurven mit $z_{\rm HD}>0{,}01$ aus dem \href{https://github.com/PantheonPlusSH0ES/DataRelease/tree/82af1443540fa9e046c317545c9b93cbbad573f8/Pantheon\%2B_Data/4_DISTANCES_AND_COVAR}{öffentlichen Pantheon+-Datensatz} \cite{Scolnic2022,Brout22a}.
+Wie in Arbeit~I halten wir die Kovarianzindizes in derselben Reihenfolge, verwenden die symmetrische statistische und systematische Kovarianz und setzen
+\begin{equation}
+ v_i=m_{b,i}^{\rm corr}-5\log_{10}\!\left[
+ (1+z_{{\rm HEL},i})\int_0^{z_{{\rm HD},i}}\frac{dz}{E(z)}\right].
+\end{equation}
+Ein gemeinsamer Helligkeitsversatz wird durch verallgemeinerte kleinste Quadrate profiliert. Für die Endrechnung mit festen Potenzen verwenden wir 7\,201 Knoten, Simpson-Quadratur und kubische Interpolation. Eine adaptive Quadratur prüft die Punkte. Im gemeinsamen Fit ergänzen die 13 \href{https://github.com/CobayaSampler/bao_data/tree/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2}{BAO-Messgrößen von DESI DR2} \cite{DESI25b} mit ihrer Kovarianz als unabhängiger Block die Supernovae. Wir profilieren ein positives $c/(H_0 r_d)$ für alle BAO-Rotverschiebungen.
+\subsection{Feste Potenzen zu späten Zeiten}
+A, B und C in Tabelle~\ref{tab:comparison} sind drei Modelle innerhalb der Stufe A. Modell A verwendet nur $b=0{,}05$ und die Sättigung. Modell B erlaubt $0{,}03\le b\le0{,}07$. Modell C hält $b=0{,}05$ fest und ergänzt die Potenz in Gl.~\eqref{eq:extended_cfm}. Für alle drei gelten $\mu=1$, $k\in[0{,}1,100]$ und $t\in[0{,}05,0{,}95]$. Modell C verwendet $\alpha\in[0{,}01,0{,}50]$ und bei freier Potenz $\beta\in[0{,}5,4]$. Für die Referenzen verwenden wir die Bereiche aus Arbeit~I. Wegen der unterschiedlichen Grenze für $k$ muss die Gleichheit in Gl.~\eqref{eq:beta3} keine identischen Tabellenminima ergeben.
+\begin{table}[!htbp]
+\caption{Stufe A. Kleinste gefundene $\chi^2$ je Datenauswahl. Die Spalte $p_s$ zählt Formparameter zusätzlich zu den gemeinsamen Skalen. Die letzte Spalte enthält die nominalen AIC-Differenzen allein für SN gegenüber flachem $\Lambda$CDM.}
 \label{tab:comparison}
-\begin{tabular}{lcccccc}
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-\textbf{Modell} & $\Omega_m$ & \textbf{Parameter} & $\chi^2$ & $\Delta\chi^2$ & AIC & BIC \\
+Modell & $p_s$ & SN & SN + BAO & $\Delta{\rm AIC}_{\rm SN}$\\
 \midrule
-$\Lambda$CDM & 0,244 & 2 & 729,0 & 0 & 733,0 & 743,7 \\
-CRM Standard & 0,364 & 4 & 716,8 & $-12{,}2$ & 724,8 & 746,3 \\
-\midrule
-CRM Baryon fest & 0,050 & 3 & 945,5 & $+216{,}5$ & 951,5 & 967,6 \\
-CRM Baryon Band & 0,070 & 4 & 894,7 & $+165{,}7$ & 902,7 & 924,1 \\
-\midrule
-\textbf{Erweitertes CRM+MOND} & \textbf{0,050} & \textbf{5} & \textbf{702,7} & $\mathbf{-26{,}3}$ & \textbf{712,7} & 739,5 \\
+$\Lambda$CDM & 1 & $1402{,}92$ & $1416{,}14$ & $0$\\
+CRM I & 3 & $1399{,}13$ & $1410{,}07$ & $+0{,}21$\\
+A & 2 & $1805{,}92$ & $5807{,}39$ & $+405{,}00$\\
+B & 3 & $1732{,}95$ & $4424{,}55$ & $+334{,}03$\\
+C, $\beta=3$ & 3 & $1398{,}91$ & $1410{,}07$ & $-0{,}005$\\
+C, frei & 4 & $1398{,}72$ & $1408{,}64$ & $+1{,}80$\\
 \bottomrule
 \end{tabular}
-\end{table*}
-
-\subsection{Zentrale Ergebnisse}
-
-\begin{enumerate}
-\item \textbf{Einfaches Baryonen-CRM scheitert:} Mit $\Omega_m = 0{,}05$ und nur dem $\tanh$-Sättigungsterm verschlechtert sich der Fit katastrophal ($\Delta\chi^2 = +216{,}5$). Der Optimierer versucht extreme Parameter ($k = 86$, $a_{\mathrm{trans}} = 0{,}06$), um eine nahezu stufenförmige Funktion zu erzeugen, was bestätigt, dass das Standard-CRM die fehlende Dunkle Materie \textit{nicht} kompensieren kann.
-
-\item \textbf{Erweitertes CRM gelingt spektakulär:} Die Hinzufügung des geometrischen DM-Terms $\alpha \cdot a^{-\beta}$ stellt die Fit-Qualität wieder her und \textit{übertrifft} sie, mit $\Delta\chi^2 = -26{,}3$ gegenüber $\Lambda$CDM -- besser als sowohl $\Lambda$CDM \textit{als auch} das Standard-CRM mit großem Abstand.
-
-\item \textbf{Best-Fit-Parameter (MCMC):} Eine vollständige Markov-Chain-Monte-Carlo-Analyse (emcee, 48 Walker, 5000 Schritte) ergibt:
-\begin{itemize}
-\item Sättigungsterm: $\Phi_0 = 0{,}43^{+0{,}14}_{-0{,}08}$, $k = 9{,}8^{+6{,}7}_{-3{,}8}$, $a_{\mathrm{trans}} = 0{,}971^{+0{,}016}_{-0{,}031}$ ($z_{\mathrm{trans}} = 0{,}03$)
-\item Geometrischer DM-Term: $\alpha = 0{,}68^{+0{,}02}_{-0{,}07}$, $\beta = 2{,}02^{+0{,}26}_{-0{,}14}$
-\item Energiebudget bei $a = 1$: $\Omega_b = 0{,}05$, $\Omega_\Phi = 0{,}95$ (gesamter geometrischer Beitrag)
-\end{itemize}
-
-\item \textbf{$\beta \approx 2{,}0$: Krümmungsskalierung.} Das MCMC-Posterior für $\beta$ liegt bei $2{,}02 \pm 0{,}20$, konsistent mit \textit{krümmungsartiger Skalierung} ($a^{-2}$, d.\,h.\ $w = -1/3$). Dies ist ein bemerkenswertes Ergebnis: Die Daten liefern unabhängig einen Skalierungsexponenten, der \textit{räumlicher Krümmung} entspricht, nicht einer materiellen Komponente. Die effektive Zustandsgleichung $w_{\mathrm{DM,geom}} = \beta/3 - 1 = -0{,}33$ ist praktisch identisch mit der Krümmungs-Zustandsgleichung.
-
-\item \textbf{Später Sättigungsübergang:} Der Sättigungsübergang erfolgt sehr spät ($z_{\mathrm{trans}} \approx 0{,}03$), viel später als im Standard-CRM ($z_{\mathrm{trans}} = 0{,}33$). Der geometrische DM-Term (krümmungsartig) dominiert die frühe Expansion, während der Sättigungsterm die spätzeitige Beschleunigung liefert.
-
-\item \textbf{AIC vs.\ BIC:} Das $\Delta\mathrm{AIC} = -16{,}3$ bevorzugt stark das erweiterte Modell. Das $\Delta\mathrm{BIC} = -4{,}2$ bevorzugt es ebenfalls trotz der Parameterstrafe (5 vs.\ 2 Parameter). Dies ist das erste Modell in unserer Analyse, das \textit{sowohl} AIC- \textit{als auch} BIC-Präferenz gegenüber $\Lambda$CDM gleichzeitig erzielt.
-\end{enumerate}
-
-\subsection{Kreuzvalidierung: Ausschluss von Überanpassung}
+\end{table}
+Die Grundmodelle A und B passen schlecht. Für C liegt das korrigierte SN-Minimum bei $(k,t,\alpha,\beta)\simeq(100,0{,}569,0{,}258,3{,}218)$. Die Steilheitsgrenze ist aktiv. Der Gewinn gegenüber $\beta=3$ beträgt $0{,}196$ in $\chi^2$. Mit BAO bei freier Skala verschiebt sich die Lösung zu $(10{,}47,0{,}469,0{,}317,2{,}899)$ und der Gewinn auf $1{,}426$. Beide Gewinne liegen unter dem nominalen AIC-Strafterm von zwei für den freien Exponenten. Die gemeinsame Differenz zu $\Lambda$CDM beträgt $-7{,}50$ in $\chi^2$ und $-1{,}50$ im AIC. Aus diesem Vergleich folgt keine dynamische Erklärung der Potenz.
+Die alte Diagonalrechnung verwendete eine Summe mit zu großem Gewicht an beiden Integrationsrändern, wie in Arbeit~I hergeleitet. Mit diesen Gewichten und dieser Summe lautet der alte Referenzwert $729{,}00$. Für C erhalten wir $710{,}25$ in den Vergleichsbereichen und $702{,}69$ mit den weiteren Grenzen für $t$ und $\alpha$ aus dem früheren Stichprobencode. Beide Lösungen erreichen die oberen Grenzen dieser zwei Parameter. Die früher genannte Verbesserung von $26{,}3$ entfällt als aktueller Vergleich.
+\subsection{Posterior und gruppierte Vorhersage}
 \label{subsec:crossval}
-
-Mit fünf freien Parametern gegenüber zwei für $\Lambda$CDM ist eine Bedenken hinsichtlich Überanpassung natürlich. Wir adressieren dies mit einer rigorosen 5-Fold-Kreuzvalidierung am Pantheon+-Datensatz ($n = 1.590$).
-
-\textbf{Methode:} Die Daten werden zufällig in fünf gleiche Folds aufgeteilt (Seed $= 42$). Für jeden Fold werden beide Modelle ($\Lambda$CDM und Erweitertes CRM) auf den verbleibenden 80\% (Trainingssatz) mittels differentieller Evolution optimiert, und der prädiktive $\chi^2/n$ wird am zurückgehaltenen 20\%-Testsatz evaluiert. Dieses Verfahren testet \textit{Generalisierung}, nicht bloße Anpassungsgüte.
-
-\begin{table*}
-\centering
-\caption{5-Fold-Kreuzvalidierung: prädiktiver $\chi^2/n$ auf zurückgehaltenen Testdaten.}
+Zum Vergleich mit den früheren Stichprobenbereichen setzen wir unabhängige Gleichverteilungen auf $0{,}5\le k\le50$, $0{,}05\le t\le0{,}99$, $0{,}05\le\alpha\le0{,}70$ und $1\le\beta\le3{,}5$. Mit der korrigierten vollen SN-Likelihood, acht verwürfelten Sobol-Folgen zu je $2^{18}$ Punkten und einer gewichteten Vorschlagsverteilung mit stärkerer Abtastung im wahrscheinlichen Bereich ergeben sich der marginale Median und das zentrale 68\,\%-Intervall
+\begin{align*}
+ \beta&=2{,}607\quad[2{,}109,3{,}101] &&(\mathrm{linear}\ k),\\
+ \beta&=2{,}423\quad[2{,}024,2{,}940] &&(\mathrm{linear}\ \ln k).
+\end{align*}
+Die obere Grenze wechselt mit dem Prior die Seite des Wertes drei. Die frühere Angabe $2{,}02\pm0{,}20$ ist als Messwert zurückgezogen. Wir prüfen die festgelegte Potenz als eigenes Modell durch Integration der normierten Priors einschließlich eines Versatzes in $[15,30]$ mag und bei BAO der gemeinsamen Skala $c/(H_0r_d)\in[5,80]$.
+Sei $B(D)$ das integrierte Likelihoodverhältnis des freien zum festen Exponenten für Daten $D$. Wir weisen alle Lichtkurven derselben CID einer Gruppe zu und definieren die Differenz der bedingten Vorhersagedeviancen
+\begin{equation}
+ \Delta S=-2\sum_V [\ln B(T\cup V)-\ln B(T)] .
+\end{equation}
+Der Trainingsblock $T$ enthält vier SN-Gruppen und alle BAO. Die fünfte SN-Gruppe $V$ wird zurückgehalten. Der Quotient erhält die Kovarianz zwischen den Blöcken. Der Versatz wird konsistent integriert. Eine erneute Anpassung an $V$ entfällt.
+\begin{table}[!htbp]
+\caption{Modell C mit freiem $\beta$ gegenüber $\beta=3$. Positives $\ln B$ oder negatives $\Delta S$ begünstigt den freien Exponenten. Die letzten zwei Spalten verwenden eine zufällige Teilung (Startwert 42) und eine Ordnung nach medianer Rotverschiebung. Die Trainingsblöcke überlappen.}
 \label{tab:crossval}
-\begin{tabular}{lcccccc}
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-\textbf{Modell} & \textbf{Fold 1} & \textbf{Fold 2} & \textbf{Fold 3} & \textbf{Fold 4} & \textbf{Fold 5} & $\langle\chi^2/n\rangle$ \\
+Gleich in & $\ln B_{\rm SN}$ & $\ln B_{\rm SN+BAO}$ & $\Delta S_{42}$ & $\Delta S_z$\\
 \midrule
-$\Lambda$CDM (2 Param.) & 0,467 & 0,428 & 0,461 & 0,435 & 0,468 & $0{,}452 \pm 0{,}017$ \\
-Erw.\ CRM+MOND (5 Param.) & 0,456 & 0,428 & 0,465 & 0,411 & 0,467 & $0{,}445 \pm 0{,}022$ \\
+$k$ & $-0{,}446$ & $-1{,}387$ & $+0{,}368$ & $-0{,}153$\\
+$\ln k$ & $-0{,}061$ & $-1{,}152$ & $+0{,}329$ & $-0{,}155$\\
 \bottomrule
 \end{tabular}
-\end{table*}
-
-\textbf{Ergebnis:} Das Erweiterte CRM erzielt einen \textit{niedrigeren} mittleren prädiktiven $\chi^2/n$ auf ungesehenen Daten ($\Delta\langle\chi^2/n\rangle = -0{,}007$). Trotz 2{,}5$\times$ mehr Parametern generalisiert das Modell \textit{besser} als $\Lambda$CDM, was Überanpassung als Erklärung für die $\Delta\chi^2 = -26{,}3$-Verbesserung ausschließt. Die leicht höhere Fold-zu-Fold-Varianz ($\sigma = 0{,}022$ vs.\ $0{,}017$) ist für ein flexibleres Modell zu erwarten, deutet aber nicht auf Instabilität hin.
-
-\subsection{Gemeinsamer SN + CMB + BAO-Fit mit laufendem \texorpdfstring{$\beta$}{beta}}
+\end{table}
+Tabelle~\ref{tab:crossval} zeigt keinen stabilen Vorhersagevorteil für den zusätzlichen Exponenten. Seine integrierte Likelihood ist bei beiden Priorwahlen geringer. Bei linearem Prior und SN allein beträgt der geordnete Wert $+1{,}854$. Die Aufnahme von BAO kehrt die Richtung dieses Vergleichs um. Diese abhängigen Teilungen liefern keine unabhängigen Belege.
+\subsection{Rekonstruktion des komprimierten Vergleichs}
 \label{subsec:joint_fit}
-
-Die reine SN-Analyse demonstriert die Tragfähigkeit des baryonischen Rahmenwerks bei $z \lesssim 2{,}3$. Der entscheidende Test ist jedoch die gemeinsame Kompatibilität mit CMB- und BAO-Daten. Wir verwenden drei Datensätze gleichzeitig:
-
-\begin{enumerate}
-\item \textbf{Pantheon+ SN:} 1.590 Typ~Ia-Supernovae ($z > 0{,}01$), analytisch marginalisiert über $M$.
-\item \textbf{Planck-CMB (komprimiert):} Akustische Skala $\ell_A = 301{,}471 \pm 0{,}14$ und Shift-Parameter $\mathcal{R} = 1{,}7502 \pm 0{,}0046$ bei $z_* = 1089{,}80$.
-\item \textbf{BAO:} 9 Entfernungsmessungen von 6dFGS ($z = 0{,}15$), BOSS DR12 \cite{Alam2017} ($z = 0{,}38, 0{,}51, 0{,}61$) und Lyman-$\alpha$ ($z = 2{,}334$).
-\end{enumerate}
-
-\subsubsection{Die CMB-Katastrophe bei konstantem \texorpdfstring{$\beta$}{beta}}
-
-Mit konstantem $\beta = 2{,}02$ erzeugt das Modell $\ell_A = 316{,}9$ und $\mathcal{R} = 1{,}00$ -- beide katastrophal falsch (Planck: $301{,}5$ und $1{,}75$). Der Schallhorizont beträgt $r_d = 200$\,Mpc statt 147\,Mpc. Das gesamte $\Delta\chi^2 = +2.630$ schließt das Modell mit konstantem $\beta$ auf $>50\sigma$ aus.
-
-\subsubsection{Laufendes \texorpdfstring{$\beta$}{beta} allein}
-
-Die Einführung der laufenden Kopplung~\eqref{eq:running_beta} verbessert den Fit dramatisch. Ein Gitter-Scan über $(\beta_{\mathrm{early}}, a_t, \alpha, H_0)$, gefolgt von Nelder-Mead-Optimierung, liefert die untenstehenden Punktschätzungen. \textit{Anmerkung zur Optimierungsmethodik:} Der Gitter-Scan-plus-Nelder-Mead-Ansatz identifiziert einen Best-Fit-Punkt, liefert aber keine formalen Parameterunsicherheiten oder Posterior-Verteilungen. Eine vollständige Markov-Chain-Monte-Carlo(MCMC)-Analyse wäre erforderlich, um Parameterentartungen und Konfidenzintervalle zu bewerten; die untenstehenden Ergebnisse sind daher als vorläufige Punktschätzungen unter diesem Vorbehalt zu betrachten.
-
-\begin{table}[t]
-\centering
-\caption{Laufendes-$\beta$-CRM: optimierte Parameter und Vergleich mit $\Lambda$CDM.}
-\label{tab:running_beta}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lccc}
-\toprule
-\textbf{Parameter} & \textbf{CRM (laufendes $\beta$)} & \textbf{$\Lambda$CDM} & \textbf{Planck} \\
-\midrule
-$\beta_{\mathrm{early}}$ & 2,823 & -- & -- \\
-$\beta_{\mathrm{late}}$ & 2,02 (fest) & -- & -- \\
-$a_t$ ($z_t$) & 0,0924 (9,8) & -- & -- \\
-$\alpha$ & 0,628 & -- & -- \\
-$H_0$ [km/s/Mpc] & 60,0 & 67,4 & 67,4 \\
-\midrule
-$\ell_A$ & 301,42 & 301,43 & $301{,}47 \pm 0{,}14$ \\
-$\mathcal{R}$ & 1,759 & 1,750 & $1{,}750 \pm 0{,}005$ \\
-$r_d$ [Mpc] & 179,3 & 147,2 & $147{,}2$ \\
-\midrule
-$\chi^2_{\mathrm{SN}}$ & 743,3 & 700,9 & -- \\
-$\chi^2_{\mathrm{CMB}}$ & 3,8 & 0,1 & -- \\
-$\chi^2_{\mathrm{BAO}}$ & 33,6 & 9,3 & -- \\
-$\chi^2_{\mathrm{total}}$ & 780,6 & 710,3 & -- \\
-$\Delta\chi^2$ & $+70{,}3$ & 0 & -- \\
-\bottomrule
-\end{tabular}%
-}
-\end{table}
-
-Das Laufendes-$\beta$-Modell reduziert $\Delta\chi^2$ von $+2.630$ auf $+70{,}3$ -- eine Verbesserung um den Faktor 37. Die CMB-Observablen $\ell_A$ und $\mathcal{R}$ liegen jetzt innerhalb von $1\sigma$ von Planck. Die verbleibende Spannung stammt hauptsächlich vom Schallhorizont ($r_d = 179$ vs.\ $147$\,Mpc), der den BAO-Fit beeinflusst.
-
-\subsubsection{Kombinierter Fit: Laufendes \texorpdfstring{$\beta$}{beta} + Frühe Dunkle Energie}
-
-Die verbleibende $r_d$-Spannung wird durch einen parametrischen Beitrag Früher Dunkler Energie (EDE) adressiert, der nahe der Rekombination aktiv ist:
-\begin{equation}
-f_{\mathrm{EDE}}(a) = \frac{f_{\mathrm{amp}}}{1 + (a/a_{\mathrm{EDE}})^p} - f_{\mathrm{EDE}}(1)
-\end{equation}
-was den Schallhorizont reduziert, indem $H(z)$ während der Drag-Epoche erhöht wird, ohne die Niedrig-$z$-Observablen zu beeinflussen. Im CRM-Rahmenwerk hat dieser Term eine natürliche Interpretation als residuale Krümmungsenergie, die zur Epoche der Rekombination noch nicht in Strahlung umgewandelt wurde.
-
-Der kombinierte 6-Parameter-Fit ($\beta_{\mathrm{early}}$, $a_t$, $\alpha$, $H_0$, $f_{\mathrm{amp}}$, $a_{\mathrm{EDE}}$) liefert folgendes gemeinsames Fit-Ergebnis:
-
-\begin{table}[t]
-\centering
-\caption{Bevorzugtes CRM+MOND vs.\ $\Lambda$CDM: gemeinsamer SN + CMB + BAO-Fit. Das CRM verwendet skalenabhängiges $\mu(a)$ mit null EDE und 6 freien Parametern -- identisch zu $\Lambda$CDM.}
-\label{tab:combined_fit}
-\begin{tabular}{lcc}
-\toprule
-\textbf{Observable} & \textbf{CRM+MOND} & \textbf{$\Lambda$CDM} \\
-\midrule
-$\mu_{\mathrm{eff}}(z{=}0)$ & $\sqrt{\pi}$ & -- \\
-$f_{\mathrm{EDE}}(z_*)$ & $0\%$ & -- \\
-$H_0$ [km/s/Mpc] & $67{,}3$ & 67,4 \\
-$r_d$ [Mpc] & $146{,}9$ & 147,2 \\
-Parameter & $6$ & 6 \\
-\midrule
-$\ell_A$ & $301{,}471$ & 301,428 \\
-$\mathcal{R}$ & $1{,}7502$ & 1,7496 \\
-\midrule
-$\chi^2_{\mathrm{SN}}$ & $699{,}6$ & 700,9 \\
-$\chi^2_{\mathrm{CMB}}$ & $0{,}0$ & 0,1 \\
-$\chi^2_{\mathrm{BAO}}$ & $5{,}2$ & 9,3 \\
-\midrule
-$\chi^2_{\mathrm{total}}$ & $704{,}8$ & 710,3 \\
-$\Delta\chi^2$ & $-5{,}5$ & 0 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Zentrale Ergebnisse:}
-\begin{enumerate}
-\item \textbf{EDE eliminiert:} Die bevorzugte Variante verwendet skalenabhängiges $\mu(a)$ (Abschnitt~\ref{subsubsec:mu_scale}), das von $\mu = \sqrt{\pi}$ heute zu $\mu \to 1$ bei $z > 4000$ übergeht. Dies \textbf{eliminiert die EDE-Komponente vollständig} ($f_{\mathrm{EDE}} = 0$), wodurch sich das Modell auf 6 freie Parameter reduziert -- dieselbe Zahl wie $\Lambda$CDM.
-
-\item \textbf{Hubble-Konstante gelöst:} Mit skalenabhängigem $\mu(a)$ ergibt sich $H_0 = 67{,}3$\,km/s/Mpc -- innerhalb von $0{,}2$\,km/s/Mpc des Planck-Werts ($67{,}4 \pm 0{,}5$). Die Varianten mit konstantem $\mu$ können durch Anpassung von $\mu_{\mathrm{eff}}$ jeden $H_0$-Wert zwischen 58 und 85\,km/s/Mpc erreichen.
-
-\item \textbf{Schallhorizont gelöst:} Der Schallhorizont $r_d = 146{,}9$\,Mpc ist \textit{im Wesentlichen identisch} zu $\Lambda$CDM ($147{,}2$\,Mpc, Abweichung 0,2\%), verglichen mit der vorherigen 12\%-Diskrepanz ($r_d = 165$\,Mpc).
-
-\item \textbf{CMB:} Die akustische Skala $\ell_A = 301{,}471$ und der Shift-Parameter $\mathcal{R} = 1{,}7502$ treffen Planck \textit{exakt}.
-
-\item \textbf{Insgesamt:} $\Delta\chi^2 = -5{,}5$ (bevorzugte $\mu(a)$-Variante, kein EDE; $\chi^2_{\mathrm{total}} = 704{,}8$) vs.\ $\Delta\chi^2 = -6{,}1$ (konstantes $\mu = \sqrt{\pi}$ mit EDE; $\chi^2_{\mathrm{total}} = 704{,}2$). Dies sind zwei \emph{verschiedene Modellvarianten}; die unterschiedlichen $\chi^2$-Werte spiegeln unterschiedliche Physik wider, keine Inkonsistenz. Die bevorzugte Variante ($\Delta\chi^2 = -5{,}5$, kein EDE) verwendet 6 freie Parameter -- identisch zur Anzahl bei $\Lambda$CDM. Die Variante mit konstantem $\mu$ benötigt $f_{\mathrm{EDE}} = 59\%$, was nicht unabhängig motiviert ist.
-\end{enumerate}
-
-Die Best-Fit-Parameter (bevorzugte $\mu(a)$-Variante) sind: $\mu_{\mathrm{late}} = \sqrt{\pi}$, $\mu_{\mathrm{early}} = 1{,}00$, $a_\mu = 2{,}55 \times 10^{-4}$ ($z_\mu = 3918$), $\beta_{\mathrm{early}} = 2{,}82$, $a_t = 0{,}098$ ($z_t = 9{,}2$), $\alpha = 0{,}695$, $H_0 = 67{,}3$\,km/s/Mpc, $f_{\mathrm{EDE}} = 0$.
-
-\subsubsection{Die MOND-Hintergrundkopplung \texorpdfstring{$\mu_{\mathrm{eff}}$}{mu\_eff}}
-\label{subsubsec:mu_eff}
-
-Die zentrale Innovation des verfeinerten Fits besteht darin, die MOND-Gravitationsverstärkung auf \textit{Hintergrundniveau} der Friedmann-Gleichung anzuwenden:
-\begin{equation}
-\begin{split}
-H^2(a) = H_0^2 \Big[&\mu_{\mathrm{eff}}\,\Omega_b\,a^{-3} + \Omega_r\,a^{-4} \\
-&+ \Phi_0 \cdot f_{\mathrm{sat}}(a) + \alpha \cdot a^{-\beta_{\mathrm{eff}}(a)} \\
-&+ f_{\mathrm{EDE}}(a)\Big]
-\end{split}
-\label{eq:mond_friedmann}
-\end{equation}
-mit dem modifizierten Schallhorizont:
-\begin{align}
-r_d &= \int_0^{a_d} \frac{c_s(a)}{a^2 H(a)} \, da\,,\quad c_s = \frac{1}{\sqrt{3(1 + R_b a)}}\,,\notag\\
-R_b &= \frac{3\,\mu_{\mathrm{eff}}\,\Omega_b}{4\,\Omega_\gamma}
-\label{eq:mond_rs}
-\end{align}
-
-Eine $\mu_{\mathrm{eff}}$-Profilanalyse (Optimierung aller übrigen Parameter bei jedem festen $\mu_{\mathrm{eff}}$, zusammengefasst in Tabelle~\ref{tab:mu_profile}) offenbart eine klare $\mu$--$H_0$-Beziehung:
-
-\begin{table}[t]
-\centering
-\caption{Parameterverhalten entlang des $\mu_{\mathrm{eff}}$-Profils mit Optimierung aller übrigen Hintergrundparameter bei festgelegter MOND-Kopplung.}
-\label{tab:mu_profile}
-\begin{tabular}{ccc}
-\toprule
-$\mu_{\mathrm{eff}}$ & $H_0$ [km/s/Mpc] & $r_d$ [Mpc] \\
-\midrule
-1{,}00 & 60{,}0 & 165 \\
-1{,}33 & 58{,}2 & 170 \\
-1{,}50 & 64{,}0 & 155 \\
-1{,}60 & 71{,}4 & 139 \\
-1{,}77 & 66{,}0 & 150 \\
-2{,}00 & 84{,}5 & 117 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-
-Das nicht-monotone Verhalten (Einbruch bei $\mu = 1{,}33$, dann steiler Anstieg) spiegelt das Zusammenspiel zwischen der MOND-Kopplung und dem EDE-Anteil wider: Höheres $\mu_{\mathrm{eff}}$ reduziert $r_d$, was die $\ell_A$-Randbedingung lockert und höheres $H_0$ erlaubt.
-
-\subsubsection{Skalenabhängiges \texorpdfstring{$\mu(a)$}{mu(a)}: Eliminierung von EDE}
+Wir wechseln nun sowohl das Modell als auch die Likelihood. Der ursprüngliche Lauf zur historischen Angabe $\Delta\chi^2=-5{,}5$ ließ sich nicht wiederherstellen. Eine archivierte Rekonstruktion vom November 2026 lässt sich wiederholen. Sie macht sichtbar, welche Voraussetzungen zum Erreichen der früheren Zielwerte nötig sind. Ihr absolutes $\chi^2$ ist mit den SN-Fits bei voller Kovarianz in Tabelle~\ref{tab:comparison} nicht vergleichbar.
+\subsubsection{Expansion und Normierung}
 \label{subsubsec:mu_scale}
-
-Die Varianten mit konstantem $\mu_{\mathrm{eff}}$ benötigen alle einen großen EDE-Anteil ($f_{\mathrm{EDE}} \approx 50$--$60\%$). Dies lässt sich vollständig eliminieren, indem $\mu$ zu einer \textit{skalenabhängigen} Funktion erhoben wird:
+Wir verwenden das zeitabhängige Hintergrundgewicht
 \begin{equation}
-\mu(a) = \mu_{\mathrm{late}} + \frac{\mu_{\mathrm{early}} - \mu_{\mathrm{late}}}{1 + (a/a_\mu)^4}
-\label{eq:mu_running}
+ \mu(a)=\sqrt{\pi}+\frac{1-\sqrt{\pi}}{1+(a/a_\mu)^4}.
+ \label{eq:mu_running}
 \end{equation}
-mit $\mu_{\mathrm{late}} = \sqrt{\pi}$ (dem $\sqrt{\pi}$-Vermutungswert, Abschnitt~\ref{subsec:sqrt_pi}) und $\mu_{\mathrm{early}}$, $a_\mu$ als freien Parametern. Diese Parametrisierung ist das \textit{exakte Analogon} des laufenden $\beta$ (Gl.~\ref{eq:running_beta}): Genau wie $\beta$ von CDM-artigem zu krümmungsartigem Verhalten übergeht, geht $\mu$ von Standardgravitation ($\mu = 1$, keine MOND-Verstärkung) zu sehr frühen Zeiten zu voller MOND-Verstärkung ($\mu = \sqrt{\pi}$) zu späten Zeiten über.
-
-\textbf{Physikalische Motivation:} Bei $z > 4000$ liegt die kosmologische Beschleunigung weit über der MOND-Skala $a_0$, sodass Standardgravitation gilt ($\mu \to 1$). Während sich das Universum ausdehnt und die effektive Beschleunigung unter $a_0$ fällt, aktiviert sich die MOND-Verstärkung allmählich ($\mu \to \sqrt{\pi}$). Dies ist genau das kosmologische Analogon des galaktischen MOND-Übergangs. Beide Übergangsfunktionen sind in Abbildung~\ref{fig:duale_uebergaenge} visualisiert.
-
+Damit sind der frühe und der späte Grenzwert vorgegeben. Bei der Rekombination kann $\mu$ bereits deutlich von eins abweichen. Für die dimensionslosen Baryonen- und Strahlungsdichten gilt
+\begin{align}
+ b h^2&=0{,}02237,\quad \omega_\gamma=2{,}4728\times10^{-5},\nonumber\\
+ r h^2&=\omega_\gamma(1+0{,}2271\times3{,}046).
+ \label{eq:mond_friedmann}
+\end{align}
+Hier ist $h=H_0/(100\,\mathrm{km\,s^{-1}\,Mpc^{-1}})$. Wir halten $z_*=1089{,}80$ und $z_d=1059{,}94$ fest. Die Zahlen nähern die Photonenentkopplung und das Ende des Strahlungswiderstands für die Baryonen in einer Referenzkosmologie an. Ihre Festsetzung ist eine diagnostische Konvention, insbesondere bei einer Änderung von $\mu$ vor der Rekombination. Falls nicht anders vermerkt, gilt $W=1$.
+\begin{table}[!htbp]
+\caption{Acht freie Parameter, Suchbereiche und beide archivierten Rekonstruktionen. Einheit von $H_0$ ist $\mathrm{km\,s^{-1}\,Mpc^{-1}}$. EE und PP werden unten definiert. Die Referenz variiert nur $0{,}1\le m\le0{,}6$ und $H_0$ im selben Bereich.}
+\label{tab:running_beta}
+\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Bereich & EE & PP\\
+\midrule
+$\beta_e$ & $[2,3{,}5]$ & $2{,}86098$ & $2{,}84854$\\
+$a_t$ & $[0{,}001,1]$ & $0{,}09181$ & $0{,}09013$\\
+$\alpha$ & $[0,1{,}2]$ & $0{,}68206$ & $0{,}66530$\\
+$H_0$ & $[50,90]$ & $66{,}939$ & $62{,}720$\\
+$a_\mu$ & $[10^{-5},10^{-2}]$ & $0{,}000717$ & $0{,}000701$\\
+$k$ & $[0{,}5,100]$ & $9{,}482$ & $9{,}307$\\
+$t$ & $[0{,}05,1{,}5]$ & $0{,}83858$ & $0{,}83704$\\
+$n$ & $[1,12]$ & $2{,}013$ & $2{,}379$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Tabelle~\ref{tab:running_beta} gibt gerundete Parameter an. Die Fits verwenden die ungerundeten Werte. Bei $a_*=1/(1+z_*)$ hat das EE-Beispiel $\mu(a_*)=1{,}562$. Würde man aus dem Grenzwert auf $\mu(a_*)=1$ schließen, änderte sich die Rechnung für den Schallhorizont.
+\subsubsection{Zwei getrennte akustische Annahmen}
+\label{subsubsec:mu_eff}
+Wir setzen $D_M(z)=c\int_0^z dz'/H(z')$ und $D_H=c/H$. Schallhorizont, akustische Winkelskala und Verschiebungsparameter berechnen wir durch
+\begin{align}
+ r_s(z)&=\int_{10^{-9}}^{1/(1+z)}
+ \frac{c\,da}{a^2 H(a)\sqrt{3(1+R_b)}} ,\nonumber\\
+ \ell_A&=\frac{\pi D_M(z_*)}{r_s(z_*)},\qquad r_d=r_s(z_d),\nonumber\\
+ \mathcal R&=\sqrt{m_R}\, H_0 D_M(z_*)/c .
+ \label{eq:mond_rs}
+\end{align}
+Der erste Buchstabe des Variantenkürzels bestimmt die Last. P verwendet die gewöhnliche Trägheit im Photon-Baryon-Fluid, $R_b=3\rho_b/(4\rho_\gamma)$. E ersetzt sie versuchsweise durch $R_b^{\rm eff}=\mu(a)R_b$. Aus einem Faktor in $H^2$ folgt kein gleicher Faktor in der Schallgeschwindigkeit. Der zweite Buchstabe wählt die Dichte in $\mathcal R$. E setzt den externen Wert $m_R=0{,}143/h^2$ ein. P definiert
+\begin{equation}
+ m_R=\mu(a_*)b+\alpha W(a_*)a_*^{3-\beta(a_*)}.
+\end{equation}
+Die letzte Vorschrift bestimmt einen effektiven Koeffizienten zu einer Epoche. Ob dieser den Verschiebungsparameter einer vollständigen Spektrenrechnung wiedergibt, bleibt ungeprüft. Die Referenz verwendet die gewöhnliche Last und ihre eigene Materiedichte.
+\begin{table}[!htbp]
+\caption{Änderung nur der akustischen Definitionen bei den ungerundeten EE-Parametern aus Tabelle~\ref{tab:running_beta}. Es findet keine erneute Anpassung statt. Einheit von $r_d$ ist Mpc.}
+\label{tab:mu_profile}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & $r_d$ & $\mathcal R$ & $\ell_A$\\
+\midrule
+EE & $146{,}938$ & $1{,}75020$ & $301{,}471$\\
+EP & $146{,}938$ & $1{,}79531$ & $301{,}471$\\
+PE & $150{,}140$ & $1{,}75020$ & $295{,}431$\\
+PP & $150{,}140$ & $1{,}79531$ & $295{,}431$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Bei festen Parametern verändern die beiden Annahmen verschiedene Observablen (Tabelle~\ref{tab:mu_profile}). Allein der Wechsel der Last bei fester Expansion ergibt $r_d=150{,}14$ Mpc. Das PP-Ergebnis nach erneuter Anpassung aller Parameter ist eine eigene Rechnung.
 \begin{figure*}[t]
 \centering
-\begin{tikzpicture}[scale=0.95]
-% Panel (a)
-\begin{scope}[shift={(0,0)}]
-    \draw[->, >=stealth, line width=0.7pt] (0,0) -- (6.5,0) node[right, font=\footnotesize] {$\log_{10}(a)$};
-    \draw[->, >=stealth, line width=0.7pt] (0,0) -- (0,3.6) node[above, font=\footnotesize] {$\beta_{\mathrm{eff}}(a)$};
-
-    \foreach \x/\val in {0/-4, 1.5/-3, 3/-2, 4.5/-1, 6/0} {
-        \draw (\x, 0) -- (\x, -0.1) node[below, font=\scriptsize] {\val};
-        \draw[dotted, color=black!20] (\x, 0) -- (\x, 3.4);
-    }
-    \draw (0, 0.53) -- (-0.1, 0.53) node[left, font=\scriptsize] {2{,}0};
-    \draw (0, 1.60) -- (-0.1, 1.60) node[left, font=\scriptsize] {2{,}4};
-    \draw (0, 2.67) -- (-0.1, 2.67) node[left, font=\scriptsize] {2{,}8};
-    \draw[dotted, color=black!20] (0, 0.53) -- (6.0, 0.53);
-    \draw[dotted, color=black!20] (0, 2.67) -- (6.0, 2.67);
-
-    \draw[dashed, color=cred, line width=0.8pt] (4.49, 0) -- (4.49, 3.4);
-    \node[above, font=\scriptsize, text=cred] at (4.49, 3.4) {$a_t = 0{,}098$ ($z_t = 9{,}2$)};
-
-    \draw[line width=1.3pt, color=cblue] plot[smooth] coordinates {
-        (0.00,2.97) (0.14,2.97) (0.27,2.97) (0.41,2.97) (0.55,2.97) (0.68,2.97) (0.82,2.97) (0.95,2.97) (1.09,2.97) (1.23,2.97) (1.36,2.97) (1.50,2.97) (1.64,2.97) (1.77,2.97) (1.91,2.97) (2.05,2.97) (2.18,2.97) (2.32,2.97) (2.45,2.97) (2.59,2.97) (2.73,2.97) (2.86,2.96) (3.00,2.96) (3.14,2.95) (3.27,2.94) (3.41,2.92) (3.55,2.88) (3.68,2.80) (3.82,2.67) (3.95,2.44) (4.09,2.12) (4.23,1.72) (4.36,1.34) (4.50,1.06) (4.64,0.88) (4.77,0.78) (4.91,0.73) (5.05,0.70) (5.18,0.68) (5.32,0.67) (5.45,0.66) (5.59,0.66) (5.73,0.66) (5.86,0.66) (6.00,0.66)
-    };
-
-    \node[font=\footnotesize\bfseries, text=black!80] at (3.0, 3.9) {(a) Laufender Krümmungsexponent $\beta_{\mathrm{eff}}(a)$};
-    \node[font=\scriptsize, align=left, fill=white, inner sep=2pt] at (1.8, 2.95) {CDM-artig\\$\beta \approx 2{,}82$};
-    \node[font=\scriptsize, align=left, fill=white, inner sep=2pt] at (5.4, 0.95) {Krümmung\\$\beta \to 2{,}02$};
-\end{scope}
-
-% Panel (b)
-\begin{scope}[shift={(8.5,0)}]
-    \draw[->, >=stealth, line width=0.7pt] (0,0) -- (6.5,0) node[right, font=\footnotesize] {$\log_{10}(a)$};
-    \draw[->, >=stealth, line width=0.7pt] (0,0) -- (0,3.6) node[above, font=\footnotesize] {$\mu(a)$};
-
-    \foreach \x/\val in {0/-6, 2/-4, 4/-2, 6/0} {
-        \draw (\x, 0) -- (\x, -0.1) node[below, font=\scriptsize] {\val};
-        \draw[dotted, color=black!20] (\x, 0) -- (\x, 3.4);
-    }
-    \draw (0, 0.53) -- (-0.1, 0.53) node[left, font=\scriptsize] {1{,}00};
-    \draw (0, 1.60) -- (-0.1, 1.60) node[left, font=\scriptsize] {1{,}40};
-    \draw (0, 2.59) -- (-0.1, 2.59) node[left, font=\scriptsize] {$\sqrt{\pi} \approx 1{,}77$};
-    \draw[dotted, color=black!20] (0, 0.53) -- (6.0, 0.53);
-    \draw[dotted, color=black!20] (0, 2.59) -- (6.0, 2.59);
-
-    \draw[dashed, color=cred, line width=0.8pt] (2.41, 0) -- (2.41, 3.4);
-    \node[above, font=\scriptsize, text=cred] at (2.41, 3.4) {$a_\mu = 2{,}55\times 10^{-4}$ ($z_\mu = 3918$)};
-
-    \draw[line width=1.3pt, color=cblue] plot[smooth] coordinates {
-        (0.00,0.58) (0.14,0.58) (0.27,0.58) (0.41,0.58) (0.55,0.58) (0.68,0.58) (0.82,0.58) (0.95,0.58) (1.09,0.58) (1.23,0.58) (1.36,0.59) (1.50,0.60) (1.64,0.62) (1.77,0.67) (1.91,0.79) (2.05,1.01) (2.18,1.35) (2.32,1.76) (2.45,2.15) (2.59,2.42) (2.73,2.56) (2.86,2.62) (3.00,2.64) (3.14,2.65) (3.27,2.66) (3.41,2.66) (3.55,2.66) (3.68,2.66) (3.82,2.66) (3.95,2.66) (4.09,2.66) (4.23,2.66) (4.36,2.66) (4.50,2.66) (4.64,2.66) (4.77,2.66) (4.91,2.66) (5.05,2.66) (5.18,2.66) (5.32,2.66) (5.45,2.66) (5.59,2.66) (5.73,2.66) (5.86,2.66) (6.00,2.66)
-    };
-
-    \node[font=\footnotesize\bfseries, text=black!80] at (3.0, 3.9) {(b) Skalenabhängige MOND-Kopplung $\mu(a)$};
-    \node[font=\scriptsize, align=left, fill=white, inner sep=2pt] at (1.2, 0.95) {Standard-GR\\$\mu \to 1{,}00$};
-    \node[font=\scriptsize, align=left, fill=white, inner sep=2pt] at (4.8, 2.85) {MOND-Limes\\$\mu \to \sqrt{\pi}$};
-\end{scope}
-
+\begin{tikzpicture}[x=1cm,y=1.48cm,font=\footnotesize]
+\foreach \y in {1,2,3,4}{
+  \draw[CRMink!16] (0,\y)--(14,\y);
+  \node[anchor=east,text=CRMink] at (-.08,\y) {$\y$};
+}
+\foreach \x/\lab in {0/-4,3.5/-3,7/-2,10.5/-1,14/0}{
+  \draw[CRMink!15] (\x,1)--(\x,4);
+  \node[text=CRMink,anchor=north] at (\x,.94) {$10^{\lab}$};
+}
+\draw[CRMink!70] (0,4)--(0,1)--(14,1);
+\draw[CRMink!65,densely dotted] (2.99361,1)--++(0,2.95) node[fill=white,inner sep=2pt] {$a_\mu$};
+\draw[CRMink!65,densely dotted] (10.37011,1)--++(0,2.95) node[fill=white,inner sep=2pt] {$a_t$};
+\draw[CRMink,very thick] plot coordinates {
+(0.00,2.8609807)
+(0.14,2.8609805)
+(0.28,2.8609803)
+(0.42,2.8609800)
+(0.56,2.8609797)
+(0.70,2.8609793)
+(0.84,2.8609789)
+(0.98,2.8609783)
+(1.12,2.8609776)
+(1.26,2.8609768)
+(1.40,2.8609758)
+(1.54,2.8609746)
+(1.68,2.8609732)
+(1.82,2.8609715)
+(1.96,2.8609694)
+(2.10,2.8609669)
+(2.24,2.8609639)
+(2.38,2.8609603)
+(2.52,2.8609559)
+(2.66,2.8609507)
+(2.80,2.8609443)
+(2.94,2.8609367)
+(3.08,2.8609276)
+(3.22,2.8609166)
+(3.36,2.8609034)
+(3.50,2.8608874)
+(3.64,2.8608682)
+(3.78,2.8608451)
+(3.92,2.8608173)
+(4.06,2.8607839)
+(4.20,2.8607436)
+(4.34,2.8606951)
+(4.48,2.8606368)
+(4.62,2.8605666)
+(4.76,2.8604821)
+(4.90,2.8603805)
+(5.04,2.8602582)
+(5.18,2.8601110)
+(5.32,2.8599339)
+(5.46,2.8597208)
+(5.60,2.8594645)
+(5.74,2.8591561)
+(5.88,2.8587853)
+(6.02,2.8583394)
+(6.16,2.8578033)
+(6.30,2.8571590)
+(6.44,2.8563847)
+(6.58,2.8554546)
+(6.72,2.8543379)
+(6.86,2.8529976)
+(7.00,2.8513902)
+(7.14,2.8494635)
+(7.28,2.8471563)
+(7.42,2.8443961)
+(7.56,2.8410981)
+(7.70,2.8371633)
+(7.84,2.8324768)
+(7.98,2.8269067)
+(8.12,2.8203026)
+(8.26,2.8124955)
+(8.40,2.8032981)
+(8.54,2.7925067)
+(8.68,2.7799055)
+(8.82,2.7652726)
+(8.96,2.7483900)
+(9.10,2.7290565)
+(9.24,2.7071046)
+(9.38,2.6824198)
+(9.52,2.6549624)
+(9.66,2.6247884)
+(9.80,2.5920666)
+(9.94,2.5570895)
+(10.08,2.5202725)
+(10.22,2.4821413)
+(10.36,2.4433054)
+(10.50,2.4044215)
+(10.64,2.3661493)
+(10.78,2.3291077)
+(10.92,2.2938363)
+(11.06,2.2607678)
+(11.20,2.2302124)
+(11.34,2.2023567)
+(11.48,2.1772718)
+(11.62,2.1549307)
+(11.76,2.1352284)
+(11.90,2.1180036)
+(12.04,2.1030590)
+(12.18,2.0901780)
+(12.32,2.0791388)
+(12.46,2.0697241)
+(12.60,2.0617281)
+(12.74,2.0549612)
+(12.88,2.0492514)
+(13.02,2.0444459)
+(13.16,2.0404100)
+(13.30,2.0370265)
+(13.44,2.0341942)
+(13.58,2.0318263)
+(13.72,2.0298487)
+(13.86,2.0281985)
+(14.00,2.0268226)
+};
+\draw[cred,line width=1.05pt,dashed] plot coordinates {
+(0.00,2.8609977)
+(0.14,2.8610008)
+(0.28,2.8610044)
+(0.42,2.8610088)
+(0.56,2.8610139)
+(0.70,2.8610201)
+(0.84,2.8610274)
+(0.98,2.8610361)
+(1.12,2.8610464)
+(1.26,2.8610587)
+(1.40,2.8610733)
+(1.54,2.8610907)
+(1.68,2.8611113)
+(1.82,2.8611358)
+(1.96,2.8611649)
+(2.10,2.8611995)
+(2.24,2.8612406)
+(2.38,2.8612893)
+(2.52,2.8613472)
+(2.66,2.8614159)
+(2.80,2.8614975)
+(2.94,2.8615942)
+(3.08,2.8617089)
+(3.22,2.8618449)
+(3.36,2.8620062)
+(3.50,2.8621974)
+(3.64,2.8624239)
+(3.78,2.8626922)
+(3.92,2.8630100)
+(4.06,2.8633862)
+(4.20,2.8638315)
+(4.34,2.8643584)
+(4.48,2.8649817)
+(4.62,2.8657186)
+(4.76,2.8665896)
+(4.90,2.8676187)
+(5.04,2.8688339)
+(5.18,2.8702685)
+(5.32,2.8719609)
+(5.46,2.8739566)
+(5.60,2.8763083)
+(5.74,2.8790779)
+(5.88,2.8823371)
+(6.02,2.8861695)
+(6.16,2.8906715)
+(6.30,2.8959549)
+(6.44,2.9021481)
+(6.58,2.9093980)
+(6.72,2.9178722)
+(6.86,2.9277600)
+(7.00,2.9392741)
+(7.14,2.9526504)
+(7.28,2.9681477)
+(7.42,2.9860448)
+(7.56,3.0066351)
+(7.70,3.0302186)
+(7.84,3.0570876)
+(7.98,3.0875073)
+(8.12,3.1216882)
+(8.26,3.1597490)
+(8.40,3.2016689)
+(8.54,3.2472297)
+(8.68,3.2959473)
+(8.82,3.3469986)
+(8.96,3.3991506)
+(9.10,3.4507038)
+(9.24,3.4994676)
+(9.38,3.5427883)
+(9.52,3.5776493)
+(9.66,3.6008590)
+(9.80,3.6093256)
+(9.94,3.6003980)
+(10.08,3.5722273)
+(10.22,3.5240829)
+(10.36,3.4565529)
+(10.50,3.3715725)
+(10.64,3.2722603)
+(10.78,3.1625872)
+(10.92,3.0469433)
+(11.06,2.9296848)
+(11.20,2.8147434)
+(11.34,2.7053499)
+(11.48,2.6038945)
+(11.62,2.5119111)
+(11.76,2.4301571)
+(11.90,2.3587490)
+(12.04,2.2973211)
+(12.18,2.2451798)
+(12.32,2.2014375)
+(12.46,2.1651191)
+(12.60,2.1352408)
+(12.74,2.1108626)
+(12.88,2.0911209)
+(13.02,2.0752443)
+(13.16,2.0625593)
+(13.30,2.0524879)
+(13.44,2.0445412)
+(13.58,2.0383105)
+(13.72,2.0334572)
+(13.86,2.0297035)
+(14.00,2.0268226)
+};
+\draw[CRMteal,line width=1.05pt] plot coordinates {
+(0.00,1.0002927)
+(0.14,1.0004230)
+(0.28,1.0006113)
+(0.42,1.0008833)
+(0.56,1.0012761)
+(0.70,1.0018432)
+(0.84,1.0026614)
+(0.98,1.0038410)
+(1.12,1.0055396)
+(1.26,1.0079817)
+(1.40,1.0114842)
+(1.54,1.0164904)
+(1.68,1.0236114)
+(1.82,1.0336704)
+(1.96,1.0477416)
+(2.10,1.0671587)
+(2.24,1.0934546)
+(2.38,1.1281755)
+(2.52,1.1725186)
+(2.66,1.2268021)
+(2.80,1.2899122)
+(2.94,1.3590284)
+(3.08,1.4299409)
+(3.22,1.4979884)
+(3.36,1.5592218)
+(3.50,1.6112172)
+(3.64,1.6532367)
+(3.78,1.6858570)
+(3.92,1.7103997)
+(4.06,1.7284330)
+(4.20,1.7414545)
+(4.34,1.7507390)
+(4.48,1.7572995)
+(4.62,1.7619059)
+(4.76,1.7651256)
+(4.90,1.7673691)
+(5.04,1.7689289)
+(5.18,1.7700117)
+(5.32,1.7707627)
+(5.46,1.7712831)
+(5.60,1.7716435)
+(5.74,1.7718930)
+(5.88,1.7720658)
+(6.02,1.7721853)
+(6.16,1.7722681)
+(6.30,1.7723253)
+(6.44,1.7723649)
+(6.58,1.7723923)
+(6.72,1.7724113)
+(6.86,1.7724244)
+(7.00,1.7724335)
+(7.14,1.7724398)
+(7.28,1.7724441)
+(7.42,1.7724471)
+(7.56,1.7724492)
+(7.70,1.7724506)
+(7.84,1.7724516)
+(7.98,1.7724523)
+(8.12,1.7724528)
+(8.26,1.7724531)
+(8.40,1.7724533)
+(8.54,1.7724535)
+(8.68,1.7724536)
+(8.82,1.7724537)
+(8.96,1.7724537)
+(9.10,1.7724538)
+(9.24,1.7724538)
+(9.38,1.7724538)
+(9.52,1.7724538)
+(9.66,1.7724538)
+(9.80,1.7724538)
+(9.94,1.7724538)
+(10.08,1.7724538)
+(10.22,1.7724538)
+(10.36,1.7724538)
+(10.50,1.7724538)
+(10.64,1.7724538)
+(10.78,1.7724538)
+(10.92,1.7724539)
+(11.06,1.7724539)
+(11.20,1.7724539)
+(11.34,1.7724539)
+(11.48,1.7724539)
+(11.62,1.7724539)
+(11.76,1.7724539)
+(11.90,1.7724539)
+(12.04,1.7724539)
+(12.18,1.7724539)
+(12.32,1.7724539)
+(12.46,1.7724539)
+(12.60,1.7724539)
+(12.74,1.7724539)
+(12.88,1.7724539)
+(13.02,1.7724539)
+(13.16,1.7724539)
+(13.30,1.7724539)
+(13.44,1.7724539)
+(13.58,1.7724539)
+(13.72,1.7724539)
+(13.86,1.7724539)
+(14.00,1.7724539)
+};
+\node[anchor=east,text=CRMink,fill=white,inner sep=1.5pt] at (13.9,2.29) {$\beta(a)$};
+\node[anchor=east,text=cred,fill=white,inner sep=1.5pt] at (9.16,3.64) {$B(a)$};
+\node[anchor=west,text=CRMteal,fill=white,inner sep=1.5pt] at (5,1.52) {$\mu(a)$};
+\node[anchor=north,text=CRMink] at (7,.66) {Skalenfaktor $a$};
 \end{tikzpicture}
-\caption{Die dualen Übergangsfunktionen der kosmischen Evolution im erweiterten CRM+MOND-Rahmenwerk. (a)~Der laufende Krümmungsexponent $\beta_{\mathrm{eff}}(a)$ geht von CDM-artiger Skalierung ($\beta \approx 2{,}82$) im frühen Universum zu Krümmungsskalierung ($\beta \approx 2{,}02$) bei späten Zeiten über ($z_t \approx 9{,}2$). (b)~Die skalenabhängige MOND-Hintergrundkopplung $\mu(a)$ geht von Standardgravitation ($\mu = 1{,}00$) bei $z > 4000$ zu voller MOND-Verstärkung ($\mu = \sqrt{\pi}$) bei späten Zeiten über und eliminiert Frühe Dunkle Energie vollständig ($f_{\mathrm{EDE}} = 0$).}
+\caption{Die EE-Rekonstruktion aus Tabelle~\ref{tab:running_beta} mit $W=1$. Der Exponent $\beta$ (blau) sinkt monoton. Die lokale Abklingrate $B=-d\ln Y/d\ln a$ (rot gestrichelt) steigt zunächst über den frühen Exponenten. Der Faktor $\mu$ (grün) ändert sich bei einem wesentlich kleineren Skalenfaktor. Die senkrechten Linien markieren die beiden unabhängig angepassten Skalen.}
 \label{fig:duale_uebergaenge}
 \end{figure*}
 
+\subsubsection{Welche Beobachtungen gehen in die Rekonstruktion ein?}
 
-Der Fit mit skalenabhängigem $\mu(a)$ und \textbf{null EDE} liefert:
-\begin{center}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lcc}
+Die historische Rekonstruktion verwendet dieselben 1\,590 SN-Zeilen mit diagonalen Fehlern und $z_{\rm HD}$ auch im Vorfaktor, einen gemeinsamen Versatz und ein Trapezintegral mit 4\,000 Knoten. Diese Umsetzung vermeidet den Randfehler des früheren Vergleichs fester Potenzen. Die als unabhängig behandelten komprimierten Zielwerte sind $\ell_A=301{,}471\pm0{,}14$ und $\mathcal R=1{,}7502\pm0{,}0046$. Diese Zahlen definieren einen internen Test. Eine Planck-Likelihood für die veränderte frühe Dynamik lässt sich daraus nicht ableiten.
+
+Die übrigen neun Messgrößen setzen sich wie folgt zusammen.
+\begin{itemize}
+\item BOSS DR12 \cite{Alam2017}, Tabellen 7 und 8. Wir verwenden $D_M r_{\rm fid}/r_d$ und $H r_d/r_{\rm fid}$ bei $z=0{,}38$, $0{,}51$ und $0{,}61$ mit $r_{\rm fid}=147{,}78$ Mpc. Wir übernehmen die sechsdimensionale marginale Kovarianz der gemeinsamen BAO- und Formanalyse ohne Wachstumszeilen.
+\item SDSS-MGS \cite{Ross15b} bei $z=0{,}15$. Mit $D_V^3=zD_HD_M^2$ nähern wir die Messung zuerst durch $D_V=(664\pm25)\,\mathrm{Mpc}\,(r_d/148{,}69\,\mathrm{Mpc})$ an. Dies korrigiert die frühere Zuordnung zu 6dFGS.
+\item Das Ly$\alpha$-Paar bei $z=2{,}334$ \cite{Lya20b}, Gl.~(43). Wir verwenden $D_H/r_d=8{,}99$, $D_M/r_d=37{,}5$, symmetrisierte Fehler $0{,}195$ und $1{,}15$ sowie die Korrelation $-0{,}45$.
+\end{itemize}
+
+Wir behandeln die drei BAO-Blöcke als voneinander unabhängig und berücksichtigen die genannten internen Kovarianzen. Der November-Code reproduziert beide archivierten Ergebnisdateien bytegenau. Eine unabhängige Implementierung mit anderer Quadratur reproduziert die vier gespeicherten Punkte (EE und PP mit beiden Varianten von $W$) auf weniger als $8\times10^{-10}$ im Gesamt-$\chi^2$ und $7\times10^{-8}$ Mpc in $r_d$. Die Übereinstimmung prüft die numerische Auswertung bei vorgegebenen Parametern.
+
+\begin{table}[!htbp]
+\caption{Rekonstruierter gemeinsamer Vergleich auf Stufe B mit $W=1$. Die letzten beiden Spalten stammen aus getrennten Optimierungen. Einheit von $H_0$ ist $\mathrm{km\,s^{-1}\,Mpc^{-1}}$, von $r_d$ Mpc. Die Strafterme sind nominal. Der gemeinsame Helligkeitsversatz fällt heraus.}
+\label{tab:combined_fit}
+\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-& CRM+MOND ($\mu(a)$, kein EDE) & $\Lambda$CDM \\
+ & $\Lambda$CDM & EE & PP\\
 \midrule
-$H_0$ [km/s/Mpc] & $\mathbf{67{,}3}$ & 67,4 \\
-$r_d$ [Mpc] & $\mathbf{146{,}9}$ & 147,2 \\
-$\ell_A$ & 301,471 & 301,428 \\
-$\mathcal{R}$ & 1,7502 & 1,7496 \\
-$\chi^2_{\mathrm{total}}$ & $\mathbf{704{,}8}$ & 710,3 \\
-$\Delta\chi^2$ & $\mathbf{-5{,}5}$ & 0 \\
-Parameter & 6 & 6 \\
-\bottomrule
-\end{tabular}%
-}
-\end{center}
-
-Das $\mu(a)$-Profil bei verschiedenen Rotverschiebungen ist in Tabelle~\ref{tab:mu_redshift} aufgeführt:
-
-\begin{table}[t]
-\centering
-\caption{Rotverschiebungs-Entwicklung der skalenabhängigen MOND-Kopplung $\mu(z)$ mit Übergangsskala $z_\mu \approx 3918$ ($a_\mu = 2{,}55 \times 10^{-4}$).}
-\label{tab:mu_redshift}
-\begin{tabular}{rc}
-\toprule
-$z$ & $\mu(z)$ \\
-\midrule
-0 & 1{,}772 \\
-1 & 1{,}772 \\
-10 & 1{,}772 \\
-100 & 1{,}772 \\
-500 & 1{,}772 \\
-1090 & 1{,}768 \\
-5000 & 1{,}212 \\
+Freie Parameter & 2 & 8 & 8\\
+$H_0$ & --- & $66{,}94$ & $62{,}72$\\
+$r_d$ & --- & $146{,}94$ & $156{,}83$\\
+$\chi^2_{\rm SN}$ & --- & $697{,}061$ & $697{,}100$\\
+$\chi^2_{\ell_A,\mathcal R}$ & --- & $<10^{-6}$ & $<10^{-6}$\\
+$\chi^2_{\rm BAO}$ & --- & $3{,}542$ & $3{,}505$\\
+$\chi^2$ & $710{,}898$ & $700{,}604$ & $700{,}605$\\
+$\Delta\chi^2$ & $0$ & $-10{,}294$ & $-10{,}293$\\
+$\Delta{\rm AIC}$ & $0$ & $+1{,}71$ & $+1{,}71$\\
+$\Delta{\rm BIC}$ & $0$ & $+33{,}98$ & $+33{,}98$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
+Die archivierte Referenz enthält bei diesem Vergleich nur den Gesamtwert. Für $N=1590+2+9=1601$ berechnen wir gegenüber der Referenz mit zwei Parametern
+\begin{align}
+ \Delta{\rm AIC}&=\Delta\chi^2+2(8-2),\nonumber\\
+ \Delta{\rm BIC}&=\Delta\chi^2+(8-2)\ln(1601).
+\end{align}
+Die acht Fitparameter aus Tabelle~\ref{tab:running_beta} unterscheiden sich von einem früheren Versuch mit sechs Parametern, der den frühen Faktor variierte und $k$, $t$ und $n$ festhielt. Auch die sechs Parameter einer üblichen $\Lambda$CDM-Spektrenanalyse wären hier die falsche Bezugsgröße. Die kleinen akustischen Residuen in Tabelle~\ref{tab:combined_fit} betreffen zwei Zielzahlen. Die Wiedergabe des vollständigen akustischen Spektrums folgt daraus nicht.
 
-\textbf{Zentrale Beobachtungen:}
-\begin{enumerate}
-\item Die MOND-Verstärkung ist von $z = 0$ bis $z \approx 1000$ im Wesentlichen konstant ($\mu \approx \sqrt{\pi}$) und weicht erst bei $z > 3000$ ab.
-\item Die Übergangsrotverschiebung $z_\mu \approx 3918$ liegt \textit{zwischen} der Rekombination ($z_* = 1090$) und der Epoche der Materie-Strahlungs-Gleichheit ($z_{\mathrm{eq}} \approx 3400$).
-\item Die 6 freien Parameter ($\beta_{\mathrm{early}}$, $a_t$, $\alpha$, $H_0$, $\mu_{\mathrm{early}}$, $a_\mu$) sind \textit{gleich viele} wie bei $\Lambda$CDM ($\Omega_b h^2$, $\Omega_c h^2$, $H_0$, $\tau$, $n_s$, $A_s$).
-\item $H_0 = 67{,}3$\,km/s/Mpc und $r_d = 146{,}9$\,Mpc sind \textit{im Wesentlichen identisch} zu den $\Lambda$CDM-Werten.
-\end{enumerate}
+In den archivierten Fits verschiebt die Änderung beider Konventionen $H_0$ von $66{,}94$ auf $62{,}72$. Eine weitere PP-Suche bei derselben historischen Datenkonvention erreicht $H_0=64{,}45$, $r_d=152{,}61$ Mpc und $\chi^2=700{,}604$. Die archivierte PP-Lösung ist damit in der hier relevanten Genauigkeit nicht eindeutig. Mit der optionalen Spurgewichtung liefern die archivierten EE- und PP-Läufe $H_0=67{,}02$ und $59{,}24$. Die Spannweite zeigt die Modellabhängigkeit und ist kein Unsicherheitsintervall.
 
-Dieses Ergebnis stellt die sparsamste Version des CRM+MOND-Rahmenwerks dar: Es eliminiert nicht nur den dunklen Sektor, sondern auch die ad-hoc-EDE-Komponente, und reduziert das Modell auf einen minimalen Satz geometrischer Parameter.
-
-\subsubsection{Verbleibende Vorbehalte}
+\subsubsection{Empfindlichkeit gegenüber Kalibrierung und Datenwahl}
 \label{subsubsec:caveats}
 
-Zwei Aspekte erfordern weitere Untersuchung:
-\begin{enumerate}
-\item \textbf{Störungstheorie:} Die Hintergrund-Observablen ($\ell_A$, $\mathcal{R}$, $r_d$, $H_0$) sind vollständig getroffen. Mit hi\_class \cite{Zumalacarregui2017} und $f(R)$-artigen Störungsmodifikationen ($\alpha_M = 0{,}0007$, $\alpha_B = -\alpha_M/2$, $\alpha_T = 0$) erhalten wir -- direkt verifiziert:
-\begin{itemize}
-\item $\ell_1 = 220$ -- \textbf{exakte Übereinstimmung mit Planck} (über den frühen ISW-Effekt)
-\item $\mathcal{P}_3/\mathcal{P}_1 = 0{,}4295$ -- \textbf{exakte Übereinstimmung mit Planck} (über $\beta_{\mathrm{early}} = 2{,}83$)
-\end{itemize}
-BBN ist vollständig konsistent ($\Delta N_{\mathrm{eff}} \approx 0$). Der Offset der akustischen Winkelskala ($100\,\theta_s = 1{,}034$ vs.\ Plancks $1{,}041$, $0{,}69\%$) erfordert sorgfältige Bewertung: Während $0{,}69\%$ klein erscheint, beträgt Plancks Messpräzision $\sigma(\theta_s) \approx 0{,}0003$, was diesen Offset zu $>20\sigma$ macht -- eine formal schwerwiegende Spannung. Der physikalische Ursprung des Offsets ist klar und liegt innerhalb des phänomenologischen Rahmenwerks dieses Papers: Der geometrische Potenzgesetz-Term verwendet $w_{\mathrm{eff}} = (\beta-3)/3 \approx -0{,}06$ bei der Rekombination statt $w = 0$ (druckfrei). Diese 6\%-Abweichung der Zustandsgleichung verursacht eine $\sim$2,5\%-Vergrößerung des Schallhorizonts ($r_s = 148{,}1$\,Mpc vs.\ $144{,}5$\,Mpc für $\Lambda$CDM), was $\theta_s$ um die beobachteten 0,69\% verschiebt. Die Auflösung im CRM-Rahmenwerk lässt sich formulieren, ohne an Paper~III zu delegieren: Eine ordnungsgemäße Lagrange-Behandlung des $R^2$-Scalarons (der die geometrische Dunkle Materie bildet) liefert eine CDM-artige Zustandsgleichung $w \approx 0$, weil der Scalaron ein massives Skalarfeld ist, dessen kinetische Energie während der Materiedominanz vernachlässigbar ist. Der phänomenologische Potenzgesetz-Ansatz $\alpha a^{-\beta}$ approximiert dieses Verhalten, führt aber einen unechten Druckterm ein. Dieses Paper hat daher eine bekannte, physikalisch verstandene Quelle der $\theta_s$-Spannung, die durch Verwendung der vollständigen Scalaron-Dynamik anstelle der Potenzgesetz-Parametrisierung aufgelöst würde.
+Tabelle~\ref{tab:mu_redshift} verändert die Rechnung schrittweise. Wir verwenden wieder die volle SN-Kovarianz, den heliozentrischen Vorfaktor und integrieren einen kubischen Spline von $1/E$. Beide komprimierten Zielwerte behalten zuerst ihre historischen Gewichte. Danach setzen wir die marginale zweidimensionale Kovarianz aus der $\Lambda$CDM-Kompression von Chen et al.\ \cite{Chen19b}, Tabelle~1, ein, mit $\sigma_{\ell_A}=0{,}0895$, $\sigma_{\mathcal R}=0{,}0046$ und Korrelation $0{,}46$. Dies ist eine Empfindlichkeitsprüfung. Eine marginale zweidimensionale Kovarianz unterscheidet sich von der Bedingung auf eine feste Baryonendichte. Ihre Verwendung rechtfertigt diese Kompression für ein verändertes frühes Universum nicht.
 
-\item \textbf{Lagrange-Herleitung:} Sowohl das laufende $\beta_{\mathrm{eff}}(a)$ als auch das laufende $\mu(a)$ sind phänomenologische Übergangsfunktionen. Eine Herleitung aus einem Wirkungsprinzip -- die möglicherweise die $\sqrt{\pi}$-Vermutung mit dem CRM-Sättigungsmechanismus verbindet -- ist für die theoretische Vollständigkeit erforderlich (Paper~III).
-\end{enumerate}
-
-% -------------------------------------------------------------------
-% 4. DISKUSSION
-% -------------------------------------------------------------------
-\section{Diskussion}
-\label{sec:discussion}
-
-\subsection{Ein Universum ohne Dunklen Sektor}
-
-Das erweiterte CRM demonstriert, dass die gesamte Expansionsgeschichte, die durch Typ~Ia-Supernovae erfasst wird, beschrieben werden kann mit:
-\begin{itemize}
-\item Baryonischer Materie ($\Omega_b = 0{,}05$) -- dem \textit{einzigen} materiellen Inhalt
-\item Einem Sättigungs-geometrischen Potential -- als Ersatz für Dunkle Energie
-\item Einem Potenzgesetz-geometrischen Term -- als Ersatz für die kosmologische Rolle der Dunklen Materie
-\end{itemize}
-
-Falls dieses Ergebnis Tests gegen CMB- und BAO-Daten übersteht, würde es bedeuten, dass 95\% des $\Lambda$CDM-Energiebudgets ein Artefakt der Interpretation geometrischer Effekte als materielle Komponenten sind.
-
-Um diesen Paradigmenwechsel systematisch einzuordnen, fasst Tabelle~\ref{tab:cosmologische_taxonomie} die Kernmechanismen von Konkordanz-$\Lambda$CDM, relativistischem MOND (AeST) und dem erweiterten CRM+MOND entlang von acht entscheidenden Beobachtungspfeilern zusammen.
+Für die MGS-Prüfung interpolieren wir die veröffentlichte $\Delta\chi^2$-Tabelle \cite{Ross15b} innerhalb ihres Definitionsbereichs kubisch und formerhaltend in $\alpha_{\rm MGS}=(D_V/r_d)(148{,}69/638{,}95)$. In einem eigenen Vergleich ersetzen die 13 DESI-DR2-Werte alle neun historischen BAO-Einträge. Die überlappenden Stichproben werden nie addiert. Bei den DESI-Fällen wiederholten wir die Suche mit Startpunkten aus anderen Varianten, nachdem zwei Versuche mit gekreuzten Konventionen ihr Auswertungslimit erreicht hatten. Wir berichten konvergierte Lösungen. Einzelne Richtungen bleiben flach oder durch Grenzen bestimmt.
 
 \begin{table*}[t]
-\centering
-\caption{Kosmologische Paradigmen-Taxonomie entlang von acht phänomenologischen Achsen: Vergleichende Matrix zwischen Konkordanz-$\Lambda$CDM, relativistischem MOND (AeST) und dem erweiterten Krümmungs-Rückgabemodell (CRM+MOND).}
-\label{tab:cosmologische_taxonomie}
-\footnotesize
-\begin{tabular}{@{}llll@{}}
+\caption{Neue Fits mit voller SN-Kovarianz und berechnetem Schallhorizont. Unabhängig oder korreliert bezieht sich auf das Paar komprimierter Zielwerte. Die MGS-Tabelle ersetzt die Gaußnäherung nur in Zeile drei. In den letzten drei Zeilen ersetzt DESI den historischen BAO-Block. Die letzte Zeile verwendet Gl.~\eqref{eq:suppression}, die übrigen $W=1$. Modelle sind innerhalb einer Zeile zu vergleichen. Das Minimum der MGS-Tabelle ist abgezogen. Nur die nominalen Differenzen innerhalb derselben Datenkonvention sind interpretierbar.}
+\label{tab:mu_redshift}
+\centering\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
 \toprule
-\parbox[t]{0.17\textwidth}{\raggedright \textbf{Phänomenologische Achse}} &
-\parbox[t]{0.25\textwidth}{\raggedright $\mathbf{\Lambda}$\textbf{CDM (Konkordanz)}} &
-\parbox[t]{0.26\textwidth}{\raggedright \textbf{Relativistischer MOND (AeST)}} &
-\parbox[t]{0.26\textwidth}{\raggedright \textbf{Erweitertes CRM+MOND (Diese Arbeit)}} \\
+BAO & Zielwerte & $\chi^2_\Lambda$ & $\chi^2_{\rm EE}$ & $\chi^2_{\rm PP}$ & $\Delta{\rm AIC}_{\rm EE}$ & $\Delta{\rm AIC}_{\rm PP}$ & $H_{0,\rm EE}$ & $H_{0,\rm PP}$\\
 \midrule
-\parbox[t]{0.17\textwidth}{\raggedright 1. Kosmische Beschleunigung} &
-\parbox[t]{0.25\textwidth}{\raggedright Kosmologische Konstante $\Lambda$ ($10^{120}$-Feinabstimmung)} &
-\parbox[t]{0.26\textwidth}{\raggedright Standardmäßige Dunkle Energie oder $\Lambda$} &
-\parbox[t]{0.26\textwidth}{\raggedright Dynamische Krümmungssättigung $\Phi_0 f_{\mathrm{sat}}(a)$ ($w \to -1$, null $\Lambda$)} \\
-\addlinespace
-\parbox[t]{0.17\textwidth}{\raggedright 2. Kosmologische DM-Rolle} &
-\parbox[t]{0.25\textwidth}{\raggedright Nicht-baryonische kalte Teilchenart ($\Omega_c \approx 0{,}26$)} &
-\parbox[t]{0.26\textwidth}{\raggedright Zeitartiges Vektorfeld $A_\mu$ erzeugt staubartiges Wachstum} &
-\parbox[t]{0.26\textwidth}{\raggedright Krümmungs-Scalaron ($R+2\gamma R^2$) mit laufendem Exponenten $\beta_{\mathrm{eff}}(a) \approx 2{,}82 \to 2{,}02$} \\
-\addlinespace
-\parbox[t]{0.17\textwidth}{\raggedright 3. Galaktische Rotationskurven} &
-\parbox[t]{0.25\textwidth}{\raggedright Ad-hoc-Haloprofile (Cusp-Core- und Diversitäts-Spannung)} &
-\parbox[t]{0.26\textwidth}{\raggedright Nicht-lineare Skalar-Vektor-Wirkung reproduziert MOND} &
-\parbox[t]{0.26\textwidth}{\raggedright Scalaron-Vektor-Kopplung reproduziert MOND; keine partikulären DM-Halos} \\
-\addlinespace
-\parbox[t]{0.17\textwidth}{\raggedright 4. CMB-Akustikpeaks} &
-\parbox[t]{0.25\textwidth}{\raggedright Gravitativer Antrieb durch drucklose Teilchenkomponente} &
-\parbox[t]{0.26\textwidth}{\raggedright Gravitationspotentiale erzeugt durch Vektorstörungen} &
-\parbox[t]{0.26\textwidth}{\raggedright Exakter Hintergrundabgleich ($\ell_A = 301{,}471$, $\mathcal{R} = 1{,}7502$, $r_d = 146{,}9$\,Mpc) über $\beta_{\mathrm{early}} \approx 2{,}82$} \\
-\addlinespace
-\parbox[t]{0.17\textwidth}{\raggedright 5. Frühe Dunkle Energie (EDE)} &
-\parbox[t]{0.25\textwidth}{\raggedright Null ($f_{\mathrm{EDE}} = 0$), aber unterliegt Hubble-Spannung} &
-\parbox[t]{0.26\textwidth}{\raggedright Nicht erforderlich ($f_{\mathrm{EDE}} = 0$)} &
-\parbox[t]{0.26\textwidth}{\raggedright Vollständig eliminiert ($f_{\mathrm{EDE}} \equiv 0$) durch skalenabhängige Kopplung $\mu(a) \to \sqrt{\pi}$} \\
-\addlinespace
-\parbox[t]{0.17\textwidth}{\raggedright 6. BBN-Konsistenz} &
-\parbox[t]{0.25\textwidth}{\raggedright Standard-Strahlungsexpansion ($\Delta N_{\mathrm{eff}} \approx 0$)} &
-\parbox[t]{0.26\textwidth}{\raggedright Modendämpfung während der Strahlungsära erforderlich} &
-\parbox[t]{0.26\textwidth}{\raggedright Geschützt durch konforme Invarianz der Strahlung ($T_{\mathrm{rad}} \equiv 0 \implies \Delta N_{\mathrm{eff}} \approx 0$)} \\
-\addlinespace
-\parbox[t]{0.17\textwidth}{\raggedright 7. Frühe Strukturen ($z > 7$)} &
-\parbox[t]{0.25\textwidth}{\raggedright Spannung mit massereichen JWST-Galaxien und El~Gordo} &
-\parbox[t]{0.26\textwidth}{\raggedright Beschleunigter Kollaps durch vektorgekoppelten Gravitationsschub} &
-\parbox[t]{0.26\textwidth}{\raggedright Hochkrümmungsphase und frühe MOND-Aktivierung erklären JWST und El~Gordo zwanglos} \\
-\addlinespace
-\parbox[t]{0.17\textwidth}{\raggedright 8. Direkte Detektion / Tests} &
-\parbox[t]{0.25\textwidth}{\raggedright Nullresultate in allen Untergrunddetektoren} &
-\parbox[t]{0.26\textwidth}{\raggedright Fünfte-Kraft- und Skalar-Vektor-Schranken} &
-\parbox[t]{0.26\textwidth}{\raggedright $\sigma_{\chi} \equiv 0$; eindeutige Signaturen: $\eta \neq 1$, $\mu(k,a) \neq 1$, bei unmodifiziertem Lensing $\Sigma = 1$} \\
+Historisch & Unabhängig & $1413{,}560$ & $1405{,}334$ & $1405{,}368$ & $+3{,}77$ & $+3{,}81$ & $67{,}12$ & $64{,}83$ \\
+Historisch & Korreliert & $1413{,}552$ & $1405{,}334$ & $1405{,}368$ & $+3{,}78$ & $+3{,}82$ & $67{,}12$ & $64{,}83$ \\
+MGS-Tabelle & Korreliert & $1413{,}752$ & $1405{,}584$ & $1405{,}618$ & $+3{,}83$ & $+3{,}87$ & $67{,}09$ & $64{,}81$ \\
+DESI & Unabhängig & $1420{,}472$ & $1408{,}992$ & $1412{,}091$ & $+0{,}52$ & $+3{,}62$ & $67{,}66$ & $67{,}03$ \\
+DESI & Korreliert & $1420{,}302$ & $1408{,}992$ & $1412{,}092$ & $+0{,}69$ & $+3{,}79$ & $67{,}66$ & $67{,}01$ \\
+DESI, gewichtet & Korreliert & $1420{,}302$ & $1417{,}640$ & $1415{,}700$ & $+9{,}34$ & $+7{,}40$ & $67{,}77$ & $59{,}27$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
+Im DESI-Vergleich mit korrelierten Zielwerten und $W=1$ liegen die Gewinne in $\chi^2$ bei $11{,}309$ (EE) und $8{,}210$ (PP). Bei $N=1605$ betragen die nominalen BIC-Differenzen $+32{,}98$ und $+36{,}08$. Die PP-Lösung erreicht die Untergrenze $n=1$. Der Vergleich mit dem spurgewichteten DESI-Fall zeigt den Einfluss der frühen Entwicklungsannahmen. Die EE-Lösung mit historischen BAO und korrelierten Zielwerten liegt mit $a_\mu\simeq10^{-5}$ nahe der unteren Suchgrenze. Diese Vergleiche belegen keinen frühen Mechanismus und lösen die Hubble-Spannung nicht.
 
-\subsection{Status der MOND-Kopplung (provisorisch)}
+Eine zweite Implementierung wertet die ausgewählten Parameterpunkte mit adaptiver Quadratur und einer gesonderten Lösung des Kovarianzsystems aus. Für den historischen SN-Fall behält sie das vorgeschriebene Gitter bei. Die Betragsabweichungen in $\chi^2$ liegen an den 54 ersten und den 18 nachoptimierten Punkten unter $4\times10^{-10}$. Damit ist die Auswertung bei festen Eingaben überprüft. Globale Minima sind dadurch nicht garantiert.
+\section{Diskussion}
+\label{sec:discussion}
+
+\subsection{Welche physikalische Rolle wurde geprüft?}
+
+Ein Fit, in dem Baryonen die einzige ausdrücklich materielle nichtrelativistische Komponente sind, kann dennoch einen weiteren Beitrag enthalten, der in den homogenen Gleichungen wie Materie gravitiert. Gleichung~\eqref{eq:beta3} macht diese Mehrdeutigkeit exakt. Im Hintergrund lässt sich der Koeffizient zwischen $b$ und $\alpha$ verschieben, solange die Summe gleich bleibt. Gewöhnliche Baryonen nehmen jedoch am Photon-Baryon-Fluid teil. Eine andere Aufteilung kann die Schallgeschwindigkeit verändern, selbst wenn die späte Expansion gleich bleibt. Tabelle~\ref{tab:cosmologische_taxonomie} zeigt, welche Tests noch fehlen.
+
+\begin{table*}[t]
+\caption{Physikalische Anforderungen an eine rein baryonische Deutung. Eine Übereinstimmung in einer Zeile überträgt sich nicht auf die übrigen Beobachtungsgrößen.}
+\label{tab:cosmologische_taxonomie}
+\centering\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Frage & Vorliegende Konstruktion & Weitere Anforderung\\
+\midrule
+Späte Expansion & $Y$ und $\Phi_0 F$ & Unabhängige Entfernungen\\
+Materieskalierung & Exakte Entartung bei $\beta=3$ & Wachstum der Störungen\\
+Strahlungsära & Verhältnis aus Gl.~\eqref{eq:Yrad} & Thermische Geschichte und leichte Elemente\\
+Akustische Skala & Zwei Distanzziele & Rekombination und vollständige Spektren\\
+Galaxien & Vorgegebener Hintergrundfaktor & Interpolation aus Feldgleichungen\\
+Kollidierende Haufen & Homogener Term scheitert & Räumlich aufgelöste Linsenkarte\\
+Lokale Gravitation & Kein quadratischer Chamäleon-Effekt & Abschirmung oder anderer tragfähiger Grenzfall\\
+Felddynamik & Getrennte Skalar- und Vektorkandidaten & Gemeinsame Lösung und Stabilität\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Stand der MOND-Kopplung}
 \label{subsec:mond_status}
 
-Die MOND-Hintergrundkopplung $\mu_{\mathrm{eff}}$, die in diesem Paper verwendet wird, ist eine \emph{phänomenologische Parametrisierung}: Ihr Wert ($\mu_{\mathrm{eff}} = \sqrt{\pi}$) und ihre Skalenabhängigkeit ($\mu(a) \to 1$ bei $z > 4000$) sind an die Daten angepasst, nicht aus einer Lagrange-Dichte abgeleitet. Dies ist eine ehrliche Einschränkung der vorliegenden Arbeit: Die Kopplung reproduziert die korrekte Expansionsgeschichte, aber ihr physikalischer Ursprung bleibt offen.
+Ein MOND-Interpolationsgesetz bezieht eine räumliche Beschleunigung auf $a_0$. Gleichung~\eqref{eq:mu_running} interpoliert dagegen in $a$. Ein Test mit SPARC \cite{Lelli2016} erfordert den Schwachfeldgrenzfall der Wirkung und eine vorhergesagte radiale Beschleunigungsrelation. Der Nachfolgekandidat aus Arbeit~IV verwendet einen Sektor mit Verschiebungsladung und einen zeitartigen Vektor. Quellgleichungen, homogene Lösung und quasistatischer Grenzfall müssen verträglich sein. Ein lokales Interpolationsgesetz leiten wir aus diesem Vorschlag nicht ab.
 
-Paper~IV \cite{Geiger2026d} liefert die dynamische Grundlage. Der Vektorsektor -- ein zeitartiges Einheitsvektorfeld $A_\mu$, abgeleitet aus dem Prinzip maximaler Entropieproduktion -- erzeugt die MOND-Verstärkung durch eine teleodynamische Kopplung an den Scalaron. Die Aufgabenteilung lautet:
-\begin{itemize}
-\item \textbf{Dieses Paper (Paper~II):} Demonstriert, \emph{dass} die MOND-Hintergrundkopplung gemeinsame SN+CMB+BAO-Kompatibilität erreicht, und bestimmt die effektive Größe $\mu_{\mathrm{eff}} \approx \sqrt{\pi}$.
-\item \textbf{Paper~IV:} Demonstriert, \emph{warum} -- leitet die Kopplung aus Feldgleichungen ab und etabliert $a_0 = cH_0/(2\pi)$ als Konsistenzrelation.
-\end{itemize}
+Die unverschobene Hilfsgröße $X=\tanh[k(a-t)]$ erfüllt $dX/da=k(1-X^2)$. Das angepasste Profil ist $F=(X+\tanh kt)/(1+\tanh kt)$. Die frühere Analogie zwischen einem Pöschl--Teller-Potential und einem Faktor $\sqrt{\pi}$ dient nur als historische Motivation. Eine Zustandssumme, die die MOND-Kopplung festlegt, ist hier nicht hergeleitet.
 
-\subsection{Das \texorpdfstring{$\beta \approx 2{,}0$}{beta approx 2,0}-Ergebnis: Krümmung als Dunkle Materie}
+\subsection{Beziehung zu relativistischer MOND}
 
-Das MCMC-Posterior für den Skalierungsexponenten ergibt $\beta = 2{,}02^{+0{,}26}_{-0{,}14}$, bemerkenswert nah an -- und statistisch konsistent mit -- der Krümmungsskalierung $\beta = 2$ ($a^{-2}$). Dies entspricht einer effektiven Zustandsgleichung $w_{\mathrm{DM,geom}} = -0{,}33$, ununterscheidbar von räumlicher Krümmung ($w_k = -1/3$). Zum Vergleich skalieren die kosmologischen Standardkomponenten wie folgt:
-\begin{itemize}
-\item Materie: $\beta = 3$ ($a^{-3}$, $w = 0$)
-\item Krümmung: $\beta = 2$ ($a^{-2}$, $w = -1/3$) $\quad\leftarrow$ \textbf{durch MCMC rekonstruiert}
-\item Strahlung: $\beta = 4$ ($a^{-4}$, $w = 1/3$)
-\end{itemize}
-
-Dieses Ergebnis hat tiefgreifende Implikationen: Die Komponente, die traditionell als "`Dunkle Materie"' in der Friedmann-Gleichung identifiziert wird, könnte tatsächlich \textit{räumliche Krümmung} sein -- nicht die globale Krümmung $k$ der FLRW-Metrik, sondern ein \textit{dynamisches, zerfallendes Krümmungsgedächtnis}, kodiert im geometrischen Potential. Im Rahmenwerk von Paper~I ist dies genau die "`geometrische Trägheit"' der Krümmungsrückstellung: ein residualer Abdruck der Energiekonzentration des Urknalls, der mit der Expansion bei der Krümmungsrate $a^{-2}$ verdünnt statt bei der Materierate $a^{-3}$.
-
-\subsection{Beziehung zu AeST und relativistischer MOND}
-
-Die relativistische MOND-Theorie AeST (Aether-Skalar-Tensor) \cite{Skordis2021}, die die frühere TeVeS-Theorie von Bekenstein \cite{Bekenstein2004} ablöst, indem sie Kompatibilität mit Gravitationswellengeschwindigkeits-Constraints und dem CMB erreicht, liefert das einzige bekannte Rahmenwerk, das gleichzeitig:
-\begin{enumerate}
-\item MOND-Dynamik auf galaktischen Skalen reproduziert
-\item Das CMB-Leistungsspektrum fittet (einschließlich des dritten akustischen Maximums)
-\item Das Materiedichtespektrum fittet
-\end{enumerate}
-
-AeST erreicht dies durch ein Skalarfeld $\phi$ und ein zeitartiges Vektorfeld $A_\mu$, die einen effektiven Energie-Impuls-Tensor erzeugen. Die kosmologischen Hintergrundgleichungen in AeST enthalten Terme, die mit nicht-standardmäßiger Skalierung zu $H^2(a)$ beitragen. Ein detaillierter Vergleich zwischen den AeST-Hintergrundgleichungen und der erweiterten CRM-Friedmann-Gleichung~\eqref{eq:extended_cfm} ist ein zentrales Ziel für zukünftige Arbeiten.
-
-\subsection{Die kosmologischen "`Endgegner"'}
+TeVeS \cite{Bekenstein2004} und AeST \cite{Skordis2021} verdeutlichen, warum eine relativistische Behandlung zusätzliche Felder und ihre Reaktion auf Materie festlegen muss. Ergebnisse eines bestimmten Systems von Feldgleichungen lassen sich nicht auf Gl.~\eqref{eq:running_friedmann} übertragen. Insbesondere liefert ein angepasster Koeffizient, der einer kalten Materiedichte ähnelt, weder eine Druckstörung noch eine Ausbreitungsgeschwindigkeit.
+\subsection{Prüfungen jenseits des homogenen Hintergrunds}
 \label{subsec:endgegner}
 
-Jede Theorie, die Dunkle Materie eliminiert, muss sich drei kritischen Beobachtungssäulen von $\Lambda$CDM stellen. Wir adressieren jede einzeln und zeigen, wie die geometrische Ersetzung des dunklen Sektors einen Weg durch jede Herausforderung bietet.
+\subsubsection{Akustische Maxima}
 
-\subsubsection{Herausforderung 1: Akustische CMB-Maxima}
+Zwei Hintergrunddistanzen bestimmen die Entwicklung der metrischen Potentiale während akustischer Oszillationen nicht. Eine Anpassung von $\ell_A$ lässt Peakhöhen, gravitativen Antrieb, Diffusionsdämpfung und Polarisation offen. Setzt man in CAMB \cite{Lewis2000} oder CLASS \cite{Blas2011} eine effektive kalte Materiedichte ein, gibt man dem Programm ein Gesetz der Strukturbildung vor. Damit ist noch nicht gezeigt, dass der geometrische Zusatzterm diesem Gesetz folgt.
 
-Die relativen Höhen der akustischen CMB-Maxima -- insbesondere das Verhältnis des ersten zum dritten Maximum -- werden konventionell als Beweis für eine Gravitationskomponente interpretiert, die nicht mit Photonen wechselwirkt (d.\,h.\ Dunkle Materie). In $\Lambda$CDM liefert kalte Dunkle Materie Gravitationspotentialmulden, die Baryon-Photon-Oszillationen antreiben, ohne Strahlungsdruck zu erfahren.
+Eine Programmkontrolle liefert Arbeit~III. Bei unveränderten Standardparametern ergeben sowohl die Referenz als auch die modifizierten Läufe $100\,\theta_s=1{,}04173$ auf fünf Nachkommastellen. Die kleine Abweichung vom Planck-Wert~\cite{Planck2020} $100\,\theta_*=1{,}04110$ besteht also schon in der Referenzrechnung. Vor ihrer Interpretation sind Definitionen und Rekombinationseinstellungen abzugleichen. Die Ersatzrechnung unterscheidet sich zudem von der akustischen Vorschrift in Tabelle~\ref{tab:combined_fit}.
 
-\textit{Quantitative Bewertung:} Mit konstantem $\beta = 2{,}02$ trägt der geometrische DM-Term nur $\sim$0,5\% der baryonischen Dichte bei $z_*$ bei, da $a^{-2}$ langsamer skaliert als Materie ($a^{-3}$). Die laufende-$\beta$-Erweiterung (Abschnitt~\ref{subsec:running_beta}) löst dies jedoch auf: Mit $\beta_{\mathrm{eff}}(z_* = 1090) \approx 2{,}78$ skaliert der geometrische Term nahezu wie $a^{-2{,}8}$ -- nahe an CDM ($a^{-3}$) -- und trägt bei der Rekombination substanziell bei. Die effektive Materiedichte $\Omega_{m,\mathrm{eff}}$ bei $z_* \approx 1090$ beträgt im kombinierten Fit 0,57 (Tabelle~\ref{tab:combined_fit}), was ausreichende gravitative Tiefe für Baryon-Photon-Oszillationen liefert. Bei mittleren Rotverschiebungen ($z \sim 2$) ist $\Omega_{m,\mathrm{eff}} \approx 0{,}31$ -- nahezu identisch mit $\Lambda$CDMs $\Omega_m = 0{,}315$.
+\subsubsection{Der Bullet-Cluster}
 
-Die \textit{Hintergrundniveau}-CMB-Observablen sind nun vollständig reproduziert: $\ell_A = 301{,}477$ und $\mathcal{R} = 1{,}7502$ treffen Planck auf $<0{,}1\sigma$. Die verbleibende Frage ist, ob auch die \textit{Störungsniveau}-Effekte (Peakhöhen, Dämpfungsschwanz) korrekt reproduziert werden.
+Bei einer Kollision wie 1E~0657-56 sind die Linsenmaxima gegenüber der dominierenden Gaskomponente verschoben \cite{Clowe2006}. Für skalare metrische Störungen hängt die Ablenkung von transversalen Gradienten des projizierten Weyl-Potentials $(\Phi+\Psi)/2$ ab. Die beiden Symbole bezeichnen hier metrische Störungen. Ein Term, der allein vom Skalenfaktor abhängt, hat keinen transversalen Gradienten. Insbesondere kann das Hinzufügen des homogenen $Y(a)$ keine verschobenen Maxima erzeugen. Als Erklärung der Linsenstruktur scheitert der reine Hintergrundansatz an diesem Test.
 
-\textit{Dies ist jedoch nicht der relevante Mechanismus.} Die akustischen CMB-Maxima werden durch \textit{Metrik-Störungen} $\Phi$ und $\Psi$ bestimmt, nicht durch Hintergrunddichtebeiträge. Im erweiterten CRM enthält die Lagrange-Dichte (Paper~III \cite{Geiger2026c}) einen $R^2$-Term und ein Skalarfeld $\phi$ mit Pöschl-Teller-Potential, die beide die Störungsgleichungen unabhängig von ihrem Hintergrundbeitrag modifizieren.
+Weder ein Verhältnis mittlerer Energiedichten noch ein effektives Masse-Leuchtkraft-Verhältnis bestimmt eine Linsenkarte. Eine tragfähige Erweiterung müsste Gas, Galaxien und Zusatzfelder durch eine Kollision entwickeln, die Lichtwege in dieser Lösung berechnen und die resultierende Konvergenz mit der gemessenen Karte vergleichen. Der Vektorkandidat aus Arbeit~IV hat diese Prüfung noch nicht bestanden.
 
-\textit{Existenzbeweis durch AeST:} Die relativistische MOND-Theorie AeST \cite{Skordis2021} hat gezeigt, dass ein Universum mit ausschließlich baryonischem Materieinhalt ($\Omega_m = \Omega_b$) mit zusätzlichen geometrischen Freiheitsgraden (Skalar- + Vektorfelder) das \textit{vollständige} CMB-Leistungsspektrum fitten kann, einschließlich des dritten akustischen Maximums. Das erweiterte CRM teilt die wesentlichen Zutaten mit AeST:
-\begin{itemize}
-\item Reiner Baryonen-Materieinhalt ($\Omega_m = \Omega_b \approx 0{,}05$)
-\item Ein Skalarfeld, das auf Störungsniveau zusätzliche Gravitationspotentiale liefert
-\item Spur-Kopplung, die Unterdrückung während der Strahlungsära sicherstellt (Schutz durch konforme Symmetrie)
-\item Zusätzliche geometrische Freiheitsgrade ($R^2$-Term im CRM vs.\ Vektorfeld in AeST)
-\end{itemize}
+\subsubsection{Wachstum und frühe Objekte}
 
-Der AeST-Präzedenzfall belegt, dass das \textit{Prinzip} der CMB-Kompatibilität ohne CDM bewiesen ist. Darüber hinaus liefert die laufende-$\beta$-Erweiterung (Abschnitt~\ref{subsec:running_beta}) nun eine \textit{quantitative} Demonstration der CMB-Hintergrundkompatibilität: Der gemeinsame Fit (Abschnitt~\ref{subsec:joint_fit}) ergibt $\ell_A = 301{,}477$ und $\mathcal{R} = 1{,}7502$, was die Planck-Werte auf besser als $0{,}1\sigma$ trifft. Dies löst die Hintergrundniveau-CMB-Herausforderung vollständig auf.
+Dieselbe Unterscheidung gilt für das Materieleistungsspektrum. Eine effektive kalte Komponente kann in einer Simulation schon durch ihre Vorgabe die Kollapszeit verändern. Eine physikalische Vorhersage braucht geschlossene Störungsgleichungen, Anfangsdaten, eine Transferfunktion und einen Vergleich unter Berücksichtigung der Auswahlfunktion der Durchmusterung. El Gordo bei $z\simeq0{,}87$ und Galaxienkandidaten bei $z>7$ prüfen verschiedene Epochen. Die frühere Andeutung, die Änderung des Hintergrunds allein erkläre eines dieser Vorkommen, ziehen wir zurück.
 
-\textit{Störungsanalyse:} Unter Verwendung eines "`effektiven CDM"'-Mappings sowohl in CAMB \cite{Lewis2000} als auch in hi\_class \cite{Zumalacarregui2017}, bei dem die kombinierte $\mu(a)$-verstärkte baryonische Dichte und der geometrische Term bei $z_* = 1090$ als effektive kalte Dunkle Materie modelliert werden ($\Omega_{m,\mathrm{eff}} = \mu(z_*)\,\Omega_b + \alpha\,a_*^{3-\beta(z_*)} = 0{,}285$), erhalten wir folgende $C_\ell$-Diagnostik:
-\begin{itemize}
-\item Position des ersten akustischen Maximums: $\ell_1 = 223$ (Planck: 220, $\Delta\ell = 3$)
-\item Verhältnis drittes zu erstem Maximum: $\mathcal{P}_3/\mathcal{P}_1 = 0{,}4212$ (Planck: 0,4295, d.\,h.\ \textbf{98,1\%} des beobachteten Werts)
-\item Akustische Winkelskala: $100\,\theta_s = 1{,}025$ (Planck: $1{,}041 \pm 0{,}0003$)
-\end{itemize}
-
-\textbf{Kritische Anmerkung zur $\theta_s$-Spannung.} Die Abweichung der akustischen Winkelskala beträgt $\Delta(100\,\theta_s) = 1{,}041 - 1{,}025 = 0{,}016$, gegenüber einer Planck-$1\sigma$-Unsicherheit von 0,0003. Dies stellt eine $>50\sigma$-Spannung dar -- \emph{keinen} geringfügigen Offset. Dass weitere Parameteranpassungen in der "`Effective-CDM"'-Näherung dies auf 0,69\% reduzieren (Abschnitt unten), löst die Spannung nicht auf; es zeigt, dass Parameterfreiheit sie innerhalb einer Näherung absorbieren kann. Das zugrunde liegende Problem ist, dass das \textit{phänomenologische} $w_\mathrm{eff} \approx -0{,}06$ für den geometrischen Term nicht dieselbe echte Scalaron-Zustandsgleichung ist, die aus der CRM-Wirkung abgeleitet wird. Bis Paper~III die vollständigen Störungsgleichungen mit dem korrekten $w(a)$ liefert, muss die $\theta_s$-Spannung als \emph{ungelöst} betrachtet werden.
-
-\textbf{Kritische Anmerkung zum "`Effective-CDM-Mapping"'.} Die Störungsanalyse in diesem Unterabschnitt verwendet einen "`Effective-CDM"'-Ersatz: Der geometrische DM-Term und die $\mu(a)$-verstärkten Baryonen werden auf eine äquivalente kalte Dunkle-Materie-Dichte in CAMB/hi\_class abgebildet. Dies ist eine \emph{Näherung}, nicht das tatsächliche CRM. Die "`Effective-CDM"'-Parametrisierung testet, ob die \emph{Hintergrund}-Geschichte des CRM mit dem CMB kompatibel ist -- sie testet nicht die Störungsgleichungen des CRM, die andere Kopplungen ($\alpha_M$, modifiziertes $G_\mathrm{eff}$) besitzen. Das $\Delta\chi^2 = -5{,}5$-Ergebnis aus dem gemeinsamen SN+CMB+BAO-Fit spiegelt daher die Kompatibilität des \emph{Hintergrund}-CRM mit den CMB-Zusammenfassungsstatistiken ($\ell_A$, $\mathcal{R}$) wider, nicht eine vollständige Störungsniveau-Validierung. Ein definitiver Test erfordert Paper~IIIs vollständige Boltzmann-Behandlung.
-
-\textit{Physikalischer Ursprung des Offsets:} Der geometrische Term hat bei der Rekombination eine effektive Zustandsgleichung $w_{\mathrm{eff}} = (\beta - 3)/3 \approx -0{,}06$ -- fast, aber nicht exakt, druckfrei. Dies verursacht $\rho_{\mathrm{geom}} \propto a^{-2{,}82}$ statt $a^{-3}$, was einen um 2,5\% größeren Schallhorizont ($r_s = 148{,}1$\,Mpc vs.\ $\Lambda$CDM: 144,5\,Mpc) und den beobachteten $\theta_s$-Offset erzeugt.
-
-\textit{Optimierte Lösung:} Eine minimale Anpassung von $\beta_{\mathrm{early}} = 2{,}82 \to 2{,}829$ (\textbf{0,32\%}-Änderung) erhöht $\omega_{c,\mathrm{eff}}$ von 0,1066 auf 0,1125, was ergibt:
-\begin{itemize}
-\item $\mathcal{P}_3/\mathcal{P}_1 = 0{,}4295$ -- \textbf{trifft Planck innerhalb der Unsicherheiten}
-\item $\ell_1 = 222$ (verbessert von 223, verbleibender Offset $\Delta\ell = 2$)
-\item $\chi^2$-Verbesserung: $4578 \to 1555$ (66\%-Reduktion)
-\end{itemize}
-
-\textit{Durchbruch bei der modifizierten Gravitations"=Störungsanalyse:} Mit der \texttt{constant\_alphas}-Parametrisierung in hi\_class \cite{Zumalacarregui2017} und einer $f(R)$-artigen Beziehung ($\alpha_B = -\alpha_M/2$, $\alpha_T = 0$) finden wir, dass $\alpha_M = 0{,}0008$ $\ell_1$ von 223 auf \textbf{220 (trifft Planck)} verschiebt -- über den frühen ISW-Effekt -- \textit{ohne $\theta_s$ zu ändern}. Dies ist ein rein perturbativer Effekt: Das Horndeski-$\alpha_M$ (Planck-Massen-Laufrate) modifiziert die Gravitationspotentiale $\Phi$ und $\Psi$ während des Übergangs von Materie zu DE, was einen Netto-ISW-Beitrag erzeugt, der die scheinbaren Peakpositionen verschiebt. Die Hintergrundgrößen ($\theta_s$, $r_s$, $D_A$) bleiben unverändert. Ein systematischer Scan über 14 Parameterkombinationen bestätigt, dass $\omega_{c,\mathrm{eff}}$ $r_{31}$ steuert, während $\alpha_M$ $\ell_1$ steuert, wobei die beiden Effekte nahezu entkoppelt sind.
-
-\textit{Kombiniertes optimales Modell (direkt verifiziert):} Mit $\omega_{c,\mathrm{eff}} = 0{,}1143$ ($\beta_{\mathrm{early}} = 2{,}834$, 0,49\%-Anpassung) und $\alpha_M = 0{,}0007$ ($f(R)$-Beziehung):
-\begin{itemize}
-\item $\ell_1 = 220$ -- \textbf{trifft die Planck-Messung}
-\item $\mathcal{P}_3/\mathcal{P}_1 = 0{,}4295$ -- \textbf{trifft die Planck-Messung}
-\item $100\,\theta_s = 1{,}034$ (Offset reduziert von 1,55\% auf \textbf{0,69\%})
-\end{itemize}
-Die $f(R)$-Beziehung ($\alpha_B = -\alpha_M/2$) folgt natürlich aus der $R^2$-Struktur der CRM-Lagrange-Dichte, und $\alpha_T = 0$ stellt $c_{\mathrm{gw}} = c$ sicher, konsistent mit LIGO/Virgo GW170817 \cite{Abbott2017gw}. Die physikalische Interpretation ist, dass die Krümmungsrelaxation des CRM $G_{\mathrm{eff}}$ um $\sim$0,08\% pro e-Falte der Expansion modifiziert.
-
-\textit{Auflösung (Paper~III):} Der $\theta_s$-Offset ist durch das Lagrange-Rahmenwerk von Paper~III \textbf{aufgelöst}. Der Scalaron (aus der $R^2$-Wirkung) ist ein massives Skalarfeld, dessen Hintergrund-Energiedichte sich wie $\rho \propto a^{-3}$ entwickelt -- genau wie CDM. Die systematische \texttt{hi\_class}-Analyse bestätigt: $100\,\theta_s = 1{,}04173$ ($+0{,}06\%$ von Planck) für \textit{alle} $\alpha_M$-Werte, mit $r_s = 147{,}10\,\text{Mpc}$, was den Planck-$\Lambda$CDM-Wert exakt trifft. Der 0,69\%-Offset entstand aus der phänomenologischen Zustandsgleichung dieses Papers $w \approx -0{,}06$; der echte Scalaron hat $w \ll 0{,}01$.
-
-\subsubsection{Herausforderung 2: Der Bullet-Cluster}
-
-Der Bullet-Cluster (1E~0657-56) wird häufig als definitiver Beweis für partikuläre Dunkle Materie angeführt: Gravitationslinsen-Karten zeigen Massenkonzentrationen, die nach einer Haufenkollision vom röntgenemittierenden Gas versetzt sind \cite{Clowe2006}. Das Argument lautet, dass Dunkle Materie als stoßfreie Komponente hindurchging, während das Gas durch Staudruck abgebremst wurde.
-
-\textit{Auflösung:} In diesem geometrischen Rahmenwerk ist die "`Dunkle Materie"'-Komponente \textit{Raumzeitgeometrie}, keine Substanz. Bei der Rotverschiebung des Bullet-Clusters ($z = 0{,}296$, $a = 0{,}77$) beträgt das Hintergrundverhältnis von geometrischer DM zu baryonischer Materie:
-\begin{equation}
-\frac{\alpha \cdot a^{-\beta}}{\Omega_b \cdot a^{-3}} \bigg|_{z=0{,}296} \approx 10{,}6
-\end{equation}
-Zum Vergleich ist das CDM-zu-Baryon-Verhältnis in $\Lambda$CDM $\Omega_{\mathrm{cdm}}/\Omega_b \approx 5{,}4$. Das geometrische Potential ist somit \textit{quantitativ ausreichend}, um die erforderliche Linsenkonvergenz in dieser Epoche bereitzustellen.
-
-Während einer Haufenkollision:
-\begin{itemize}
-\item Das \textit{baryonische Gas} erfährt Staudruck und wird abgebremst.
-\item Das \textit{geometrische Potential} ist eine Eigenschaft der Krümmungsverteilung der Raumzeit, die von der gesamten Energieverteilung \textit{einschließlich ihrer eigenen Geschichte} gespeist wird. Als geometrisches "`Gedächtnis"' folgt es der Massenverteilung vor der Kollision und muss die Gasverteilung nach der Kollision nicht instantan nachverfolgen.
-\item Die \textit{Galaxien} (stellare Komponente), die wie das geometrische Potential effektiv stoßfrei sind, passieren ungehindert.
-\end{itemize}
-
-Das Linsensignal würde dann das geometrische Potential (das mit den Galaxien mitbewegt) statt des Gases nachzeichnen -- genau wie beobachtet. Dies ist analog zur AeST-Vorhersage, bei der die Skalar- und Vektorfelder Linseneffekte erzeugen, die vom Gas versetzt sind. Eine quantitative Linsenvorhersage erfordert die Lösung der Störungsgleichungen der vollständigen CRM-Lagrange-Dichte (Paper~III \cite{Geiger2026c}), aber die Hintergrund-Analyse bestätigt, dass das geometrische Potential die richtige Größenordnung hat.
-
-\textit{Quantitative Lensing-Analyse:} Das Gravitationslinsen-Potential ist $\Phi_{\mathrm{lens}} = (\Phi + \Psi)/2$, charakterisiert durch den Horndeski-Lensing-Parameter $\Sigma$. Im Horndeski-Rahmenwerk gilt \cite{Amendola2018}:
-\begin{equation}
-\Sigma = 1 + \frac{\alpha_T}{2}
-\end{equation}
-Da das CRM-Lagrangian $\alpha_T = 0$ identisch hat (bestätigt durch GW170817 \cite{Abbott2017gw}), erhalten wir:
-\begin{equation}
-\Sigma = 1 \qquad \text{(exakt auf allen Skalen und $z$)}
-\end{equation}
-Dies bedeutet, dass Gravitationslinsen im cfm\_fR-Modell \textit{identisch} zu GR sind. Konsequenzen:
-\begin{enumerate}
-\item Die geometrische "`Dunkle Materie"' ist automatisch \textit{stoßfrei} (es ist die Raumzeitkrümmung selbst)
-\item Das Masse-zu-Licht-Verhältnis bei $z = 0{,}296$ ist $M_{\mathrm{lens}}/M_{\mathrm{Baryon}} \approx 10{,}6$, konsistent mit $M_{\mathrm{total}}/M_{\mathrm{Gas}} \sim 6$--$8$ im Bullet Cluster \cite{Clowe2006}
-\item Zukünftige Linsen-Surveys (Euclid, Rubin/LSST) werden $\Sigma$ auf Prozentniveau messen: $\Sigma \neq 1$ würde das cfm\_fR-Modell ausschließen
-\end{enumerate}
-
-\textit{Vorbehalt:} Diese Hintergrundanalyse demonstriert quantitative Hinlänglichkeit, ersetzt jedoch keine vollständige nichtlineare Behandlung. Eine definitive Auflösung des Bullet-Clusters im CRM-Rahmenwerk erfordert relativistische N-Körper-Simulationen mit der modifizierten Poisson-Gleichung, was den Rahmen dieser Arbeit übersteigt.
-
-\subsubsection{Herausforderung 3: Strukturbildung und das Materiedichtespektrum}
-
-Das Materiedichtespektrum $P(k)$ in $\Lambda$CDM wird durch Dunkle-Materie-Halos geformt, die während der Strahlungsdominanz mit dem gravitativen Kollaps beginnen (bevor Baryonen von Photonen entkoppeln). Ohne früh kollabierende Dunkle Materie würden baryonische Strukturen zu spät und auf falschen Skalen entstehen.
-
-\textit{Auflösung:} Der geometrische DM-Term liefert "`geometrisches Gerüst"' für die Strukturbildung:
-\begin{itemize}
-\item Zu frühen Zeiten ($a \ll a_{\mathrm{trans}}$) dominiert der $\alpha \cdot a^{-2}$-Term die Expansionsgeschichte und liefert dieselbe Abbremsung, die CDM liefern würde (wenn auch mit anderer Skalierung).
-\item Störungen im geometrischen Potential erzeugen Gravitationsmulden, in die Baryonen nach der Rekombination fallen können, genau wie CDM-Halos es täten.
-\item Der frühere Einsatz der effektiven Gravitation (aus der kombinierten CRM + MOND-Verstärkung) erklärt natürlicherweise die "`zu frühen, zu massereichen"' Strukturen, die von JWST \cite{Labbe2023}, El~Gordo \cite{Asencio2023} und Hochrotverschiebungs-Protoclustern \cite{Miller2018} beobachtet wurden -- die in $\Lambda$CDM anomal sind, in diesem Rahmenwerk aber erwartet werden.
-\end{itemize}
-
-Eine vorläufige $P(k)$-Analyse mit dem "`Effective CDM"'-Mapping in CAMB \cite{Lewis2000} bestätigt die korrekte qualitative Form: Die Turnover-Skala ($k_{\mathrm{peak}} \approx 0{,}015$\,$h$/Mpc) liegt nahe an $\Lambda$CDM (0{,}017), und die epochenabhängige effektive Materiedichte $\Omega_{m,\mathrm{eff}}(z)$ stimmt bei $z \approx 500$ \textit{exakt} mit $\Lambda$CDM überein ($\Omega_{m,\mathrm{eff}} = 0{,}315$). Die quantitative Vorhersage von $P(k)$ mit den vollständigen Störungsgleichungen ist ein zentrales Ziel für zukünftige Arbeiten.
-
-Paper~III \cite{Geiger2026c} erweitert diese Analyse auf eine native \texttt{cfm\_fR}-Implementierung in hi\_class mit voller Boltzmann-Integration und erreicht $\Delta\chi^2 = -3{,}6$ in einem MCMC über 5~Parameter (siehe Tabellen und Abbildungen dort). Dabei verwendet die Analyse die \texttt{propto\_omega}-Parametrisierung -- dieselbe Parametrisierung, die die Planck-Kollaboration in ihrer Modified-Gravity-Analyse verwendet \cite{PlanckMG2016} und die $\alpha_{M,0} < 0{,}052$ (95\% CL) constrainiert. Der CRM-Best-Fit von $\alpha_{M,0} = 0{,}0011$ (48-Walker-MCMC, konvergiert) liegt etwa $50\times$ unter dieser Obergrenze.
-
-\subsubsection{Erweiterte numerische Validierung -- TT+TE+EE, \texorpdfstring{$f\sigma_8$}{f sigma\_8} und \texorpdfstring{$S_8$}{S\_8}}
+\subsubsection{Was die Ersatzrechnungen prüfen}
 \label{subsubsec:extended_validation}
 
-Über die CMB-Peakpositionen hinaus ermöglicht die \texttt{propto\_omega}-Parametrisierung in hi\_class \cite{Zumalacarregui2017} -- bei der $\alpha_i(a) = c_i \cdot \Omega_{\mathrm{DE}}(a)$ gilt, sodass $\alpha_i \to 0$ bei der Rekombination -- eine umfassende Analyse gegen vollständige Planck-2018-Leistungsspektren und Daten zur großräumigen Struktur. Dies ist dieselbe Parametrisierung, die die Planck-Kollaboration in ihrer Modified-Gravity-Analyse verwendet \cite{PlanckMG2016} und die $\alpha_{M,0} < 0{,}052$ (95\% CL) unter Verwendung der vollen Likelihood constrainiert. Alle kosmologischen Parameter sind auf den Planck-2018-Best-Fit festgelegt; der einzige zusätzliche Parameter ist $c_M$.
-
-\textit{TT + TE + EE-Leistungsspektren.} Unter Verwendung von 6.405 Planck-Datenpunkten ($\ell = 30$--$2500$: 2.471 TT + 1.967 TE + 1.967 EE) erreicht das CRM mit $c_M = 0{,}0002$ $\Delta\chi^2_{\mathrm{tot}} = -0{,}2$ gegenüber $\Lambda$CDM. Größere $c_M$-Werte verbessern dies weiter ($\Delta\chi^2 = -1{,}7$ für \texttt{propto\_scale} $c_M = 0{,}0005$). Entscheidend ist, dass die Verbesserung hauptsächlich von TT stammt; die Polarisationsspektren TE und EE bleiben im Wesentlichen unverändert ($\Delta\chi^2 < 0{,}1$), was volle Konsistenz mit Polarisationsdaten zeigt.
-
-\textit{Wachstumsrate $f\sigma_8(z)$.} Die lineare Wachstumsrate $f\sigma_8 = f(z) \cdot \sigma_8(z)$ ist ein zentrales Diskriminationsmerkmal für modifizierte Gravitation. Bei $z = 0{,}38$ (BOSS LOWZ) sagt das CRM mit $c_M = 0{,}0002$ $f\sigma_8 = 0{,}495$ voraus, was der BOSS-Messung ($0{,}497 \pm 0{,}045$) \textit{näher} liegt als $\Lambda$CDM ($0{,}475$). Das gesamte RSD-$\chi^2$ beträgt $1{,}78$ (8 Datenpunkte), was die Kompatibilität mit Redshift-Space-Distortion-Surveys bestätigt.
-
-\textit{$S_8$ und schwaches Lensing.} Der kombinierte Parameter $S_8 = \sigma_8\sqrt{\Omega_m/0{,}3}$ am empfohlenen Punkt ($c_M = 0{,}0002$, $\sigma_8 = 0{,}826$) beträgt $S_8 = 0{,}847$. Dies ist konsistent mit der CMB-Basislinie (Planck + ACT + SPT: $S_8 = 0{,}836 \pm 0{,}013$, $0{,}8\sigma$), KiDS-Legacy ($S_8 = 0{,}815 \pm 0{,}021$, $1{,}5\sigma$) und eROSITA-Galaxienhaufen ($S_8 = 0{,}860 \pm 0{,}010$, $1{,}3\sigma$). Die Spannung mit DES~Y6 ($S_8 = 0{,}789 \pm 0{,}012$, $4{,}8\sigma$) spiegelt die breitere "`$S_8$-Bifurkation"' wider, die zwischen KiDS und DES beobachtet wird und derzeit als potenzieller systematischer Effekt aktiv untersucht wird. Euclid wird die entscheidende Messung liefern.
-
-\textit{DESI DR2 BAO.} Der DESI Data Release~2 (2026) berichtet $w_0 = -0{,}42 \pm 0{,}21$ und $w_a = -1{,}75 \pm 0{,}58$, was einen $3{,}1\sigma$-Nachweis dynamischer Dunkler Energie darstellt. Die effektive CRM-Zustandsgleichung $w_{\mathrm{eff}}(z=0) \approx -0{,}33$ liegt innerhalb von $0{,}4\sigma$ des DESI-$w_0$-Werts. Sowohl das CRM als auch die DESI-Daten favorisieren unabhängig voneinander $w = -1$ (kosmologische Konstante) nicht, was qualitative Unterstützung für den Krümmungsrelaxationsmechanismus liefert.
-
-\subsection{Ontologische Interpretation: Die verschachtelte Hierarchie}
+Frühere Rechnungen mit \texttt{hi\_class} \cite{Zumalacarregui2017} gaben eine parametrisierte Gravitationsantwort und eine effektive kalte Komponente vor. Zur Einordnung sei ein berichtetes Beispiel bei $c_M=0{,}0002$ genannt. Es ergab eine Differenz von $-0{,}2$ in einer TT-, TE- und EE-Diagnostik sowie $f\sigma_8(0{,}38)=0{,}495$. Diese historischen Ergebnisse des Ersatzmodells sind von den Fits in den Tabellen~\ref{tab:comparison} und \ref{tab:combined_fit} getrennt. Sie legen weder die Störungen von $Y$ fest noch liefern sie eine Likelihood des vorliegenden Modells. In der Konvention von Arbeit~III unterscheidet sich die Ersatzrelation $\alpha_B=-\alpha_M/2$ von $\alpha_B=-\alpha_M$ in metrischer $f(R)$-Gravitation. Eine numerische Übereinstimmung im Ersatzmodell überträgt sich nicht darauf.
+\subsection{Die vorgeschlagene Hierarchie und ihre Feldgleichungen}
 \label{subsec:nested}
 
-Das geometrische Relaxationsbild legt eine verschachtelte ontologische Struktur nahe, die im Rahmenwerk von Paper~I \cite{Geiger2026} implizit enthalten ist:
+Die vorgeschlagene Abfolge von einem Vakuumzustand über die Geometrie zur baryonischen Materie dient als begriffliche Motivation. Weder das Effizienzkriterium noch ein Potentialspiel bestimmt eine kovariante Wirkung. Eine solche Wirkung müsste mit denselben Parametern den Hintergrund und die Quellgleichungen wiedergeben. Für $f(R)=R+\varepsilon R^2$ ist das Quadrat der Skalaronmasse $1/(6\varepsilon)$ unabhängig von der Umgebungskrümmung. Für dieses Polynom lässt sich kein dichteabhängiger Chamäleon-Mechanismus annehmen. Grenzen für abgeschirmte Theorien wie Hu--Sawicki \cite{HuSawicki2007} gelten dafür nicht automatisch.
 
-\begin{enumerate}
-\item \textbf{Nullraum} ("`Mutter"'): Der prägeometrische Grundzustand, dessen Konzentrationsgradient $G$ die Entstehung der Raumzeitblase antreibt.
-\item \textbf{Raumzeitgeometrie} ("`Tochter"'): Das Krümmungs"=Rückgabepotential, das sich als geometrische DM ($\alpha \cdot a^{-\beta}$, früh) und geometrische DE ($\Phi_0 \cdot f_{\mathrm{sat}}$, spät) manifestiert. Der "`dunkle Sektor"' \textit{ist} die Geometrie.
-\item \textbf{Baryonische Materie} ("`Enkelin"'): Die optimalen entropieproduzierenden Agenten, kondensiert innerhalb des geometrischen Substrats.
-\end{enumerate}
+Das Skalaronbeispiel in Arbeit~III hat eine Masse der Größenordnung $0{,}29H_0$. Eine über Oszillationen gemittelte Staubbeschreibung erfordert in der betreffenden Epoche eine gegenüber der Hubble-Rate große Frequenz. Diese Voraussetzung scheitert bereits bei der Rekombination. Die Zuordnung des effektiven Materieterms zu einem Skalaron dieser Masse ziehen wir deshalb zurück. Der Vorschlag einer Verschiebungsladung in Arbeit~IV ist ein Kandidat mit eigenen Konsistenzprüfungen. Für die Übertragung der Hintergrundfits wäre eine Zuordnung nachzuweisen.
 
-Diese Hierarchie -- Nullraum $\to$ Geometrie $\to$ Materie -- invertiert die konventionelle materialistische Ontologie und liefert eine testbare Konsequenz: Die geometrische "`Dunkle Materie"' kann nicht in Teilchenexperimenten nachgewiesen werden, denn sie ist die Raumzeitgeometrie selbst.
+\subsection{Grenzen und entscheidende weitere Tests}
 
-\subsubsection{Die fehlende Lagrange-Dichte}
+Die Fits setzen bestimmte Materieanteile, Übergangsbereiche und komprimierte Daten voraus. Insbesondere kann $a_t$ im EE-Fit mit DESI die Obergrenze eins erreichen. Eine Deutung als Messung einer bestimmten Epoche der Galaxienbildung wäre unbegründet. Das Nullsetzen eines gesonderten Terms früher Dunkler Energie schränkt das Modell ein. Eine beobachtete Obergrenze für einen solchen Term folgt daraus nicht.
 
-Eine vierte, theoretische Herausforderung bleibt: Dem erweiterten CRM fehlt derzeit eine Lagrange-Formulierung. Die Differentialgleichung $d\Omega_\Phi/da = k[1 - (\Omega_\Phi/\Phi_0)^2]$ und der Potenzgesetz-Term $\alpha \cdot a^{-\beta}$ sind phänomenologisch. Eine vollständige Theorie erfordert:
-\begin{enumerate}
-\item Ein Wirkungsprinzip, aus dem die erweiterte Friedmann-Gleichung~\eqref{eq:extended_cfm} als Euler-Lagrange-Gleichung folgt
-\item Eine mikroskopische Herleitung, die erklärt, \textit{warum} die Sättigungs-Differentialgleichung die spezifische Form $dX/da \propto (1 - X^2)$ annimmt
-\item Eine Verbindung zu bekannten Quantengravitationsansätzen (Schleifen-Quantengravitation, Finsler-Geometrie, informationstheoretische Raumzeit)
-\end{enumerate}
+Eine entscheidende Rechnung bräuchte eine gemeinsame Wirkung mit regulärer kosmologischer Lösung, erhaltenen Quellen und stabilen Störungen. Sie müsste die Rekombination berechnen, beide Rotverschiebungen freigeben und Temperatur, Polarisation, Linseneffekte, Wachstum und Galaxiendynamik vorhersagen. Der Vergleich müsste dieselben Likelihoods und Hilfsparameter für alle Theorien verwenden und Daten prüfen, die bei der Modellentwicklung zurückgehalten wurden.
 
-Diese theoretische Grundlage ist Gegenstand von Paper~III \cite{Geiger2026c}.
-
-\subsection{Kritische Selbstbewertung: Zu gut um wahr zu sein?}
-
-Die Ergebnisse dieses Papers -- ein reines Baryonen-Modell, das $\Lambda$CDM bei SN-Daten übertrifft ($\Delta\chi^2 = -26{,}3$) und gemeinsame SN+CMB+BAO-Kompatibilität erreicht ($\Delta\chi^2 = -5{,}5$) bei $H_0 = 67{,}3$\,km/s/Mpc und \textit{null} EDE -- sind bemerkenswert, und ein gewisses Maß an Skepsis ist angebracht. Wir zählen die Gründe zur Vorsicht auf:
-
-\begin{enumerate}
-\item \textbf{Überanpassungsrisiko beim reinen SN-Fit -- durch Kreuzvalidierung ausgeschlossen:} Die reine SN-Analyse verwendet 5 freie Parameter (vs.\ 2 für $\Lambda$CDM). Über informationstheoretische Strafen hinaus ($\Delta\mathrm{AIC} = -16{,}3$, $\Delta\mathrm{BIC} = -4{,}2$) bestätigt eine rigorose 5-Fold-Kreuzvalidierung (Abschnitt~\ref{subsec:crossval}) die Generalisierung ($0{,}445 \pm 0{,}022$ vs.\ $0{,}452 \pm 0{,}017$).
-
-\item \textbf{Parameterzahl -- nun gelöst:} Die bevorzugte $\mu(a)$-Variante verwendet 6 freie Parameter ($\beta_{\mathrm{early}}$, $a_t$, $\alpha$, $H_0$, $\mu_{\mathrm{early}}$, $a_\mu$) -- dieselbe Zahl wie $\Lambda$CDM. Die EDE-Komponente ist vollständig eliminiert. Ein formaler Informationskriterien-Vergleich ist unkompliziert: Bei gleicher Parameterzahl und $\Delta\chi^2 = -5{,}5$ wird das CRM+MOND statistisch bevorzugt.
-
-\item \textbf{Übergangsrotverschiebung $z_t$ ist ein gefitteter Parameter:} Die Übergangsrotverschiebung $z_t = 9{,}2$ der laufenden Kopplung $\beta_{\mathrm{eff}}(a)$ wird an die Daten optimiert, nicht aus ersten Prinzipien hergeleitet. Ihr Zusammentreffen mit der Epoche der ersten Galaxienbildung ist suggestiv, könnte aber Zufall sein. Eine Lagrange-Herleitung von $z_t$ aus der Scalaron-Dynamik (Paper~III) würde dies von einer Retrodiktion zu einer Vorhersage erheben; bis dahin sollte $z_t$ als phänomenologischer Fit-Parameter betrachtet werden.
-
-\item \textbf{EDE -- nun eliminiert:} Das zuvor problematische $f_{\mathrm{EDE}} \approx 50\%$ wird durch die skalenabhängige $\mu(a)$-Parametrisierung (Abschnitt~\ref{subsubsec:mu_scale}) auf \textit{null} reduziert. Die Varianten mit konstantem $\mu$ benötigen weiterhin großes EDE, aber die bevorzugte Variante nicht.
-
-\item \textbf{Phänomenologische Natur des laufenden $\beta$ und $\mu(a)$:} Beide Übergänge~\eqref{eq:running_beta} und~\eqref{eq:mu_running} sind Fit-Funktionen, nicht aus ersten Prinzipien hergeleitet. Eine Lagrange-Herleitung (Paper~III) ist essenziell.
-
-\item \textbf{Störungstheorie:} Alle Hintergrund-Observablen ($\ell_A$, $\mathcal{R}$, $r_d$, $H_0$) sind nun getroffen. Die vorläufige "`Effective-CDM"'-Analyse ist ermutigend ($\mathcal{P}_3/\mathcal{P}_1 = 0{,}421$, 97,9\% von Planck), die $P(k)$-Form ist qualitativ korrekt, und BBN ist vollständig konsistent ($\Delta N_{\mathrm{eff}} \approx 0$). Die vollständige $C_\ell$- und $P(k)$-Berechnung mit modifizierten Störungsgleichungen bleibt jedoch unberechnet und stellt den entscheidenden verbleibenden Test dar.
-\end{enumerate}
-
-\textbf{Ehrliche Bewertung:} Das skalenabhängige $\mu(a)$ löst alle zuvor kritischen Probleme: $H_0$ ($60 \to 67{,}3$\,km/s/Mpc), Schallhorizont ($165 \to 146{,}9$\,Mpc), EDE ($52\% \to 0\%$), Parameterzahl ($\sim$9 $\to$ 6) und BBN-Konsistenz ($\Delta N_{\mathrm{eff}} \approx 0$). Die Störungsanalyse mit hi\_class zeigt, dass die CMB-Peakstruktur \textbf{exakt} reproduziert werden kann: $\ell_1 = 220$ (über den $f(R)$-artigen ISW-Effekt mit $\alpha_M = 0{,}0007$) und $\mathcal{P}_3/\mathcal{P}_1 = 0{,}4295$ (über $\beta_{\mathrm{early}} = 2{,}834$, 0,49\%-Anpassung) -- beides \textit{direkt verifiziert} mit hi\_class. Bemerkenswerterweise reproduziert das CRM das gemessene Peakverhältnis \textit{besser} als $\Lambda$CDM ($r_{31,\Lambda\mathrm{CDM}} = 0{,}440$, 2,4\% über dem Planck-Wert). Die vollständige TT+TE+EE-Analyse gegen 6.405 Planck-Datenpunkte liefert $\Delta\chi^2 = -0{,}2$ bei $c_M = 0{,}0002$ (\texttt{propto\_omega}), mit $\sigma_8 = 0{,}826$ und $S_8 = 0{,}847$ -- konsistent mit Planck, KiDS-Legacy und eROSITA. Die Wachstumsrate $f\sigma_8(z=0{,}38) = 0{,}495$ \textit{verbessert} den BOSS-LOWZ-Fit gegenüber $\Lambda$CDM. Die DESI-DR2-Messung $w_0 = -0{,}42 \pm 0{,}21$ unterstützt unabhängig dynamische Dunkle Energie, konsistent mit dem $w_{\mathrm{eff}} \approx -0{,}33$ des CRM. Der Offset der akustischen Winkelskala ($\theta_s = 1{,}034$ vs.\ $1{,}041$) wird durch Paper~III \cite{Geiger2026c} \textbf{aufgelöst}: Die Hintergrund-Energiedichte des Scalarons ist CDM-artig ($w \approx 0$), was $100\,\theta_s = 1{,}04173$ für alle $\alpha_M$-Werte liefert. Paper~III liefert außerdem die Lagrange-Herleitung (geisterfreie $R^2$-Wirkung), den Ursprung des laufenden $\beta$ (Scalaron-Dynamik) und drei unabhängige Motivationen für die $\sqrt{\pi}$-Vermutung. Die verbleibende offene Herausforderung ist die $S_8$-Spannung: Das CRM sagt $S_8 = 0{,}845$--$0{,}855$ voraus, in $\sim 3\sigma$-Spannung mit aktuellen Cosmic-Shear-Surveys ($S_8 \approx 0{,}76$--$0{,}78$). Wir präsentieren dies als überzeugende und quantitativ konkurrenzfähige Hypothese, nicht als gesicherte Schlussfolgerung.
-
-\subsection{Einschränkungen und verbleibende Herausforderungen}
-
-\begin{enumerate}
-\item \textbf{CMB"=Leistungsspektrum ($C_\ell$):} Die Hintergrundniveau"=CMB"=Observablen ($\ell_A$, $\mathcal{R}$, $r_d$, $H_0$) sind vollständig reproduziert. Mit hi\_class \cite{Zumalacarregui2017} und $f(R)$-artigen Störungen ($\alpha_M = 0{,}0007$, $\alpha_B = -\alpha_M/2$, $\alpha_T = 0$) erreichen wir -- direkt verifiziert: $\ell_1 = 220$ (\textbf{exakt Planck}) über den frühen ISW-Effekt, und $\mathcal{P}_3/\mathcal{P}_1 = 0{,}4295$ (\textbf{exakt Planck}) über $\omega_{c,\mathrm{eff}} = 0{,}1143$. Die $f(R)$-Beziehung folgt natürlich aus der $R^2$-Struktur der CRM-Lagrange-Dichte, und $\alpha_T = 0$ stellt $c_\mathrm{gw} = c$ sicher (konsistent mit GW170817). Die verbleibende Herausforderung ist die akustische Winkelskala: $100\,\theta_s = 1{,}034$ vs.\ Planck $1{,}041$ (0,69\%-Offset, reduziert von 1,55\%). Für die definitive Analyse ist ein natives CRM-Gravitationsmodell mit zeitabhängigem $\alpha_M(a)$ erforderlich. Der AeST-Präzedenzfall \cite{Skordis2021} zeigt, dass eine ordnungsgemäße Störungsbehandlung solche verbleibenden Lücken in reinen Baryonen-Modellen schließen kann.
-
-\item \textbf{Hubble-Konstante -- GELÖST:} Das skalenabhängige $\mu(a)$ liefert $H_0 = 67{,}3$\,km/s/Mpc, innerhalb von $0{,}2$\,km/s/Mpc des Planck-Werts. Dies ist keine Einschränkung mehr.
-
-\item \textbf{Schallhorizont -- GELÖST:} $r_d = 146{,}9$\,Mpc, im Wesentlichen identisch zu $\Lambda$CDM ($147{,}2$\,Mpc). Die Abweichung beträgt 0,2\%. Eine Präzisions-BAO-Analyse mit DESI-DR2-Daten kann diese Vorhersage testen.
-
-\item \textbf{EDE-Anteil -- GELÖST:} Das skalenabhängige $\mu(a)$ eliminiert EDE vollständig ($f_{\mathrm{EDE}} = 0$). Der zuvor problematische EDE-Anteil von 50--60\% ist nicht mehr erforderlich.
-
-\item \textbf{Physikalische Herleitung von $\mu(a) = \sqrt{\pi}$:} Die $\sqrt{\pi}$-Vermutung (Abschnitt~\ref{subsec:sqrt_pi}) liefert eine geometrische Motivation, aber eine formale Herleitung aus der MOND-Lagrange-Dichte oder dem CRM-Wirkungsprinzip ist erforderlich.
-
-\item \textbf{Urknall-Nukleosynthese -- KONSISTENT:} Das skalenabhängige $\mu(a)$ geht bei $z > z_\mu \approx 3918$ zu $\mu \to 1$ über. Numerische Auswertung bestätigt $\mu(z = 10^{10}) = 1{,}000$ und $\mu(z = 3 \times 10^8) = 1{,}000$, sodass die MOND-Verstärkung während der BBN vollständig abwesend ist. Das resultierende $\Delta N_{\mathrm{eff}} \approx 0{,}000$ liegt gut innerhalb der Planck-Schranke ($N_{\mathrm{eff}} = 3{,}046 \pm 0{,}2$) und der BBN-Schranke ($N_{\mathrm{eff}} = 2{,}88 \pm 0{,}28$; \cite{Pitrou2018}). Dies ist ein nicht-trivialer Konsistenztest: Die $\mu(a)$-Übergangsskala $a_\mu = 2{,}55 \times 10^{-4}$ ist hoch genug, um den CMB-akustischen Horizont zu modifizieren, aber niedrig genug, um BBN unberührt zu lassen.
-
-\item \textbf{Materiedichtespektrum $P(k)$ und $\sigma_8$ -- weitgehend GELÖST:} Mit der \texttt{propto\_\allowbreak omega}-Parametrisierung in hi\_class bei $c_M = 0{,}0002$ erhalten wir $\sigma_8 = 0{,}826$ ($+1{,}8\%$ über $\Lambda$CDM) und $S_8 = 0{,}847$, konsistent mit der Planck-CMB-Basislinie, KiDS-Legacy und eROSITA-Galaxienhaufen-Zählungen. Die Wachstumsrate $f\sigma_8$ bei $z = 0{,}38$ \textit{verbessert} den BOSS-LOWZ-Fit gegenüber $\Lambda$CDM ($f\sigma_8 = 0{,}495$ vs.\ gemessen $0{,}497 \pm 0{,}045$). Die $\sim 3\sigma$-Spannung mit Cosmic-Shear-Surveys (KiDS-1000: $S_8 = 0{,}759$, DES~Y3: $S_8 = 0{,}776$) ist eine generische Vorhersage der $f(R)$-Gravitation, die das Strukturwachstum verstärkt. KiDS-Legacy (2025) zeigt verbesserte Übereinstimmung mit dem CMB; Euclid (Oktober 2026) wird entscheidend sein. Die vollständige TT+TE+EE-Analyse über 6.405 Planck-Datenpunkte liefert $\Delta\chi^2 = -0{,}2$ bei $c_M = 0{,}0002$ (siehe Abschnitt~\ref{subsubsec:extended_validation}).
-
-\item \textbf{Lagrange-Herleitung -- GELÖST in Paper~III:} Paper~III \cite{Geiger2026c} leitet $\beta_{\mathrm{eff}}(a)$ aus der Scalaron-Bewegungsgleichung mit zeitabhängiger Masse $m_{\mathrm{eff}}^2(a) = 1/(24\gamma\mathcal{F}(a))$ her, wobei $\mathcal{F}$ die Spur-Kopplung ist. Die Geisterfreiheit der $R^2$-Wirkung wird via konformer Äquivalenz bewiesen. Die $\sqrt{\pi}$-Vermutung erhält drei unabhängige Motivationen (geometrisch, thermodynamisch via zeta-regularisiertem Pfadintegral, und dimensional via $\Gamma(1/2)$).
-
-\item \textbf{Parameterkonsistenz zwischen Paper~II und III:} Die phänomenologischen Parameter dieses Papers ($\alpha$, $\beta$, $\Phi_0$, $k$) und die Lagrange-Parameter von Paper~III ($\alpha_{M,0}$, $n$) sind komplementär, nicht konkurrierend: dieses Paper fittet die \textit{Hintergrund}-Expansion, während Paper~III die Stärke der \textit{fünften Kraft} auf Störungsniveau bestimmt. Die Konsistenz wird durch drei Observablen verifiziert, die beide Rahmenwerke reproduzieren müssen: die akustische Winkelskala $\theta_s$ (gelöst: identisch in beiden), die CMB-Entfernungspriors $\ell_A$ und $\mathcal{R}$ (Übereinstimmung $<0{,}01\%$) und die Wachstumsrate $f\sigma_8$ (beide verbessern gegenüber $\Lambda$CDM). Eine detaillierte Parameterabbildung findet sich in Paper~III, Abschnitt~7.6.
-\end{enumerate}
-
-% -------------------------------------------------------------------
-% 5. FAZIT UND AUSBLICK
-% -------------------------------------------------------------------
-\section{Fazit und Ausblick}
+\section{Fazit}
 \label{sec:conclusion}
 
-Wir haben gezeigt, dass ein Universum mit ausschließlich baryonischem Materieinhalt ($\Omega_m = \Omega_b \approx 0{,}05$), wobei die gravitative Rolle der Dunklen Materie vom geometrischen $R^2$-Scalaron übernommen wird, kosmologische Daten \textit{über alle drei großen Sonden hinweg} -- Supernovae, CMB und BAO -- kompetitiv mit und teilweise besser als $\Lambda$CDM fitten kann, bei \textit{gleicher Parameterzahl} und \textit{ohne} Early Dark Energy.
+Die Daten sprechen im untersuchten späten Hintergrund klar gegen den einfachen Ersatz des gesamten Materiekoeffizienten durch den Baryonenanteil. Eine zusätzliche Potenz kann die Entfernungen wiedergeben. Bei $\beta=3$ stellt sie den materieartigen Term aus Arbeit~I exakt wieder her. Ein freier Exponent verbessert die Anpassung gegenüber diesem eingeschränkten Fall nur wenig und zeigt keinen robusten Vorhersagevorteil.
 
-Drei Schlüsselinnovationen ermöglichen dies: (i)~die \textit{laufende Krümmungskopplung} $\beta_{\mathrm{eff}}(a)$; (ii)~die \textit{MOND-Hintergrundkopplung} $\mu(a) = \sqrt{\pi}$ bei späten Zeiten -- wobei wir $\sqrt{\pi}$ als Vermutung vorschlagen, die eine unabhängige Herleitung erfordert, da dieser Wert möglicherweise die dimensionale Geometrie des gravitativen Phasenraums widerspiegelt und keine blosse numerische Koinzidenz darstellt; und (iii)~die \textit{skalenabhängige} Evolution $\mu(a) \to 1$ bei $z > 4000$, die EDE vollständig eliminiert.
+In der frühen Erweiterung unterscheidet sich die lokale Steigung vom laufenden Exponenten. Die Rekonstruktion mit acht Parametern erreicht zwei komprimierte Zielwerte. Die Verbesserung gegenüber der Referenz mit zwei Parametern bleibt jedoch unter dem nominalen Strafterm für die Modellkomplexität. Die Vorschriften für Last und Verschiebungsparameter verändern die angepassten Werte von $H_0$ und $r_d$. Die Entartung im Hintergrund ist aufschlussreich. Ob Krümmung allein nichtbaryonische Dunkle Materie ersetzen kann, bleibt offen.
 
-Die quantitativen Ergebnisse umfassen zwei Analyseebenen:
-\begin{enumerate}
-\item \textbf{Nur SN (konstantes $\beta$):} $\Delta\chi^2 = -26{,}3$ ($\Delta\mathrm{AIC} = -16{,}3$, $\Delta\mathrm{BIC} = -4{,}2$). Eine 5-Fold-Kreuzvalidierung bestätigt Generalisierung.
-\item \textbf{Gemeinsam SN + CMB + BAO (laufendes $\beta$ + $\mu(a)$, kein EDE):} $\Delta\chi^2 = -5{,}5$, mit $\ell_A = 301{,}471$, $\mathcal{R} = 1{,}7502$, $H_0 = 67{,}3$\,km/s/Mpc, $r_d = 146{,}9$\,Mpc und 6 freien Parametern. Die skalenabhängige MOND-Kopplung $\mu(a)$ löst alle bisherigen Probleme: $H_0$, Schallhorizont und EDE.
-\end{enumerate}
-
-Die Drei-Phasen-Interpretation ergibt sich natürlich: Bei $z > z_\mu \approx 4000$ gilt Standardgravitation ($\mu \to 1$); bei $z_\mu > z > z_t$ aktiviert sich die MOND-Verstärkung ($\mu \to \sqrt{\pi}$); bei $z < z_t \approx 9$ treibt der Sättigungsterm kosmische Beschleunigung an. Die Störungsanalyse mit CLASS/hi\_class \cite{Lewis2000, Zumalacarregui2017} ergibt $\mathcal{P}_3/\mathcal{P}_1 = 0{,}4295$ (\textbf{innerhalb der Planck-Unsicherheiten}) bei optimiertem $\beta_{\mathrm{early}} = 2{,}829$ (0{,}32\% Anpassung). BBN ist vollständig konsistent ($\Delta N_{\mathrm{eff}} \approx 0$), $P(k)$-Form qualitativ korrekt. Die zentrale verbleibende Herausforderung ist der $\theta_s$-Offset ($1{,}025$ vs.\ $1{,}041$) aus der effektiven Zustandsgleichung $w = -0{,}06$ des geometrischen Terms. Weitere Aufgaben: Lagrange-Herleitung von $\mu(a)$ und $\beta(a)$, vollständige $C_\ell$-Berechnung mit modifizierten Boltzmann-Gleichungen.
-
-\textit{Einschränkung:} Die CMB-Analyse in dieser Arbeit stützt sich auf komprimierte Observablen ($\ell_A$, $\mathcal{R}$) statt auf das vollständige Temperatur- und Polarisationsleistungsspektrum ($C_\ell^{TT}$, $C_\ell^{TE}$, $C_\ell^{EE}$). Die vollständige Leistungsspektrum-Analyse wird in Paper~III \cite{Geiger2026c} mit \texttt{hi\_class} präsentiert. Eine vollständige Validierung der Baryonen-Hypothese erfordert diese vollständige Behandlung, insbesondere im Hinblick auf die relativen Peakhöhen und den Dämpfungsschwanz.
-
-\subsection{Das Drei-Paper-Programm}
-
-Dieses Paper ist das zweite in einem dreiteiligen Programm:
-\begin{enumerate}
-\item \textbf{Paper~I} \cite{Geiger2026}: Etabliert die theoretische Grundlage und das Krümmungs-Rückgabemodell als Ersatz für Dunkle Energie. Validiert gegen Pantheon+.
-\item \textbf{Paper~II} (diese Arbeit): Erweitert das CRM und ersetzt den Teilchen-Darksektor durch Raumzeit-Geometrie. Führt die laufende Krümmungskopplung $\beta_{\mathrm{eff}}(a)$ und die skalenabhängige MOND-Kopplung $\mu(a)$ ein. Demonstriert gemeinsame SN + CMB + BAO-Kompatibilität ($\Delta\chi^2 = -5{,}5$ vs.\ $\Lambda$CDM, $H_0 = 67{,}3$\,km/s/Mpc, 6 Parameter, kein EDE).
-\item \textbf{Paper~III} \cite{Geiger2026c}: Liefert die mikroskopische Grundlage -- die Lagrange-Herleitung von $\beta_{\mathrm{eff}}(a)$ aus der $R + 2\gamma R^2$-Scalaron-Dynamik, die Verbindung zu Quantengravitations-Kandidaten und die vollständige Boltzmann-Analyse (TT+TE+EE gegen 6.405 Planck-Datenpunkte). Zentrale Frage: \textit{Welches Quantensystem liefert die Sättigungs-ODE und die krümmungsabhängige Kopplung im makroskopischen Grenzfall?}
-\end{enumerate}
-
-\textbf{Nächste unmittelbare Schritte:}
-\begin{enumerate}
-\item Natives CRM"=Gravitationsmodell in \texttt{hi\_class} mit zeitabhängigem $\alpha_M(a)$ aus der Krümmungsrelaxations"=Physik oder eine EFTCAMB"=Implementierung \cite{Hu2014}. Die aktuelle Analyse mit \texttt{constant\_alphas} erreicht $\ell_1 = 220$ und $\mathcal{P}_3/\mathcal{P}_1 = 0{,}4295$ (beide exakt Planck), aber die konstante Parametrisierung stößt bei hohem $\omega_c$ auf numerische Instabilitäten. Eine zeitabhängige Implementierung (\texttt{eft\_alphas\_power\_law} oder ein maßgeschneidertes Modell) würde dies auflösen und den verbleibenden $\theta_s$-Offset schließen (1,035 vs.\ 1,041, 0,63\%).
-\item Präzisions-BAO-Analyse mit DESI DR2-Daten und der CRM-Entfernungsleiter
-\item Materiedichtespektrum $P(k)$ mit vollständigen Störungsgleichungen: Die vorläufige Analyse bestätigt die korrekte Form, aber $\sigma_8 = 0{,}90$ in der "`Effective CDM"'-Näherung ist zu hoch -- die vollständige Behandlung sollte dies reduzieren.
-\item \textbf{BBN-Konsistenzprüfung -- ABGESCHLOSSEN:} $\mu(z > 10^4) \to 1$, $\Delta N_{\mathrm{eff}} \approx 0{,}000$ \cite{Pitrou2018}
-\item AeST-Abbildung: Herleitung von $\alpha$, $\beta_{\mathrm{eff}}$ und $\mu(a)$ aus dem Skordis-Z{\l}o\'snik-Rahmenwerk
-\item Lagrange-Herleitung des laufenden $\beta$ aus der krümmungsquadratischen Wirkung; $\mu(a)$ bleibt phänomenologisch (Paper~III)
-\end{enumerate}
-
-\subsection{Einladung an die Gemeinschaft}
-
-Diese Arbeit präsentiert eine vielversprechende Hypothese, keine gesicherte Schlussfolgerung. Der Autor lädt die Gemeinschaft ein:
-\begin{enumerate}
-\item \textbf{Replizieren:} Der Analysecode ist quelloffen. Alle Fits verwenden den öffentlich verfügbaren Pantheon+-Katalog. Eine unabhängige Replikation des SN-Ergebnisses ($\Delta\chi^2 = -26{,}3$) und des gemeinsamen Fits ($\Delta\chi^2 = -5{,}5$, kein EDE) ist unkompliziert.
-\item \textbf{Erweitern:} Die Berechnung von $C_\ell$ und $P(k)$ mit dem laufenden $\beta(a)$ + $\mu(a)$ Hintergrund ist der kritische nächste Schritt.
-\item \textbf{Kritisieren:} Die laufende"=$\beta$"- und $\mu(a)$"=Parametrisierung, der Spur-Kopplungsmechanismus und die Effizienzhypothese erfordern alle eine unabhängige Überprüfung.
-\end{enumerate}
-
-\begin{quote}
-\textit{"`Wenn Dunkle Energie eine relaxierende Randbedingung ist und Dunkle Materie ein geometrischer Schatten, dann könnten 95\% des Universums die ganze Zeit sichtbar gewesen sein -- als die Geometrie der Raumzeit selbst."'}
-\end{quote}
-
-% ===================================================================
-% LITERATUR
-% ===================================================================
 \subsection*{Software}
 
-Diese Arbeit verwendet \texttt{hi\_class} \cite{Zumalacarregui2017} (Horndeski in CLASS \cite{Blas2011}), \texttt{emcee} \cite{ForemanMackey2013} für MCMC-Sampling, \texttt{NumPy} \cite{Harris2020}, \texttt{SciPy} \cite{Virtanen2020} für numerische Berechnungen und \texttt{Matplotlib} \cite{Hunter2007} für Visualisierungen.
+Die überarbeiteten Distanzrechnungen verwenden NumPy und SciPy \cite{Harris2020,Virtanen2020}. Die früheren Markow-Ketten verwendeten \texttt{emcee} \cite{ForemanMackey2013}. Die neuen Quantile beruhen auf direkter numerischer Integration der Posteriorverteilung.
+
+\begin{acknowledgments}
+Der Autor dankt den Entwicklern von CLASS, \texttt{hi\_class} und \texttt{emcee} für die öffentliche Bereitstellung ihrer Programme.
+\end{acknowledgments}
 
 \paragraph{Finanzierung.}
 Diese Forschung erhielt keine externe Finanzierung.
 
-\paragraph{Datenverfügbarkeit.}
-Die SPARC-Datenbank \cite{Lelli2016} und die Pantheon+-Daten \cite{Scolnic2022}
-sind öffentlich verfügbar. Der gesamte Analysecode und die numerischen Ergebnisse
-sind verfügbar unter \url{https://github.com/research-line/crm-cosmology}
-(DOI: \href{https://doi.org/10.5281/zenodo.18728936}{10.5281/zenodo.18728936}).
+\paragraph{Daten und Code.}
+Die öffentlichen Beobachtungsdaten sind bei den jeweiligen Analysen verlinkt. Das \href{https://github.com/research-line/crm-cosmology}{Repository der Reihe} enthält historische Skripte. Für deren Ergebnisse gelten die hier erläuterten Korrekturen. Die Manuskriptfassungen sind unter dem \href{https://doi.org/10.5281/zenodo.18728935}{DOI der Reihe} archiviert.
 
-\section*{KI-Offenlegung}
-KI-Werkzeuge (Claude, Anthropic; Copilot, Microsoft/GitHub; Gemini, Google DeepMind) wurden für mathematische Formalisierung, Code-Entwicklung, Literaturrecherche und redaktionelle Unterstützung verwendet. Alle physikalischen Hypothesen, mathematischen Herleitungen, die wissenschaftliche Interpretation und die Verantwortung für die Inhalte liegen vollständig bei dem Autor.
+\section*{Einsatz künstlicher Intelligenz}
+KI-Systeme kamen in erheblichem Umfang bei Forschungsdiskussionen, Quellenprüfung, mathematischer Analyse, Codeentwicklung, numerischen Tests, Text, Übersetzung und Satz zum Einsatz. Frühere Arbeiten verwendeten Claude (Anthropic), Copilot (Microsoft/GitHub) und Gemini (Google). An der Überarbeitung wirkten OpenAI Codex und Gemini mit, unter anderem durch getrennte kritische Prüfungen einzelner Aussagen. Zur rechnerischen Kontrolle gehören gespeicherte Ergebnisse, Prüfsummen und der Vergleich eigenständiger Implementierungen der überarbeiteten Distanzrechnung. Die Prüfungen haben einen begrenzten Umfang und ersetzen kein externes Fachgutachten. Der Autor trägt die Verantwortung für den veröffentlichten Inhalt.
 
 \begin{thebibliography}{99}
 
+\bibitem{Brout22a}
+D. Brout et al., The Pantheon+ Analysis: Cosmological Constraints,
+\href{https://arxiv.org/abs/2202.04077}{Astrophys. J. \textbf{938}, 110 (2022)}.
+
+\bibitem{DESI25b}
+DESI Collaboration, DESI DR2 Results II,
+\href{https://arxiv.org/abs/2503.14738}{arXiv:2503.14738}.
+
+\bibitem{Ross15b}
+A. J. Ross et al., The clustering of the SDSS DR7 main Galaxy sample,
+\href{https://arxiv.org/abs/1409.3242}{arXiv:1409.3242},
+\href{https://arxiv.org/src/1409.3242}{\texttt{chid\_MGSconsensus.dat}}.
+
+\bibitem{Lya20b}
+H. du Mas des Bourboux et al., The completed SDSS-IV extended Baryon Oscillation Spectroscopic Survey,
+\href{https://arxiv.org/abs/2007.08995}{arXiv:2007.08995}.
+
+\bibitem{Chen19b}
+L. Chen, Q.-G. Huang and K. Wang, Distance priors from Planck final release,
+\href{https://arxiv.org/abs/1808.05724}{arXiv:1808.05724}.
+
 \bibitem{Geiger2026}
-Geiger, L.\ (2026).
-Game-Theoretic Cosmology and the Curvature Relaxation Model: Nash Equilibria Between Null Space and Spacetime Bubble.
-Begleitpaper (Paper~I). \url{https://github.com/research-line/crm-cosmology}. \href{https://doi.org/10.5281/zenodo.18728936}{DOI: 10.5281/zenodo.18728936}.
+L. Geiger, Spieltheoretische Kosmologie und das Curvature Relaxation Model.
+\href{https://doi.org/10.5281/zenodo.18728935}{CRM-Reihe, Arbeit~I (2026)}.
 
 \bibitem{Scolnic2022}
 Scolnic, D.\ et al.\ (2022).
@@ -1275,11 +960,11 @@ The El Gordo galaxy cluster challenges $\Lambda$CDM for any plausible collision 
 \textit{The Astrophysical Journal}, 954(2), 162.
 \href{https://doi.org/10.3847/1538-4357/ace62a}{DOI: 10.3847/1538-4357/ace62a}.
 
-\bibitem{Miller2018}
-Miller, T.\,B.\ et al.\ (2018).
-A massive core for a cluster of galaxies at a redshift of 4.3.
-\textit{Nature}, 556(7702), 469--472.
-\href{https://doi.org/10.1038/s41586-018-0025-2}{DOI: 10.1038/s41586-018-0025-2}.
+\bibitem{ClarksonBassettLu2008}
+Clarkson, C., Bassett, B.\ \& Lu, T.\,H.-C.\ (2008).
+A General Test of the Copernican Principle.
+\textit{Physical Review Letters}, 101(1), 011301.
+\href{https://doi.org/10.1103/PhysRevLett.101.011301}{DOI: 10.1103/PhysRevLett.101.011301}.
 
 \bibitem{Clowe2006}
 Clowe, D.\ et al.\ (2006).
@@ -1288,9 +973,8 @@ A Direct Empirical Proof of the Existence of Dark Matter.
 \href{https://doi.org/10.1086/508162}{DOI: 10.1086/508162}.
 
 \bibitem{Geiger2026c}
-Geiger, L.\ (2026).
-Microscopic Foundations of the Curvature Relaxation Model: From Quantum Geometry to Macroscopic Saturation.
-Begleitpaper (Paper~III), gleichzeitig eingereicht. \href{https://doi.org/10.5281/zenodo.18728936}{DOI: 10.5281/zenodo.18728936}.
+L. Geiger, Mögliche Felddynamik des Curvature Relaxation Model.
+\href{https://doi.org/10.5281/zenodo.18728935}{CRM-Reihe, Arbeit~III (2026)}.
 
 \bibitem{Lewis2000}
 Lewis, A., Challinor, A.\ \& Lasenby, A.\ (2000).
@@ -1304,12 +988,6 @@ hi\_class: Horndeski in the Cosmic Linear Anisotropy Solving System.
 \textit{Journal of Cosmology and Astroparticle Physics}, 2017(08), 019.
 \href{https://doi.org/10.1088/1475-7516/2017/08/019}{DOI: 10.1088/1475-7516/2017/08/019}. Code: \url{https://github.com/miguelzuma/hi_class_public}.
 
-\bibitem{Hu2014}
-Hu, B., Raveri, M., Frusciante, N.\ \& Silvestri, A.\ (2014).
-Effective Field Theory of Cosmic Acceleration: An Implementation in CAMB.
-\textit{Physical Review D}, 89(10), 103530.
-\href{https://doi.org/10.1103/PhysRevD.89.103530}{DOI: 10.1103/PhysRevD.89.103530}. Code: \url{https://github.com/EFTCAMB/EFTCAMB}.
-
 \bibitem{Pitrou2018}
 Pitrou, C., Coc, A., Uzan, J.\,P.\ \& Vangioni, E.\ (2018).
 Precision Big Bang Nucleosynthesis with Improved Helium-4 Predictions.
@@ -1318,21 +996,9 @@ Precision Big Bang Nucleosynthesis with Improved Helium-4 Predictions.
 
 \bibitem{Alam2017}
 Alam, S.\ et al.\ (BOSS Collaboration) (2017).
-The Clustering of Galaxies in the Completed SDSS-III Baryon Oscillation Spectroscopic Survey.
+The clustering of galaxies in the completed SDSS-III Baryon Oscillation Spectroscopic Survey: cosmological analysis of the DR12 galaxy sample.
 \textit{Monthly Notices of the Royal Astronomical Society}, 470(3), 2617--2652.
 \href{https://doi.org/10.1093/mnras/stx721}{DOI: 10.1093/mnras/stx721}.
-
-\bibitem{Abbott2017gw}
-Abbott, B.\,P.\ et al.\ (LIGO/Virgo Collaboration) (2017).
-GW170817: Observation of Gravitational Waves from a Binary Neutron Star Inspiral.
-\textit{Physical Review Letters}, 119(16), 161101.
-\href{https://doi.org/10.1103/PhysRevLett.119.161101}{DOI: 10.1103/PhysRevLett.119.161101}.
-
-\bibitem{Amendola2018}
-Amendola, L., Kunz, M., Saltas, I.\,D.\ \& Sawicki, I.\ (2018).
-Fate of Large-Scale Structure in Modified Gravity After GW170817 and GRB170817A.
-\textit{Physical Review Letters}, 120(13), 131101.
-\href{https://doi.org/10.1103/PhysRevLett.120.131101}{DOI: 10.1103/PhysRevLett.120.131101}.
 
 \bibitem{Blas2011}
 Blas, D., Lesgourgues, J.\ \& Tram, T.\ (2011).
@@ -1352,12 +1018,6 @@ SciPy 1.0: Fundamental Algorithms for Scientific Computing in Python.
 \textit{Nature Methods}, 17, 261--272.
 \href{https://doi.org/10.1038/s41592-019-0686-2}{DOI: 10.1038/s41592-019-0686-2}.
 
-\bibitem{Hunter2007}
-Hunter, J.\,D.\ (2007).
-Matplotlib: A 2D Graphics Environment.
-\textit{Computing in Science \& Engineering}, 9(3), 90--95.
-\href{https://doi.org/10.1109/MCSE.2007.55}{DOI: 10.1109/MCSE.2007.55}.
-
 \bibitem{Bekenstein2004}
 Bekenstein, J.\,D.\ (2004).
 Relativistic gravitation theory for the modified Newtonian dynamics paradigm.
@@ -1370,12 +1030,6 @@ Models of $f(R)$ Cosmic Acceleration that Evade Solar-System Tests.
 \textit{Physical Review D}, 76(6), 064004.
 \href{https://doi.org/10.1103/PhysRevD.76.064004}{DOI: 10.1103/PhysRevD.76.064004}.
 
-\bibitem{PlanckMG2016}
-Planck Collaboration (2016).
-Planck 2015 results. XIV. Dark energy and modified gravity.
-\textit{Astronomy \& Astrophysics}, 594, A14.
-\href{https://doi.org/10.1051/0004-6361/201525814}{DOI: 10.1051/0004-6361/201525814}.
-
 \bibitem{ForemanMackey2013}
 Foreman-Mackey, D., Hogg, D.\,W., Lang, D.\ \& Goodman, J.\ (2013).
 emcee: The MCMC Hammer.
@@ -1383,9 +1037,8 @@ emcee: The MCMC Hammer.
 \href{https://doi.org/10.1086/670067}{DOI: 10.1086/670067}.
 
 \bibitem{Geiger2026d}
-Geiger, L.\ (2026).
-The Galactic--Cosmological Nexus: Connecting CRM to MOND Dynamics via Curvature Saturation.
-Companion paper (Paper~IV), submitted simultaneously. \href{https://doi.org/10.5281/zenodo.18728936}{DOI: 10.5281/zenodo.18728936}.
+L. Geiger, Kosmische Relaxation und Galaxiendynamik im gemeinsamen Test.
+\href{https://doi.org/10.5281/zenodo.18728935}{CRM-Reihe, Arbeit~IV (2026)}.
 
 \bibitem{FamaeyMcGaugh2012}
 Famaey, B.\ \& McGaugh, S.\,S.\ (2012).

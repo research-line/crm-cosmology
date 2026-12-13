@@ -1,0 +1,15 @@
+{
+  "source": "https://github.com/CobayaSampler/bao_data",
+  "commit": "bb0c1c9009dc76d1391300e169e8df38fd1096db",
+  "entries": [
+    {
+      "path": "desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+      "git_sha": "fd8e5697ab61379b07b52efb781ea6713417a4d9"
+    },
+    {
+      "path": "desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+      "git_sha": "8aff444fdb42c0946342aa0011ab287eda097c4c"
+    }
+  ],
+  "class_qcd_commit": "c572138a665530bf0f8d8871f66a51354f3303ce"
+}
