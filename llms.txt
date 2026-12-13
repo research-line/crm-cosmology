@@ -1,11 +1,14 @@
-## Last-checked: 2026-10-30
+## Last-checked: 2026-12-13
 
 # Curvature Relaxation Model (CRM)
 
 Canonical repository: https://github.com/research-line/crm-cosmology
 Primary DOI concept: https://doi.org/10.5281/zenodo.18728935
-Latest published Zenodo v8.4 record: https://doi.org/10.5281/zenodo.21946248
-Local release status: v1.3.2; 100% test suite passing green (154 contract & scientific gate tests); bilingual preprint and research repository.
+Zenodo preprint series I-IV, v8.4 (2026-08-15): https://doi.org/10.5281/zenodo.21946248
+Paper V, v4.4: https://doi.org/10.5281/zenodo.21318729
+Paper VI, v1.2: https://doi.org/10.5281/zenodo.21849066
+Paper VIa, v1.1: https://doi.org/10.5281/zenodo.21874366
+Local release status: v1.3.2 (Python package). Use the archived files for the exact preprint versions.
 License: Creative Commons Attribution 4.0 International (CC BY 4.0)
 
 ## Canonical Links
@@ -36,15 +39,15 @@ The repository includes:
 ## Interfaces & Reproduction Workflows
 
 - Run full test suite: `pytest -ra -v`
-- Run MCMC Planck analysis: `python scripts/paper1/run_planck_mcmc.py`
-- Run Pantheon+ supernova fit: `python scripts/paper2/run_pantheon_fit.py`
+- Planck analysis entry point: `scripts/paper1/run_full_mcmc.py` (see MCMC_SETUP_GUIDE.md).
+- Historical Pantheon+ analysis: `scripts/paper3/cfm_enhanced_analysis.py`. Check integration endpoints, redshifts and covariance ordering before scientific reuse.
 - Run SPARC galaxy rotation curve analysis: `python scripts/paper4/sparc_full_analysis.py`
 - Patch hi_class solver: `python scripts/patch_cfm.py`
 
 ## Safety & Governance Invariants
 
 - **INV-DET-01 (Deterministic Numerical Verification)**: Reproducible MCMC seeds, ODE tolerances, and test certificates.
-- **INV-ZERO-02 (100% Offline & Zero-Egress Privacy)**: Zero outbound network calls or external telemetry.
+- **INV-ZERO-02 (Offline use)**: Stage inputs before use. Planck and Pantheon+ scripts can download missing inputs.
 - **INV-USER-03 (Unprivileged RunAsInvoker Execution)**: Operates without administrative or root privileges.
 - **INV-DATA-04 (Curated Evidence Non-Pollution)**: External raw datasets isolated in `data/raw/` and gitignored.
 - **INV-GATE-05 (Fail-Closed Gate Architecture)**: D' candidate gates and mathematical proofs fail closed on uncertainty.

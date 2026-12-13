@@ -68,13 +68,14 @@ Last updated: **2026-10-30** (Release `v1.3.2`)
 
 | Component | Scope / Usage | Type | License (SPDX) | Copyright Holder | Isolation & Egress Boundary |
 |---|---|---|---|---|---|
-| Python Standard Library | Numerical orchestration & CLI harness | Runtime | PSFL-2.0 | Python Software Foundation | 100% Offline / Local-First |
+| Python Standard Library | Numerical orchestration & CLI harness | Runtime | PSFL-2.0 | Python Software Foundation | Local execution / optional data retrieval |
 | NumPy | Multidimensional tensor & array math | Dependency | BSD-3-Clause | NumPy Developers | In-memory compute / Zero-Egress |
 | SciPy | Numerical integration (BVP/ODE) | Dependency | BSD-3-Clause | SciPy Developers | In-memory compute / Zero-Egress |
 | Matplotlib | Publication figure generation | Dependency | PSF-based / BSD | Matplotlib Development Team | Local file rendering / Zero-Egress |
 | emcee | Affine-invariant MCMC ensemble | Dependency | MIT | Daniel Foreman-Mackey et al. | Multiprocess pool / Local-First |
 | CLASS / hi_class | Boltzmann solver in Horndeski gravity | Solver | MIT-style (CLASS) | Julien Lesgourgues et al. | Subprocess C engine / Local-First |
 | pytest | Automated contract verification | Tooling | MIT | Holger Krekel et al. | Local test runner / Zero-Egress |
+| [pypdf](https://pypi.org/project/pypdf/) | Paper II bilingual PDF assembly | Optional | BSD-3-Clause | Mathieu Fenniak and contributors | Local input PDFs |
 | Ruff | Python linter & bytecode gatekeeper | Tooling | MIT / Apache-2.0 | Astral Software Inc. | Local static analysis / Zero-Egress |
 
 ---
@@ -86,7 +87,7 @@ All dependencies and runtime components are strictly audited against the reposit
 | Invariant ID | Name | Architectural Guarantee | Dependency Scope | Audit Status |
 |---|---|---|---|---|
 | **`INV-DET-01`** | Deterministic Numerical Verification | Deterministic seeds, ODE tolerances, and proof scripts matching certificates | Python stdlib, NumPy, SciPy, emcee | Audited / Passed |
-| **`INV-ZERO-02`** | 100% Offline & Zero-Egress Privacy | Complete offline execution with zero telemetry, background calls, or cloud APIs | Python stdlib, NumPy, SciPy, Matplotlib | Audited / Passed |
+| **`INV-ZERO-02`** | Offline use | Pre-stage data and use an offline environment | Python stdlib, requests | Conditional on input availability |
 | **`INV-USER-03`** | Unprivileged Execution / RunAsInvoker | Strictly unprivileged user-mode execution without administrative elevation | Process runtime, GitHub Actions CI | Audited / Passed |
 | **`INV-DATA-04`** | Curated Evidence Non-Pollution Boundary | Strict `.gitignore` boundaries isolating external raw datasets (`data/raw/`) | Git repository policy & `test_metadata.py` | Audited / Passed |
 | **`INV-GATE-05`** | Fail-Closed Gate Architecture | Mathematical proof gates fail closed upon uncertainty; non-closed gates audited | `scripts/paper5/`, `tests/` | Audited / Passed |
@@ -117,7 +118,7 @@ All dependencies and runtime components are strictly audited against the reposit
 ## 6. Compliance & Governance Assurance
 
 1. **Permissive Open-Science Licensing**: All original research code, scripts, verification harnesses, and documentation in this repository are licensed under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) and MIT-compatible terms, facilitating open science and unrestricted scholarly reproducibility.
-2. **Offline Local-First Execution**: All cosmological computations, MCMC sampling runs, and test suites execute strictly locally with zero outbound network egress.
+2. **Offline Local-First Execution**: Missing or incomplete Planck or Pantheon+ inputs can trigger network requests. See [SECURITY.md](SECURITY.md) for offline operation.
 3. **Zero-Egress & Privacy**: No calculation telemetry, analytics, tracking tokens, or private research logs are transmitted outside the local machine.
 4. **Unprivileged Non-Elevation (`RunAsInvoker`)**: All tools and scripts run under standard unprivileged user accounts (`RunAsInvoker`) without requiring administrative or root elevation.
 5. **Curated Boundary Discipline**: Internal working notes (`BEWEISNOTIZ*.md`, `PLAN*.txt`) and raw downloaded data snapshots (`data/raw/`) remain isolated by strict `.gitignore` rules, ensuring version control contains only vetted, reproducible certificates.
