@@ -57,6 +57,9 @@ dependencies = [
     "emcee>=3.1"
 ]
 
+[project.optional-dependencies]
+pdf = ["pypdf>=6.0"]
+
 [project.urls]
 Homepage = "https://github.com/research-line/crm-cosmology"
 Repository = "https://github.com/research-line/crm-cosmology.git"
