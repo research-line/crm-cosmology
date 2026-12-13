@@ -16,7 +16,6 @@ amplitude. The audit therefore keeps physical D-prime open.
 from __future__ import annotations
 
 import argparse
-import cmath
 import json
 import math
 from pathlib import Path
@@ -35,7 +34,16 @@ OUTPUT_FILENAME = "DPRIME_MASSLESS_RG_SCATTERING_GATE_2026-08-26.json"
 def massless_rl_amplitude(theta: float) -> complex:
     """Return the exact t=4 mixed-chirality massless scattering amplitude."""
 
-    return -cmath.tanh(theta / 2.0 - 0.25j * math.pi)
+    # For real rapidity, -tanh(theta/2 - i*pi/4) = (-sinh(theta) + i) / cosh(theta).
+    # Sharing the real denominator avoids platform-specific complex tanh rounding
+    # near S = -1, where the endpoint quotient magnifies roundoff.
+    if abs(theta) < 20.0:
+        denominator = math.cosh(theta)
+        return complex(-math.sinh(theta) / denominator, 1.0 / denominator)
+
+    # sech with a nonpositive exponent also works beyond the cosh overflow limit.
+    h = math.exp(-abs(theta))
+    return complex(-math.tanh(theta), 2.0 * h / (1.0 + h * h))
 
 
 def marked_projective_ratio(response: complex) -> complex:
