@@ -77,7 +77,7 @@ Notice = "https://github.com/research-line/crm-cosmology/blob/main/NOTICE"
 "Plain-Text License" = "https://github.com/research-line/crm-cosmology/blob/main/LICENSE"
 "Marketing Log" = "https://github.com/research-line/crm-cosmology/blob/main/MARKETING-LOG.txt"
 "LLM Ready" = "https://github.com/research-line/crm-cosmology/blob/main/llms.txt"
-"Zenodo DOI" = "https://doi.org/10.5281/zenodo.19233559"
+"Zenodo DOI" = "https://doi.org/10.5281/zenodo.21946248"
 
 [tool.setuptools.packages.find]
 where = ["."]

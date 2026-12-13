@@ -12,16 +12,16 @@
 [![Attribution](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-4EAA25.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/Tests-154%20passed%20%7C%20100%25-brightgreen.svg)](tests/)
+[![CI](https://github.com/research-line/crm-cosmology/actions/workflows/ci.yml/badge.svg)](https://github.com/research-line/crm-cosmology/actions/workflows/ci.yml)
 [![Level 1 SBOM](https://img.shields.io/badge/Level%201%20SBOM-Plain%20Text-blue.svg)](THIRD_PARTY_LICENSES.txt)
-[![Zero-Egress](https://img.shields.io/badge/Privacy-Zero--Egress%20%7C%20Offline-success.svg)](SECURITY.md)
+[![Zero-Egress needs staged inputs](https://img.shields.io/badge/Zero--Egress-stage%20inputs%20first-blue.svg)](#sec-10)
 [![RunAsInvoker](https://img.shields.io/badge/Security-RunAsInvoker%20%7C%20Non--Elevation-informational.svg)](SECURITY.md)
 [![Security SLA](https://img.shields.io/badge/Security%20SLA-48h%20Response%20%7C%205d%20Triage-blue.svg)](SECURITY.md)
 [![Verified](https://img.shields.io/badge/Verified-2026--10--30-success.svg)](CHANGELOG.md)
 [![Code Style: Ruff](https://img.shields.io/badge/Code%20Style-Ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Ecosystem](https://img.shields.io/badge/Ecosystem-research--line-blue.svg)](https://github.com/research-line)
 [![Umbrella](https://img.shields.io/badge/Umbrella-open--bricks-purple.svg)](https://github.com/open-bricks)
-[![LLM Ready](https://img.shields.io/badge/LLM--Ready-2026--10--30-yellow.svg)](llms.txt)
+[![LLM Ready](https://img.shields.io/badge/LLM--Ready-2026--12--13-yellow.svg)](llms.txt)
 
 > [!NOTE]
 > **AI / LLM Agent Indexing & Machine-Readable Summary:**
@@ -62,10 +62,10 @@ The Curvature Relaxation Model (CRM) is an open-science research program in geom
 
 - **Primary Repository:** [research-line/crm-cosmology](https://github.com/research-line/crm-cosmology)
 - **Concept DOI:** [10.5281/zenodo.18728935](https://doi.org/10.5281/zenodo.18728935)
-- **Latest Zenodo v8.4 Record:** [10.5281/zenodo.21946248](https://doi.org/10.5281/zenodo.21946248)
-- **Active Release:** `v1.3.2` (Bilingual Core, 18-Point Navigation Parity, 100% test suite green)
+- **Preprints I–IV, 2026-08-15** [v8.4 · 10.5281/zenodo.21946248](https://doi.org/10.5281/zenodo.21946248) · [Archive v7.0](https://doi.org/10.5281/zenodo.19233559)
+- **Python package** `v1.3.2` ([pyproject.toml](pyproject.toml)). Preprints have separate version numbers. Use the archived files to identify a specific edition.
 - **Licensing:** [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) (Manuskripte & Doku) / MIT-kompatibel (Software-Harness)
-- **Execution Mode:** 100% Offline, Local-First, Zero-Egress
+- **Data access** Computations run locally. Pantheon+ scripts can download public data when inputs are missing.
 
 ---
 
@@ -157,7 +157,7 @@ The Curvature Relaxation Model (CRM) contrasts fundamentally with standard $\Lam
 | **5. Galactic RAR on SPARC 171 Galaxies** (`INV-GATE-05`) | Requires individual halo profile tuning | Requires individual halo tuning | Natural match to empirical McGaugh relation | Requires external CDM halos | **Exploratory: natural attractor match from curvature saturation (BVP solver); CRM-fixed $a_0$ in tension with SPARC, full reanalysis open** |
 | **6. Mathematical Saturation Law** (`INV-ARCH-06`) | N/A (linear Einstein field equations) | Ad-hoc power-law or polynomial | Empirical interpolation functions $\mu(x)$ | Phenomenological scalar potentials | **Saturation Theorem (Paper V) with smooth collar classification & $D'$ quotient** |
 | **7. Boltzmann Code Integration** (`INV-PLAT-07`) | Native CLASS / CAMB | Standard EFTCAMB / hi_class | Custom patched CAMB (e.g. Skordis-Zlosnik) | Generic hi_class EFT parameterization | **Turnkey C patch for hi_class (`scripts/patch_cfm.py`)** |
-| **8. 100% Offline & Zero-Egress Boundary** (`INV-OPEN-08`) | Academic codebases, varied packaging | Academic codebases, varied packaging | Academic codebases, varied packaging | Academic codebases, varied packaging | **Verified contract (100% offline, zero telemetry, local-first)** |
+| **8. Data access** (`INV-OPEN-08`) | Academic codebases, varied packaging | Academic codebases, varied packaging | Academic codebases, varied packaging | Academic codebases, varied packaging | Local computation, optional data downloads |
 | **9. Machine-Readable LLM Parity** (`INV-LLM-09`) | Absent | Absent | Absent | Absent | **Standardized [`llms.txt`](llms.txt) context manifest & 18-point dual navigation** |
 | **10. Security Disclosure & SLA** (`INV-SLA-10`) | Informal academic communication | Informal academic communication | Informal academic communication | Informal academic communication | **Binding 48h Response SLA & 5-day triage via [`SECURITY.md`](SECURITY.md)** |
 
@@ -198,7 +198,7 @@ The Curvature Relaxation Model (CRM) contrasts fundamentally with standard $\Lam
 ----------------------------------------------------------------  -------------------------------------------------------------
  Curated Observational Datasets (Planck / Pantheon+ / SPARC)      Immutable Research Evidence & Zenodo Ledger
  +-------------------------------------------------------------+  +-----------------------------------------------------------+
- | Planck 2018 CMB Likelihoods (Δχ² = -3.7 Best-Fit)           |  | Zenodo v7.0/v8.4 Permanent Archival (DOI 10.5281/zenodo)  |
+ | Planck 2018 CMB Likelihoods (Δχ² = -3.7 Best-Fit)           |  | Zenodo v8.4 · DOI 10.5281/zenodo.21946248                 |
  | Pantheon+ Type Ia Supernova Covariance Matrices             |  | Bilingual LaTeX/PDF Preprint Series (Papers I - VI)       |
  | SPARC Galactic Rotation Curves (171 Disk Galaxies)          |  | Level 1 SBOM Plain-Text Invariant Manifest (INV-01..10)   |
  +-------------------------------------------------------------+  +-----------------------------------------------------------+
@@ -226,8 +226,8 @@ flowchart TD
     end
 
     subgraph Verification ["Deterministic Gatekeeper (INV-GATE-05)"]
-        V1["154 Contract & Proof Tests (100% Green)"]
-        V2["Zero-Egress & RunAsInvoker Boundary"]
+        V1["Contract and regression tests"]
+        V2["Local computation with staged data"]
     end
 
     subgraph Outputs ["Reproducible Artifacts"]
@@ -261,12 +261,12 @@ sequenceDiagram
     Theorist->>Repo: Define Lagrangian / Curvature Action (crm_fR)
     Repo->>Solver: Apply native C patch (scripts/patch_cfm.py)
     Data-->>Repo: Supply observational likelihood data (CMB/SN/SPARC)
-    Note over Repo,Sampler: Zero-Egress Offline Boundary (INV-ZERO-02) & RunAsInvoker Non-Elevation (INV-USER-03)
+    Note over Repo,Sampler: Preloaded local data (INV-ZERO-02) / RunAsInvoker (INV-USER-03)
     Repo->>Sampler: Execute parameter estimation & MCMC sampling
     Sampler-->>Repo: Generate posterior chains & Delta chi2 (-3.7 on CMB)
     Repo->>Gates: Run deterministic proof gates & contract tests (pytest)
-    Note over Gates,Theorist: Deterministic Proof Gates (INV-GATE-05) & 154 Tests Passing Green
-    Gates-->>Theorist: 100% green verification certificate & LaTeX preprints
+    Note over Gates,Theorist: Contract and regression tests (INV-GATE-05)
+    Gates-->>Theorist: Test report and LaTeX sources
     Theorist->>Zenodo: Permanent archival deposit (concept DOI 10.5281/zenodo.18728935)
 ```
 
@@ -280,7 +280,7 @@ Every release of `crm-cosmology` enforces ten invariant research and security co
 | Invariant ID | Title | Operational Contract & Verification |
 |---|---|---|
 | `INV-DET-01` | Deterministic Numerical Verification | All MCMC seeds, ODE tolerances, and proof scripts yield deterministic results matching stored certificates. |
-| `INV-ZERO-02` | 100% Offline & Zero-Egress Privacy | Zero outbound network calls, zero telemetry, and zero cloud dependencies during all computational runs. |
+| `INV-ZERO-02` | Offline use | Stage all required files first. The Pantheon+ loaders can make network requests for missing inputs. |
 | `INV-USER-03` | Unprivileged Execution / RunAsInvoker | All scripts and test suites execute without root or administrative privileges in user space. |
 | `INV-DATA-04` | Curated Evidence Non-Pollution Boundary | External raw datasets (`data/raw/`) remain isolated and gitignored; repository trees stay clean and reproducible. |
 | `INV-GATE-05` | Fail-Closed Gate Architecture | Mathematical proof gates fail closed upon uncertainty; non-closed physical gates ($D'$) are explicitly documented. |
@@ -309,8 +309,11 @@ Every release of `crm-cosmology` enforces ten invariant research and security co
 
 | Paper | English Manuscript | German Manuscript | Topic & Scope | Zenodo DOI |
 |---|---|---|---|---|
-| **Paper V** | [`papers/extensions/Paper5_EN.tex`](papers/extensions/Paper5_EN.tex) | [`papers/extensions/Paper5_DE.tex`](papers/extensions/Paper5_DE.tex) | The Saturation Theorem: conditional projective-collar normal form for tanh saturation | [10.5281/zenodo.19036188](https://doi.org/10.5281/zenodo.19036188) |
-| **Paper VI** | [`papers/extensions/Paper6_EN.tex`](papers/extensions/Paper6_EN.tex) | [`papers/extensions/Paper6_DE.tex`](papers/extensions/Paper6_DE.tex) | QG-CRM: Ultraviolet Completion via Quantum Quadratic Gravity (Draft) | [10.5281/zenodo.19352448](https://doi.org/10.5281/zenodo.19352448) |
+| **Paper V** | [`papers/extensions/Paper5_EN.tex`](papers/extensions/Paper5_EN.tex) | [`papers/extensions/Paper5_DE.tex`](papers/extensions/Paper5_DE.tex) | The Saturation Theorem: conditional projective-collar normal form for tanh saturation | [v4.4 · 10.5281/zenodo.21318729](https://doi.org/10.5281/zenodo.21318729) · [10.5281/zenodo.19036188](https://doi.org/10.5281/zenodo.19036188) |
+| **Paper VI** | [`papers/extensions/Paper6_EN.tex`](papers/extensions/Paper6_EN.tex) | [`papers/extensions/Paper6_DE.tex`](papers/extensions/Paper6_DE.tex) | QG-CRM: Ultraviolet Completion via Quantum Quadratic Gravity | [v1.2 · 10.5281/zenodo.21849066](https://doi.org/10.5281/zenodo.21849066) · [10.5281/zenodo.19352448](https://doi.org/10.5281/zenodo.19352448) |
+| **Paper VIa** | [EN](https://zenodo.org/records/21874366/files/CRM-VIa_Baryogenesis_1_en.pdf) | — | Companion on gravitational baryogenesis during kination | [v1.1 · 10.5281/zenodo.21874366](https://doi.org/10.5281/zenodo.21874366) · [10.5281/zenodo.21865854](https://doi.org/10.5281/zenodo.21865854) |
+
+The linked TeX files are working copies. Cite the corresponding DOI edition. With `pypdf` installed, run `python papers/build_kombi_pdf.py` to combine the two local Paper II PDFs for reading. An existing output is preserved.
 
 ### Mathematical Saturation Gates & D' Audit
 
@@ -388,6 +391,8 @@ python scripts/paper2/plot_tradeoff.py            # chi2-sigma8 tradeoff analysi
 ```
 
 ### 4. Paper III: Pantheon+ & MOND
+
+> **Historical analysis.** The four Pantheon+ scripts in `scripts/paper3` use an inclusive cumulative sum for distance. Check the integration endpoints, the two redshifts and the mapping of covariance rows to light curves before scientific reuse. The scripts can fetch data and write local results. Use a disposable copy for reproduction.
 
 ```bash
 python scripts/paper3/cfm_pantheonplus_test.py    # CFM vs LCDM on Pantheon+ data
@@ -502,7 +507,7 @@ crm-cosmology/
   results/                     # Generated results, tables, and certificates
   figures/                     # High-resolution plots used in publications
   research/                    # Scientific working audits & notes
-  tests/                       # Automated test suite (153 tests, 100% green)
+  tests/                       # Automated test suite
 ```
 
 ---
@@ -513,7 +518,7 @@ crm-cosmology/
 Execute the complete verification and contract suite with:
 
 ```bash
-# Run all tests (153 tests passing, 100% green)
+# Run all tests
 pytest -ra -v
 
 # Run code style & hygiene check

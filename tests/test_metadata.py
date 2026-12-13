@@ -68,7 +68,7 @@ def test_llms_txt_structure_and_timestamp():
     content = llms_path.read_text(encoding="utf-8")
 
     assert "# Curvature Relaxation Model (CRM)" in content
-    assert ("## Last-checked: 2026-10-30" in content or "## Last-checked: 2026-10-03" in content or "## Last-checked: 2026-09-29" in content or "## Last-checked: 2026-09-26" in content or "## Last-checked: 2026-09-22" in content)
+    assert "## Last-checked: 2026-12-13" in content
     assert "Local release status: v1.3.2" in content
     assert "## Canonical Links" in content
     assert "SECURITY.md" in content
@@ -108,8 +108,10 @@ def test_readme_and_readme_de_parity():
     # Check status badges
     assert "Version-1.3.2-blue.svg" in en_content
     assert "Version-1.3.2-blue.svg" in de_content
-    assert ("LLM--Ready-2026--10--30" in en_content or "LLM--Ready-2026--10--03" in en_content or "LLM--Ready-2026--09--29" in en_content or "LLM--Ready-2026--09--26" in en_content or "LLM--Ready-2026--09--22" in en_content)
-    assert ("LLM--Ready-2026--10--30" in de_content or "LLM--Ready-2026--10--03" in de_content or "LLM--Ready-2026--09--29" in de_content or "LLM--Ready-2026--09--26" in de_content or "LLM--Ready-2026--09--22" in de_content)
+    date = (REPO_ROOT / "llms.txt").read_text(encoding="utf-8").splitlines()[0].removeprefix("## Last-checked: ")
+    stamp = "LLM--Ready-" + date.replace("-", "--")
+    assert stamp in en_content
+    assert stamp in de_content
     assert "Attribution-NOTICE" in en_content
     assert "Attribution-NOTICE" in de_content
     assert "Ecosystem-research--line-blue.svg" in en_content
@@ -792,3 +794,16 @@ def test_changelog_unreleased_pfad_a_20261101():
     assert "Pfad A: 2026-11-01" in cl_content
     assert "T-20260920-167562623" in cl_content
     assert "PEP 639" in cl_content
+
+def test_preprint_and_software_versions_are_distinct():
+    project = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    assert project["version"] == "1.3.2"
+    assert project["urls"]["Zenodo DOI"] == "https://doi.org/10.5281/zenodo.21946248"
+    citation = (REPO_ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    assert "doi: 10.5281/zenodo.21946248" in citation
+    assert 'version: "8.4"' in citation
+    for name in ("README.md", "README_de.md", "llms.txt"):
+        text = (REPO_ROOT / name).read_text(encoding="utf-8")
+        assert "v1.3.2" in text
+        for version, number in (("8.4", 21946248), ("4.4", 21318729), ("1.2", 21849066), ("1.1", 21874366)):
+            assert any(f"v{version}" in line and f"doi.org/10.5281/zenodo.{number}" in line for line in text.splitlines())
