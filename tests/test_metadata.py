@@ -807,3 +807,15 @@ def test_preprint_and_software_versions_are_distinct():
         assert "v1.3.2" in text
         for version, number in (("8.4", 21946248), ("4.4", 21318729), ("1.2", 21849066), ("1.1", 21874366)):
             assert any(f"v{version}" in line and f"doi.org/10.5281/zenodo.{number}" in line for line in text.splitlines())
+
+
+def test_documented_data_access_and_bilingual_pdf_ci():
+    for name in ("README.md", "README_de.md", "llms.txt", "SECURITY.md",
+                 "THIRD_PARTY_LICENSES.md", "THIRD_PARTY_LICENSES.txt"):
+        text = (REPO_ROOT / name).read_text(encoding="utf-8")
+        assert "Planck" in text and "Pantheon+" in text
+        assert "100% offline" not in text.lower()
+        assert "100% locally and offline" not in text.lower()
+        assert "100% lokal und offline" not in text.lower()
+    workflow = (REPO_ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    assert "pypdf>=6.0" in workflow

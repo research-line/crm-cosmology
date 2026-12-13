@@ -47,7 +47,7 @@ The repository includes:
 ## Safety & Governance Invariants
 
 - **INV-DET-01 (Deterministic Numerical Verification)**: Reproducible MCMC seeds, ODE tolerances, and test certificates.
-- **INV-ZERO-02 (Offline use)**: Stage inputs before use. Pantheon+ scripts can download missing inputs.
+- **INV-ZERO-02 (Offline use)**: Stage inputs before use. Planck and Pantheon+ scripts can download missing inputs.
 - **INV-USER-03 (Unprivileged RunAsInvoker Execution)**: Operates without administrative or root privileges.
 - **INV-DATA-04 (Curated Evidence Non-Pollution)**: External raw datasets isolated in `data/raw/` and gitignored.
 - **INV-GATE-05 (Fail-Closed Gate Architecture)**: D' candidate gates and mathematical proofs fail closed on uncertainty.

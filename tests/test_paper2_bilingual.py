@@ -60,7 +60,8 @@ def test_empty_input_creates_no_output(tmp_path):
         build(tmp_path)
     assert not (tmp_path / "Paper2_kombi.pdf").exists()
 
-def test_same_destination_name_in_both_languages(tmp_path):
+@pytest.mark.parametrize("name", ["section.1", "/section.1"])
+def test_same_destination_name_in_both_languages(tmp_path, name):
     from pypdf.annotations import Link
     from pypdf.generic import DictionaryObject, NameObject, TextStringObject
 
@@ -68,11 +69,11 @@ def test_same_destination_name_in_both_languages(tmp_path):
         writer = pypdf.PdfWriter()
         writer.add_blank_page(80, 90)
         writer.add_blank_page(80, 90)
-        writer.add_named_destination(title="section.1", page_number=1)
+        writer.add_named_destination(title=name, page_number=1)
         ref = writer.add_outline_item(title=lang, page_number=1)
         action = DictionaryObject({
             NameObject("/S"): NameObject("/GoTo"),
-            NameObject("/D"): TextStringObject("section.1"),
+            NameObject("/D"): TextStringObject(name),
         })
         ref.get_object()[NameObject("/A")] = action
         link = Link(rect=(5, 5, 10, 10), url="https://example.org")
@@ -81,9 +82,31 @@ def test_same_destination_name_in_both_languages(tmp_path):
         writer.write(str(tmp_path / f"Paper2_{lang}.pdf"))
 
     reader = pypdf.PdfReader(str(build(tmp_path)))
-    for first in (0, 2):
+    assert set(reader.named_destinations) == {f"EN:{name}", f"DE:{name}"}
+    for lang, first in (("EN", 0), ("DE", 2)):
+        destination = reader.named_destinations[f"{lang}:{name}"]
+        assert reader.get_destination_page_number(destination) == first + 1
         jump = reader.pages[first]["/Annots"][0].get_object()
         dest = jump.get("/Dest") or jump["/A"]["/D"]
         assert dest[0] == reader.pages[first + 1].indirect_reference
         child = reader.outline[first + 1][0]
         assert reader.get_destination_page_number(child) == first + 1
+
+
+@pytest.mark.parametrize("binary", [False, True])
+def test_unresolved_destinations_never_silently_cross_languages(tmp_path, binary):
+    from pypdf.annotations import Link
+    from pypdf.generic import ByteStringObject, NameObject, TextStringObject
+
+    writer = pypdf.PdfWriter()
+    writer.add_blank_page(80, 90)
+    link = Link(rect=(5, 5, 10, 10), url="https://example.org")
+    del link["/A"]
+    dest = ByteStringObject(b"\x00\x9f") if binary else TextStringObject("missing")
+    link[NameObject("/Dest")] = dest
+    writer.add_annotation(0, link)
+    writer.write(str(tmp_path / "Paper2_EN.pdf"))
+    make_paper(tmp_path / "Paper2_DE.pdf", "DE")
+    with pytest.raises(ValueError, match="destination"):
+        build(tmp_path)
+    assert not (tmp_path / "Paper2_kombi.pdf").exists()

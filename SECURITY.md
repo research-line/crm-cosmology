@@ -12,8 +12,8 @@
 `crm-cosmology` is an open-science cosmological research repository within the `research-line` ecosystem. We maintain strict security, privacy, and scientific data integrity standards across all numerical calculation pipelines, MCMC likelihood samplers, and preprint manuscripts.
 
 #### 1. Local-First & Zero-Egress Execution
-- All cosmological simulation scripts (`scripts/`), MCMC estimation harnesses, and analysis routines execute **100% locally and offline**.
-- The repository contains zero telemetry, zero background network calls, and zero external analytical tracking.
+- Analysis runs locally. The Planck loaders in `scripts/paper1` and the Pantheon+ loaders in `scripts/paper3` can contact external data providers automatically if inputs are missing or incomplete.
+- For offline use, stage the required inputs first and ensure outbound access is disabled in your environment. The scripts do not enforce a network sandbox.
 
 #### 2. Non-Elevation & Subprocess Isolation
 - Scripts and verification harnesses run exclusively in **unprivileged user mode** (`RunAsInvoker`) without requiring administrative (`sudo` / Administrator) rights.
@@ -59,8 +59,8 @@ Please do not open public issues for sensitive security or credential disclosure
 `crm-cosmology` ist ein Open-Science-Forschungsrepository für geometrische Kosmologie und modifizierte Gravitation im `research-line`-Ökosystem. Wir wahren strikte Sicherheits-, Vertraulichkeits- und wissenschaftliche Datenintegritätsstandards über alle numerischen Berechnungs-Pipelines, MCMC-Likelihood-Sampler und Preprint-Manuskripte.
 
 #### 1. Local-First & Zero-Egress Ausführung
-- Sämtliche Simulationsskripte (`scripts/`), MCMC-Schätzungsroutinen und Analysewerkzeuge laufen **100% lokal und offline**.
-- Das Repository enthält keinerlei Telemetrie, keine Hintergrund-Netzwerkaufrufe und kein externes Tracking.
+- Die Auswertung läuft lokal. Die Planck-Skripte in `scripts/paper1` und die Pantheon+-Skripte in `scripts/paper3` können bei fehlenden oder unvollständigen Eingaben automatisch externe Datenanbieter kontaktieren.
+- Für den Offline-Betrieb alle benötigten Dateien vorab bereitstellen und ausgehende Verbindungen in der Laufzeitumgebung sperren. Die Skripte selbst erzwingen keine Netzwerksperre.
 
 #### 2. Non-Elevation & Subprozess-Sicherheit
 - Skripte und Verifikations-Harnesses arbeiten ausschließlich im **nicht-privilegierten Benutzermodus** (`RunAsInvoker`) ohne administrative Rechte (`sudo` / Administrator).

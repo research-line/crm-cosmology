@@ -2,6 +2,7 @@
 
 Run python papers/build_kombi_pdf.py with the optional pypdf dependency.
 The inputs and any existing reading copy are never overwritten.
+Named destinations in the output use the prefixes EN: and DE:.
 """
 from __future__ import annotations
 
@@ -13,7 +14,7 @@ import pypdf
 ROOT = Path(__file__).resolve().parent
 
 
-def resolve_local_links(reader: pypdf.PdfReader) -> None:
+def resolve_local_links(reader: pypdf.PdfReader) -> dict:
     """Resolve named jumps before merging. Both editions may use e.g. 'section.1'."""
     destinations = reader.named_destinations
 
@@ -26,14 +27,19 @@ def resolve_local_links(reader: pypdf.PdfReader) -> None:
         else:
             return
         dest = target[key]
+        if isinstance(dest, bytes):
+            raise ValueError("Unsupported binary destination in input PDF")
         if isinstance(dest, str):
-            name = dest.removeprefix("/")
+            name = dest if dest in destinations else dest.removeprefix("/")
             if name not in destinations:
                 raise ValueError(f"Unresolved local destination: {dest}")
             target[pypdf.generic.NameObject(key)] = destinations[name].dest_array
 
     for page in reader.pages:
-        for annotation in page.get("/Annots", []):
+        if "/Annots" not in page:
+            continue
+        # __getitem__ dereferences indirect annotation arrays, unlike dict.get.
+        for annotation in page["/Annots"]:
             resolve(annotation.get_object())
 
     # Outlines also carry GoTo actions. Each sibling list is linked via /Next.
@@ -51,6 +57,8 @@ def resolve_local_links(reader: pypdf.PdfReader) -> None:
         resolve(node)
         pending.extend((node.get("/Next"), node.get("/First")))
 
+    return destinations
+
 
 def build(root: Path = ROOT) -> Path:
     en_pdf = root / "Paper2_EN.pdf"
@@ -64,12 +72,30 @@ def build(root: Path = ROOT) -> Path:
     # Import each document's own outlines and links, including destination offsets.
     # Hard-coded subtitles can go stale across editions.
     writer = pypdf.PdfWriter()
-    for pdf, label in ((en_pdf, "Part I: English version"), (de_pdf, "Teil II: Deutsche Fassung")):
+    named_targets = []
+    editions = (
+        (en_pdf, "EN", "Part I: English version"),
+        (de_pdf, "DE", "Teil II: Deutsche Fassung"),
+    )
+    for pdf, lang, label in editions:
         reader = pypdf.PdfReader(str(pdf))
         if not reader.pages:
             raise ValueError(f"Empty input PDF: {pdf}")
-        resolve_local_links(reader)
+        names = resolve_local_links(reader)
+        offset = len(writer.pages)
         writer.append(reader, outline_item=label, import_outline=True)
+        for name, destination in names.items():
+            page = reader.get_destination_page_number(destination)
+            if page is None or not 0 <= page < len(reader.pages):
+                raise ValueError(f"Unresolved destination page: {name}")
+            target = destination.dest_array
+            target[0] = writer.pages[offset + page].indirect_reference
+            named_targets.append((f"{lang}:{name}", target))
+
+    # append() also imports unqualified names. Replace those after both imports.
+    writer.get_named_dest_root().clear()
+    for name, target in named_targets:
+        writer.add_named_destination_array(pypdf.generic.TextStringObject(name), target)
 
     writer.add_metadata({
         "/Title": "Curvature Relaxation Model — Paper II (EN + DE)",

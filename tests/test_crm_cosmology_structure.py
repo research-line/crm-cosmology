@@ -33,7 +33,7 @@ def test_llms_txt_timestamp():
 
     header = content.splitlines()[0]
     assert header.startswith("## Last-checked: ")
-    assert date.fromisoformat(header.removeprefix("## Last-checked: ")) >= date(2026, 12, 13)
+    assert date.fromisoformat(header.removeprefix("## Last-checked: ")) == date(2026, 12, 13)
 
 def test_pyproject_metadata():
     """Verify that pyproject.toml contains required PEP 621 metadata."""

@@ -65,7 +65,7 @@ The Curvature Relaxation Model (CRM) is an open-science research program in geom
 - **Preprints I–IV, 2026-08-15** [v8.4 · 10.5281/zenodo.21946248](https://doi.org/10.5281/zenodo.21946248) · [Archive v7.0](https://doi.org/10.5281/zenodo.19233559)
 - **Python package** `v1.3.2` ([pyproject.toml](pyproject.toml)). Preprints have separate version numbers. Use the archived files to identify a specific edition.
 - **Licensing:** [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) (Manuskripte & Doku) / MIT-kompatibel (Software-Harness)
-- **Data access** Computations run locally. Pantheon+ scripts can download public data when inputs are missing.
+- **Data access** Computations run locally. Planck and Pantheon+ scripts can download public data when inputs are missing.
 
 ---
 
@@ -134,7 +134,7 @@ $$\alpha_K = 0 \quad [\text{quasistatic limit}]$$
 
 ### [PERSONA-04] Autonomous AI Research Agents & Symbolic/Numerical Evaluators
 - **Objective:** Automated literature indexing, semantic reasoning over theoretical actions, deterministic test suite execution, and local-first verification.
-- **Core Value:** Standardized machine-readable [`llms.txt`](llms.txt), 18-point dual-anchor navigation parity, unprivileged `RunAsInvoker` certification, and 100% offline zero-egress operation.
+- **Core Value:** Standardized machine-readable [`llms.txt`](llms.txt), 18-point dual-anchor navigation parity, unprivileged `RunAsInvoker` certification, and offline operation with pre-staged data.
 - **High-Intent Queries:**
   - `llms.txt crm cosmology research-line`
   - `zero egress reproducible cosmology test suite`
@@ -280,7 +280,7 @@ Every release of `crm-cosmology` enforces ten invariant research and security co
 | Invariant ID | Title | Operational Contract & Verification |
 |---|---|---|
 | `INV-DET-01` | Deterministic Numerical Verification | All MCMC seeds, ODE tolerances, and proof scripts yield deterministic results matching stored certificates. |
-| `INV-ZERO-02` | Offline use | Stage all required files first. The Pantheon+ loaders can make network requests for missing inputs. |
+| `INV-ZERO-02` | Offline use | Stage all required files first. The Planck and Pantheon+ loaders can make network requests for missing inputs. |
 | `INV-USER-03` | Unprivileged Execution / RunAsInvoker | All scripts and test suites execute without root or administrative privileges in user space. |
 | `INV-DATA-04` | Curated Evidence Non-Pollution Boundary | External raw datasets (`data/raw/`) remain isolated and gitignored; repository trees stay clean and reproducible. |
 | `INV-GATE-05` | Fail-Closed Gate Architecture | Mathematical proof gates fail closed upon uncertainty; non-closed physical gates ($D'$) are explicitly documented. |
@@ -313,7 +313,7 @@ Every release of `crm-cosmology` enforces ten invariant research and security co
 | **Paper VI** | [`papers/extensions/Paper6_EN.tex`](papers/extensions/Paper6_EN.tex) | [`papers/extensions/Paper6_DE.tex`](papers/extensions/Paper6_DE.tex) | QG-CRM: Ultraviolet Completion via Quantum Quadratic Gravity | [v1.2 · 10.5281/zenodo.21849066](https://doi.org/10.5281/zenodo.21849066) · [10.5281/zenodo.19352448](https://doi.org/10.5281/zenodo.19352448) |
 | **Paper VIa** | [EN](https://zenodo.org/records/21874366/files/CRM-VIa_Baryogenesis_1_en.pdf) | — | Companion on gravitational baryogenesis during kination | [v1.1 · 10.5281/zenodo.21874366](https://doi.org/10.5281/zenodo.21874366) · [10.5281/zenodo.21865854](https://doi.org/10.5281/zenodo.21865854) |
 
-The linked TeX files are working copies. Cite the corresponding DOI edition. With `pypdf` installed, run `python papers/build_kombi_pdf.py` to combine the two local Paper II PDFs for reading. An existing output is preserved.
+The linked TeX files are working copies. Cite the corresponding DOI edition. With `pypdf` installed, run `python papers/build_kombi_pdf.py` to combine the two local Paper II PDFs for reading. Named anchors start with `EN:` or `DE:`. An existing output is preserved.
 
 ### Mathematical Saturation Gates & D' Audit
 

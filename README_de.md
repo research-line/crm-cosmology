@@ -65,7 +65,7 @@ Das Modell der Krümmungsrelaxation (*Curvature Relaxation Model*, CRM) ist ein 
 - **Preprints I–IV vom 15.08.2026** [v8.4 · 10.5281/zenodo.21946248](https://doi.org/10.5281/zenodo.21946248) · [Archiv v7.0](https://doi.org/10.5281/zenodo.19233559)
 - **Python-Paket** `v1.3.2` ([pyproject.toml](pyproject.toml)). Die Preprints tragen eigene Versionsnummern. Für ihren genauen Stand sind die archivierten Dateien maßgeblich.
 - **Lizenzierung:** [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) (Manuskripte & Doku) / MIT-kompatibel (Software-Harness)
-- **Datenzugriff** Die Rechnungen laufen lokal. Pantheon+-Skripte können bei fehlenden Eingabedateien öffentliche Daten herunterladen.
+- **Datenzugriff** Die Rechnungen laufen lokal. Planck- und Pantheon+-Skripte können bei fehlenden Eingabedateien öffentliche Daten herunterladen.
 
 ---
 
@@ -134,7 +134,7 @@ $$\alpha_K = 0 \quad [\text{quasistatischer Limes}]$$
 
 ### [PERSONA-04] Autonome KI-Forschungsagenten & Symbolisch-Numerische Evaluatoren
 - **Fokus:** Automatisiertes Literatur-Indexing, semantisches Schließen über theoretische Wirkungen, deterministische Testsuite-Ausführung und Local-First-Verifikation.
-- **Zentraler Nutzen:** Standardisiertes maschinenlesbares [`llms.txt`](llms.txt), 18-Punkte-Doppelanker-Navigationsparität, unprivilegierte `RunAsInvoker`-Zertifizierung und 100% offline Zero-Egress-Betrieb.
+- **Zentraler Nutzen:** Standardisiertes maschinenlesbares [`llms.txt`](llms.txt), 18-Punkte-Doppelanker-Navigationsparität, unprivilegierte `RunAsInvoker`-Zertifizierung und Offline-Betrieb mit vorab bereitgestellten Daten.
 - **Suchbegriffe:**
   - `llms.txt crm cosmology research-line`
   - `Zero-Egress reproduzierbare Kosmologie Testsuite`
@@ -280,7 +280,7 @@ Jedes Release von `crm-cosmology` erzwingt zehn verbindliche Forschungs- und Sic
 | Invarianten-ID | Titel | Operativer Vertrag & Verifikation |
 |---|---|---|
 | `INV-DET-01` | Deterministische numerische Verifikation | Alle MCMC-Seeds, ODE-Toleranzen und Beweisskripte liefern deterministische Ergebnisse passend zu den Zertifikaten. |
-| `INV-ZERO-02` | Offline-Betrieb | Vorab alle benötigten Dateien bereitstellen. Die Pantheon+-Lader können bei fehlenden Dateien Netzwerkanfragen auslösen. |
+| `INV-ZERO-02` | Offline-Betrieb | Vorab alle benötigten Dateien bereitstellen. Die Planck- und Pantheon+-Lader können bei fehlenden Dateien Netzwerkanfragen auslösen. |
 | `INV-USER-03` | Unprivilegierte Ausführung / RunAsInvoker | Sämtliche Skripte und Testsuiten laufen ohne Root- oder Administratorrechte im Benutzerraum. |
 | `INV-DATA-04` | Nicht-Kontaminationsgrenze für Evidenzdaten | Externe Rohdatensätze (`data/raw/`) bleiben isoliert und git-ignoriert; Arbeitsbäume bleiben sauber und reproduzierbar. |
 | `INV-GATE-05` | Fail-Closed Gate-Architektur | Mathematische Beweis-Gates schlagen bei Unsicherheit fail-closed fehl; offene Gates ($D'$) sind exakt dokumentiert. |
@@ -313,7 +313,7 @@ Jedes Release von `crm-cosmology` erzwingt zehn verbindliche Forschungs- und Sic
 | **Arbeit VI** | [`papers/extensions/Paper6_EN.tex`](papers/extensions/Paper6_EN.tex) | [`papers/extensions/Paper6_DE.tex`](papers/extensions/Paper6_DE.tex) | QG-CRM: Ultraviolette Vervollständigung über Quanten-quadratische Gravitation | [v1.2 · 10.5281/zenodo.21849066](https://doi.org/10.5281/zenodo.21849066) · [10.5281/zenodo.19352448](https://doi.org/10.5281/zenodo.19352448) |
 | **Arbeit VIa** | [EN](https://zenodo.org/records/21874366/files/CRM-VIa_Baryogenesis_1_en.pdf) | — | Begleitstudie zur gravitativen Baryogenese während der Kination | [v1.1 · 10.5281/zenodo.21874366](https://doi.org/10.5281/zenodo.21874366) · [10.5281/zenodo.21865854](https://doi.org/10.5281/zenodo.21865854) |
 
-Die verlinkten TeX-Dateien sind Arbeitsstände. Für Zitate gilt die jeweilige DOI-Fassung. Wer die beiden lokalen PDF-Dateien von Arbeit II gemeinsam lesen möchte, kann mit installiertem `pypdf` die Lesefassung über `python papers/build_kombi_pdf.py` anlegen. Eine vorhandene Lesefassung bleibt erhalten.
+Die verlinkten TeX-Dateien sind Arbeitsstände. Für Zitate gilt die jeweilige DOI-Fassung. Wer die beiden lokalen PDF-Dateien von Arbeit II gemeinsam lesen möchte, kann mit installiertem `pypdf` die Lesefassung über `python papers/build_kombi_pdf.py` anlegen. Benannte Sprungziele beginnen mit `EN:` oder `DE:`. Eine vorhandene Lesefassung bleibt erhalten.
 
 ### Mathematische Sättigungs-Gates & D'-Audit
 
