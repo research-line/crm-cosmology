@@ -1,1296 +1,939 @@
 \PassOptionsToPackage{hyphens}{url}
-\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib]{revtex4-2}
-
-% MiKTeX REVTeX 4.2 needs explicit package loading
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{amsthm}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{xcolor}
-\usepackage{graphicx}
-\graphicspath{{../figures/}}
-\input{glyphtounicode}
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,10pt,floatfix,showkeys]{revtex4-2}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\input{glyphtounicode.tex}
 \pdfgentounicode=1
-
-\newtheorem{definition}{Definition}
-\newtheorem{proposition}{Proposition}
-\newtheorem{theorem}{Theorem}
-\newtheorem{corollary}{Corollary}
-\newtheorem{lemma}{Lemma}
-\newtheorem{remark}{Remark}
-\newtheorem{axiom}{Axiom}
-
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{microtype,xurl}
+\definecolor{CRMink}{HTML}{183D5B}
+\definecolor{CRMteal}{HTML}{006462}
+\definecolor{CRMgold}{HTML}{983E13}
 \usepackage[unicode=true]{hyperref}
-\hypersetup{
-    pdftitle={The Saturation Theorem: Axiomatic Constraints on Quantum Gravity from Cosmological Relaxation},
-    pdfauthor={Lukas Geiger},
-    pdfsubject={Axiomatic constraints on one-dimensional cosmological saturation dynamics in quantum gravity},
-    pdfkeywords={quantum gravity, saturation dynamics, axiomatic cosmology, Curvature Relaxation Model, renormalization group, tanh saturation},
-    colorlinks=true,
-    linkcolor=black,
-    urlcolor=blue,
-    citecolor=black
-}
-\renewcommand{\acknowledgmentsname}{AI Disclosure}
+\hypersetup{pdftitle={The Saturation Theorem: Axiomatic Constraints on Quantum Gravity from Cosmological Relaxation},
+ pdfauthor={Lukas Geiger},
+ pdfsubject={Paper V in the CRM series. Projective saturation, boundary regularity and cosmological clocks.},
+ pdfkeywords={quantum gravity, cosmology, Curvature Relaxation Model, saturation, functional equations},
+ pdflang={en-GB},pdfdisplaydoctitle=true,
+ bookmarksnumbered=true,bookmarksopen=true,
+ pdfpagemode=UseOutlines,plainpages=false,
+ colorlinks=true,linkcolor=CRMink,urlcolor=CRMteal,citecolor=CRMteal}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\art}{\operatorname{artanh}}
+\newcommand{\mC}{\mathcal C}
+\newcommand{\Dpr}{\mathrm{D}'}
+\newcommand{\pos}{\mathcal I}
+\newcommand{\QG}{\mathrm{QG}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ddr}{\mathcal D}
+\newcommand{\defect}{\Delta}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\law}{C_{\!0}}
+\newcommand{\op}{\mathord\star}
+\makeatletter
+\g@addto@macro\@arrayparboxrestore{\emergencystretch=3em\raggedright\let\\\tabularnewline}
+\makeatother
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 
 \begin{document}
-\pagenumbering{gobble}
-\onecolumngrid
-
-% ===================================================================
-% TITLE PAGE
-% ===================================================================
-
-\thispagestyle{empty}
-\vspace*{0.08\textheight}
-
-\begin{center}
-{\LARGE The Saturation Theorem: Axiomatic Constraints on Quantum Gravity\par}
-\vspace{0.2em}
-{\LARGE from Cosmological Relaxation\par}
-\vspace{1.8em}
-{\large Lukas Geiger\textsuperscript{1,*}\par}
-\vspace{0.6em}
-{\itshape \textsuperscript{1}Independent Researcher, Bernau, Germany\textsuperscript{\textdagger}\par}
-\vspace{0.2em}
-{(Dated: \today)\par}
-\end{center}
-
-\vspace{1.8em}
-\noindent
-We formulate four minimal axioms -- finite geometric capacity, cooperative reinforcement, monotone cosmic control, and renormalization-group composition -- as candidate macroscopic constraints for any quantum gravity theory whose cosmological limit reproduces general relativity with a bounded relaxation mechanism. These axioms imply an Abel-coordinate description of one-dimensional saturation dynamics once the reversible one-dimensional response-channel hypothesis $D^\pm$ is added. A hyperbolic tangent profile follows once the saturation boundary is fixed by the additional projective double-boundary quotient assumption D': the ratio $R(x)=(1+x)/(1-x)$ must multiply under composition. Without that assumption, smooth boundary regularity alone leaves a family of smooth Abel collars, for example Abel coordinates of the form $\operatorname{arctanh}(x)+\varepsilon x$. The corrected \textit{Saturation Theorem} is therefore a projective-collar normal-form theorem: $S(g)=S_{\max}\tanh(\alpha\,u(g))$ is selected by scale coherence plus the projective boundary quotient, not by bare smoothness alone. Major quantum gravity programs -- Loop Quantum Gravity, asymptotic safety, string/holographic approaches, causal set theory, and noncommutative geometry -- provide motivation for A--D when restricted to cosmological observables, while D' remains a separate diagnostic assumption to be physically derived. Under those hypotheses, the $\tanh$ saturation ODE $dX/da = k(1-X^2)$ of the Curvature Relaxation Model can be read as the projective normal form of capacity-limited cooperative relaxation, while leaving open which UV completion selects $k$, $\Phi_0$, and the projective quotient physically.
-
-\vfill
-{\small
-\noindent\textsuperscript{*} ORCID: \url{https://orcid.org/0009-0005-7296-1534}\par
-\noindent\textsuperscript{\textdagger} See the AI Disclosure at the end of the paper for tool-use details. All scientific content is the sole responsibility of the author. Paper~V in the CRM series. Companion papers: \cite{Geiger2026,Geiger2026b,Geiger2026c,Geiger2026d}.\par
-}
-
-\clearpage
-\twocolumngrid
-\pagenumbering{arabic}
-
-\iffalse
-
-% ===================================================================
-% TITLE PAGE
-% ===================================================================
-
 \title{The Saturation Theorem: Axiomatic Constraints on Quantum Gravity\texorpdfstring{\\}{ }from Cosmological Relaxation}
-
 \author{Lukas Geiger}
-\thanks{ORCID: \url{https://orcid.org/0009-0005-7296-1534}}
+\homepage{https://orcid.org/0009-0005-7296-1534}
 \affiliation{Independent Researcher, Bernau, Germany}
-
-\date{\today}
-
+\date[]{Paper~V in the CRM series \enspace$\cdot$\enspace December 2026}
 \begin{abstract}
-We formulate four minimal axioms -- finite geometric capacity, cooperative reinforcement, monotone cosmic control, and renormalization-group composition -- as candidate macroscopic constraints for any quantum gravity theory whose cosmological limit reproduces general relativity with a bounded relaxation mechanism. These axioms imply an Abel-coordinate description of one-dimensional saturation dynamics once the reversible one-dimensional response-channel hypothesis $D^\pm$ is added. A hyperbolic tangent profile follows once the saturation boundary is fixed by the additional projective double-boundary quotient assumption D': the ratio $R(x)=(1+x)/(1-x)$ must multiply under composition. Without that assumption, smooth boundary regularity alone leaves a family of smooth Abel collars, for example Abel coordinates of the form $\operatorname{arctanh}(x)+\varepsilon x$. The corrected \textit{Saturation Theorem} is therefore a projective-collar normal-form theorem: $S(g)=S_{\max}\tanh(\alpha\,u(g))$ is selected by scale coherence plus the projective boundary quotient, not by bare smoothness alone. Major quantum gravity programs -- Loop Quantum Gravity, asymptotic safety, string/holographic approaches, causal set theory, and noncommutative geometry -- provide motivation for A--D when restricted to cosmological observables, while D' remains a separate diagnostic assumption to be physically derived. Under those hypotheses, the $\tanh$ saturation ODE $dX/da = k(1-X^2)$ of the Curvature Relaxation Model can be read as the projective normal form of capacity-limited cooperative relaxation, while leaving open which UV completion selects $k$, $\Phi_0$, and the projective quotient physically.
+A bounded response can have a hyperbolic tangent profile for very different reasons. We ask when the composition of two physical states determines such a law in a specified scalar observable. First, the projected output and, for exact descent, admissibility must be independent of the representatives of both input values. Even in a lossless two-port example, a signed amplitude passes this test while its intensity fails. Consider a smooth commutative scalar group law on $(-1,1)$ with identity zero, inverse $-x$ and infinitesimal generator smooth on $[-1,1]$. Smooth extension to the positive square is equivalent to a simple generator zero at one. Under this condition the normal derivative along the saturation face determines whether the fixed quotient $R(x)=(1+x)/(1-x)$ multiplies globally. For the uniform absolute logarithmic errors $E_b$ in that derivative relative to $1/R$ and $D$ in quotient multiplication we prove the sharp bounds $E_b\le D\le3E_b$. The law can be exactly projective on any prescribed compact interior square while $D$ is arbitrarily large. A hyperbolic tangent in the scale factor further requires homogeneous increments in that clock. We derive a necessary and sufficient transition-rate condition for a two-state example and compare the predictions of two calibrated expansion profiles. The observational and microscopic assumptions required to apply these tests to quantum gravity remain open.
 \end{abstract}
-
-\keywords{quantum gravity, saturation dynamics, axiomatic cosmology, conditional normal-form theorem, Curvature Relaxation Model, tanh normal form, renormalization group}
-
-\thanks{See the AI Disclosure at the end of the paper for tool-use details. All scientific content is the sole responsibility of the author.}
-
-\thanks{Paper~V in the CRM series. Companion papers: \cite{Geiger2026,Geiger2026b,Geiger2026c,Geiger2026d}.}
-
-\begin{titlepage}
+\keywords{cosmology, quantum gravity, saturation, functional equations}
 \maketitle
-\end{titlepage}
 
-\fi
+\section{What does a saturation curve determine?}\label{sec:intro}
 
+A dimensionless velocity in one spatial dimension, the mean of a two-state spin and the relative density contrast between vacuum and dust can all be expressed as hyperbolic tangents. Their arguments have different meanings. The composition of two boosts, the update of probabilities and the evolution of two densities are distinct physical operations. Which part of the resemblance survives a change of observable or of time variable?
 
-% ===================================================================
-% 1. INTRODUCTION
-% ===================================================================
-\section{Introduction}
-\label{sec:intro}
-
-\subsection{The problem}
-
-The unification of quantum mechanics and general relativity remains the central open problem of theoretical physics. After decades of effort, several major programs have produced deep structural insights without converging on a single theory:
-
-\begin{itemize}
-\item \textbf{Effective field theory (EFT) of gravity} computes reliable quantum corrections at low energies but provides no UV completion \cite{Donoghue1994}.
-\item \textbf{Asymptotic safety} seeks a UV fixed point of the gravitational renormalization group (RG) flow, constraining the theory without new degrees of freedom \cite{Weinberg1979,Reuter1998,Percacci2017}.
-\item \textbf{String theory} provides a perturbatively UV-finite framework that includes gravity, but faces the landscape/selection problem \cite{Polchinski1998}.
-\item \textbf{Loop Quantum Gravity (LQG)} achieves background independence with discrete geometry operators, but struggles with dynamics and the classical limit \cite{Rovelli2004,Thiemann2007}.
-\item \textbf{Holography/AdS-CFT} offers a nonperturbative definition of quantum gravity in anti-de~Sitter space, with unclear extension to realistic cosmology \cite{Maldacena1999}.
-\item \textbf{Causal set theory} posits discrete causal structure as fundamental, with the continuum as emergent \cite{Sorkin2003,Surya2019}.
-\item \textbf{Noncommutative geometry} reformulates geometry as spectral data, thereby linking operators and spacetime \cite{Connes1994}.
-\end{itemize}
-
-Orthogonal to these UV-completion programs, the \textit{Swampland conjectures} \cite{Obied2018} constrain which low-energy theories can be consistently embedded in quantum gravity, while the \textit{EFT of Dark Energy} \cite{Gubitosi2013} parametrizes deviations from $\Lambda$CDM at the perturbative level. Neither framework, however, determines the \textit{functional form} of the cosmological saturation profile.
-
-Several UV-completion programs contain motifs that can be compared with bounded cosmological response: finite scales, monotone branches, coarse-graining, or ordered phases. Calling all of these motifs ``saturation'' or ``cooperation'' is initially a source-to-target analogy, not a shared microscopic mechanism. This paper asks which explicit invariants are sufficient for a conditional normal-form statement.
-
-\subsection{The CRM as empirical anchor}
-
-The Curvature Relaxation Model (CRM) \cite{Geiger2026,Geiger2026b,Geiger2026c,Geiger2026d} provides a concrete, empirically tested cosmological framework in which saturation dynamics plays the central role. The model replaces the cosmological constant $\Lambda$ and particulate dark matter with geometric curvature return, achieving $\Delta\chi^2 = -5.5$ vs.\ $\Lambda$CDM on joint SN+CMB+BAO data with 6 parameters and zero Early Dark Energy \cite{Geiger2026b}. The entire framework derives from a single dynamical equation, here written in the additive normal-form coordinate $u$:
+In the Curvature Relaxation Model (CRM), a bounded term in the expansion history motivates the question~\cite{Series}. The ansatz is particularly restrictive when the argument is affine in the cosmological scale factor $a$. For a signed response $x$ and $k>0$ this gives
 \begin{equation}
-\frac{dX}{du} = \alpha(1 - X^2)\,,
-\label{eq:saturation_ode}
+ x(a)=\tanh[k(a-a_c)],\qquad \frac{\dd x}{\dd a}=k(1-x^2).
+ \label{eq:saturation_ode}
 \end{equation}
-where $X = \Omega_\Phi/\Phi_0$ is the normalized curvature return potential. The phenomenological CRM uses the scale factor $a$ as parameter, with solution $X(a) = \tanh(k(a - a_{\mathrm{trans}}))$, providing late-time acceleration (``dark energy'') in its saturated phase and gravitational scaffolding (``dark matter'') in its unsaturated phase \cite{Geiger2026b}. \emph{Coordinate caveat (added in this revision):} if a general parameter $a$ is used instead of the additive normal-form coordinate $u$, then $dX/da = \alpha\,u'(a)(1-X^2)$; the constant-coefficient CRM equation in $a$ therefore requires the \emph{additional} affine-channel assumption $u(a) = \lambda(a - a_{\mathrm{trans}})$. The theorem of this paper establishes the projective normal form in $u$; it does not establish that affine identification for any particular UV completion (see Sec.~\ref{sec:discussion}).
+The derivative is largest at the zero, if that point lies in the interval. A bounded late-time density, a microscopic capacity limit and the existence of this differential equation are separate hypotheses.
 
-Paper~III \cite{Geiger2026c} historically proposed this ODE through a direct trace-coupled effective Lagrangian. The July~2026 truth audit found that route insufficient as a physical derivation and retained it only as a documented failure audit. The active Route~3 reconstruction instead separates a shift-symmetric dust candidate, a vector--scalar MOND sector, and the saturation scalar; it has not derived the saturation ODE or D' from one common Lagrangian. The theorem below is therefore logically independent of that historical derivation claim.
+We keep the conditional question raised by the previous version~\cite{Previous}. If an effective theory of gravity admits a reversible one-dimensional response, what extra information selects Eq.~\eqref{eq:saturation_ode}? We give tests in an order that permits an early failure. A source must first supply a composition that survives projection. The resulting law must satisfy a specific identity in a fixed response variable. Finally, the physical evolution must realize homogeneous increments on a separately chosen clock. Whether a given theory of gravity admits this description is itself a physical question.
 
-The present paper recasts this observation from \textit{structural analogy} as a conditional normal-form theorem: the four physically motivated axioms, plus B' and $D^\pm$, give an Abel-coordinate saturation law, and the additional projective double-boundary quotient assumption D' selects the $\tanh$ representative.
+This revision distinguishes the smoothness of a law at like-signed boundaries from the singularity at opposite endpoints. It corrects a boundary exponent, the signed clipping example and the scope of several physical comparisons. Numerical parameter thresholds in the previous discussion cannot be inferred from this theorem. We replace them by conditional tests and one explicitly synthetic comparison.
 
-\subsection{Scope and structure}
+\section{When can one compose measured values?}\label{sec:scalar}
+Let $M$ be a set of source states. A pair $(A,B)$ in a specified domain $\ddr\subseteq M^2$ can be combined into $A\star B\in M$. Choose a scalar measurement $P$ before the test, with image $J=P(M)$. A fiber $P^{-1}(p)$ consists of all states that give the same reading $p$.
 
-The central result is the \textit{Saturation Theorem} (Theorem~\ref{thm:saturation}): Axioms~A--D, together with signed antisymmetry B' and the separate one-dimensional reversible-channel hypothesis $D^\pm$, reduce the effective cosmological response to an Abel coordinate, while the projective double-boundary quotient assumption D' uniquely selects the $\tanh$ normal form up to reparametrization. The paper is organized as follows:
+\begin{lemma}[Exact scalar reduction]\label{lem:scalar}
+There is a domain $\bar{\ddr}\subseteq J^2$ and a law $C:\bar{\ddr}\to J$ satisfying
+\begin{align}
+ (A,B)\in\ddr &\iff (P(A),P(B))\in\bar{\ddr},\\
+ P(A\star B)&=C(P(A),P(B))\quad ((A,B)\in\ddr)
+ \label{eq:descent}
+\end{align}
+if and only if the following conditions hold for each product of fibers $P^{-1}(p)\times P^{-1}(q)$.
+\begin{enumerate}
+\item All pairs in this product are admissible, or none is.
+\item In an admissible product, the projected output is constant.
+\end{enumerate}
+The domain and the law on that domain are unique.
+\end{lemma}
 
-\begin{itemize}
-\item Section~\ref{sec:axioms}: Formulation of the four axioms.
-\item Section~\ref{sec:theorem}: Statement and proof of the Saturation Theorem.
-\item Section~\ref{sec:exclusion}: Non-projective composition laws rather than profile names.
-\item Section~\ref{sec:qg}: Compatibility map with quantum-gravity motifs.
-\item Section~\ref{sec:ontology}: Ontological implications: spacetime as an ordered phase.
-\item Section~\ref{sec:observational}: Observational consequences and open questions.
-\item Section~\ref{sec:discussion}: Discussion and outlook.
-\end{itemize}
+\begin{proof}
+Substituting any two representatives proves necessity. Conversely take $\bar{\ddr}=(P\times P)(\ddr)$. Choose representatives of $p,q$ in an admissible product and project their composition. The first condition secures admissibility. The second removes the dependence on the representatives. The output lies in $J$ and every such value is fixed by Eq.~\eqref{eq:descent}.
+\end{proof}
 
+For a total operation, the second condition is the familiar congruence of the fibers. If only Eq.~\eqref{eq:descent} on admissible pairs is required, the first condition can be dropped. A constant projection on two states with only one allowed ordered pair illustrates the difference. Nothing here determines an extension beyond $J$ or guarantees a projective law.
 
-% ===================================================================
-% 2. THE FOUR AXIOMS
-% ===================================================================
-\section{The Four Axioms}
-\label{sec:axioms}
-
-We formulate the axioms in terms of an effective response function $S_T$. To keep the roles distinct, $r\geq0$ denotes a physical UV-to-IR control magnitude or scale ratio, $u$ denotes the additive signed normal-form coordinate used after passing to a one-dimensional composition channel, and $x=S/S_{\max}$ denotes the normalized response. The symbol $g$ is retained below as a generic channel variable when no distinction between $r$ and $u$ is needed.
-
-\subsection{Axiom A: Finite Geometric Capacity}
-
-\begin{axiom}[Finite Geometric Capacity]
-\label{ax:capacity}
-Per Hubble patch, there exists a finite maximum geometric order $C_{\max} < \infty$. Equivalently, the effective response function $S_T(r)$ on the selected positive physical response channel is globally bounded:
+\subsection{The choice of measured quantity}
+Consider a restricted family of two-port scatterers. The standard composition of adjacent ports includes the internal reflections~\cite[Sec.~4.2, Eq.~(30)]{Star}. We impose real amplitudes, fixed phase references, direct connection without extra propagation phase and the following symmetric orthogonal matrices with inputs and outputs ordered left, right:
 \begin{equation}
-0 \leq S_T(r) < S_{\max} < \infty \quad \forall\, r \geq 0\,.
+ S(x)=\begin{pmatrix}x&t_x\\t_x&-x\end{pmatrix},\qquad
+ t_x=\sqrt{1-x^2},\qquad -1<x<1 .
 \end{equation}
-\end{axiom}
+Take the signed reflection amplitude from the left, $P(S(x))=x$. Its limiting values $\pm1$ lie outside the open family. Place $S(x)$ to the left of $S(y)$. If $L,R_{\rm in}$ are incident amplitudes from the two ends and $u,v$ the internal right- and left-going amplitudes, then
+\[
+ u=t_x L-xv,\qquad v=yu+t_y R_{\rm in}.
+\]
+Since $1+xy>0$, substitution into the two outputs $xL+t_xv$ and $t_yu-yR_{\rm in}$ gives
+\begin{align}
+ S(x)\star S(y)&=S(\law(x,y)),\\
+ \law(x,y)&=x+\frac{(1-x^2)y}{1+xy}
+             =\frac{x+y}{1+xy},\label{eq:addition_formula}\\
+ t_{\law(x,y)}&=\frac{t_xt_y}{1+xy}.
+\end{align}
+The right reflection is $-\law(x,y)$. The signed amplitude is injective on this family. Now measure only the reflected intensity $x^2$. For $0<x<1$ the pairs $(x,x)$ and $(x,-x)$ have identical individual intensities, yet the combined intensities are $[2x/(1+x^2)]^2$ and zero. The same apparatus passes or fails the scalar test according to what is measured. The restricted construction supplies no running coupling or cosmological clock.
 
-\textit{Physical content.} This axiom imposes finite capacity for the selected scalar response channel. It is not a claim that every microscopic observable or every UV amplitude is finite in the underlying theory. Finite area quanta in LQG \cite{Rovelli2004}, the Bekenstein bound \cite{Bekenstein1981}, finite code subspaces \cite{Almheiri2015}, causal-set discreteness \cite{Sorkin2003}, and fixed-point behavior \cite{Reuter1998} are source-domain motifs only. Each requires an explicit map to the bounded response $S_T$ before it counts as structural support for Axiom~A.
+\subsection{Three source checks}
+Cui et al.~\cite[Eq.~(21)]{Cui} give a process-independent effective charge of quantum chromodynamics (QCD) with $\widehat\alpha(0)/\pi=0.97(4)$. An infrared limit and a running curve do not specify how to combine two readings of the charge. Brodsky and Lu~\cite[pp.~6--7]{CSR} give transitivity of leading commensurate scale ratios, $\lambda_{A/B}=\lambda_{A/C}\lambda_{C/B}$. The common intermediate index $C$ refers there to an intermediate renormalization scheme. Transitivity of these ratios leaves the operation on a single bounded charge unspecified. The scattering construction of Schwarze et al.~\cite{Star} supplies an operation on matrices. Equation~\eqref{eq:addition_formula} also needs our restriction and projection. These cited facts leave open the simultaneous identification of a scalar, its physical law, its two limiting values and a cosmological scale.
 
-Without finite capacity, the framework would permit unbounded geometric configurations associated with the singular behaviors that quantum-gravity programs typically aim to tame.
+\section{The assumptions and their consequences}\label{sec:axioms}
+\subsection{Which hypotheses do the work?}
 
-\textit{Connection to CRM.} The saturation amplitude $\Phi_0$ in the CRM \cite{Geiger2026} is the physical realization of $S_{\max}$. The P\"oschl-Teller potential $V(\phi) = V_0/\cosh^2(\phi/\phi_0)$ enforces $\Omega_\Phi \leq \Phi_0$ dynamically \cite{Geiger2026c}.
+We retain the labels of the CRM axioms to indicate exactly where each assumption is used. Normalize the response by a specified $S_{\max}>0$, writing $\sigma=S/S_{\max}$. The control $g$ is dimensionless, or expressed in fixed reference units. The signed response lies in $I=(-1,1)$.
 
-\subsection{Axiom B: Cooperative Reinforcement}
+\paragraph*{A. Finite capacity.}
+On the physical branch $g\ge0$, let $0\le\sigma(g)<1$. A bound on a measured response alone gives no count of microscopic states.
 
-\begin{axiom}[Cooperative Reinforcement]
-\label{ax:cooperative}
-Existing geometric order facilitates further ordering. The effective response function $S_T(g)$ is smooth ($C^\infty$) for $g \geq 0$, with a local expansion at $g = 0$:
+\paragraph*{B and B$'$. Local behavior and extension.}
+Assume smoothness and the local form
 \begin{equation}
-S_T(g) = c_1 g + c_3 g^3 + \mathcal{O}(g^5)\,, \quad c_1 > 0\,.
-\label{eq:ir_expansion}
+ \sigma(g)=c_1 g+c_3 g^3+O(g^5),\qquad c_1>0 .
+ \label{eq:ir_expansion}
 \end{equation}
-The odd-power structure reflects the catalytic nature of the response: the rate of geometric ordering is proportional to both the existing ordered fraction and the remaining capacity.
-\end{axiom}
+A smooth odd extension to the whole line is a separate hypothesis B$'$. Cooperative ordering is a possible motivation. The expansion specifies neither a microscopic interaction nor a convergent infinite series.
 
-\textit{Physical content.} Formally, $c_1>0$ preserves only the sign of the local response, while the odd-power structure is consistent with the signed extension (Axiom~B'). The word ``cooperative'' is a motivating analogy to positive feedback in an order parameter; it does not identify microscopic constituents, interactions, correlations, or a ferromagnetic Hamiltonian.
+\paragraph*{C. Monotone control.}
+Let $\sigma'(g)\ge0$ on the positive branch with limit $\sigma(+\infty)=1$. This imposes a scalar description in one control. It does not derive the number of relevant directions of a microscopic flow. Nondecrease alone permits plateaus.
 
-Within this effective model, removing the positive local response would remove the intended self-reinforcing saturation interpretation. It would not prove that classical spacetime is impossible. Spontaneous symmetry breaking is therefore used below as a heuristic source domain whose preserved and unpreserved invariants are stated explicitly.
+\paragraph*{D. Composition.}
+For a specified source operation require
+$\sigma(g_1\oplus g_2)=C(\sigma(g_1),\sigma(g_2))$.
+On the positive branch $C$ is assumed commutative and associative with identity zero and an absorbing upper face. Its smooth extension to $[0,1]^2$ is the boundary part of D. We shall also ask when that part follows from the generator. Throughout, smoothness on a closed set means smooth extendibility to a neighborhood.
 
-\textit{Connection to CRM.} The saturation coupling $k$ in the CRM ODE~\eqref{eq:saturation_ode} supplies the positive local coefficient $c_1$. The game-theoretic equilibrium of Paper~I \cite{Geiger2026} motivates the language of cooperative ordering; it is not a microscopic derivation of that mechanism.
+\paragraph*{D$^\pm$. Reversible signed channel.}
+The signed law $C:I^2\to I$ is a jointly smooth commutative group law with identity $0$, inverse $-x$ and increasing smooth translations with smooth inverses. This stronger hypothesis is additional to the positive law. It is the basis for the following reduction.
 
-A companion condition extends the domain of $S_T$ to negative arguments, enabling the group-theoretic classification of Step~2 in the proof:
-
-\begin{axiom}[Antisymmetric Extension (B')]
-\label{ax:antisymmetry}
-The response function $S_T$ admits a smooth antisymmetric extension to all $g \in \mathbb{R}$:
+\begin{theorem}[Additive coordinate]\label{thm:saturation}
+Under D$^\pm$, put
 \begin{equation}
-S_T(-g) = -S_T(g) \quad \forall\, g\,.
-\label{eq:antisymmetry}
+ b(x)=\partial_2 C(x,0),\qquad \phi(x)=\int_0^x\frac{\dd v}{b(v)} .
+ \label{eq:generator}
 \end{equation}
-\end{axiom}
-
-\textit{Physical content.} The antisymmetry has three complementary motivations:
-
-\textit{(i)~Sign covariance of the response.} The parameter $g$ is not a ``distance'' (which would be non-negative by definition) but a \textit{signed deviation} from a symmetric reference state. In the CRM, $g$ parametrizes the curvature perturbation relative to the de~Sitter background; positive $g$ corresponds to over-dense perturbations that enhance geometric ordering, and negative $g$ to under-dense regions that reduce it. Sign covariance ($S_T(-g) = -S_T(g)$) then states that the response function treats over- and under-dense regions symmetrically in magnitude -- a natural physical requirement absent any symmetry-breaking mechanism in the response itself. We emphasize that Axiom~B' is \textit{not} a claim about cosmological time-reversal symmetry (which is broken by the expansion); it is a constraint on the functional form of the response under $g \to -g$.
-
-\textit{(ii)~Precedents in physics.} Sign covariance of response functions is familiar in symmetric response channels: in electrodynamics, the polarization $P(-E) = -P(E)$ for centrosymmetric media, and in magnetism, $M(-H) = -M(H)$ for the idealized paramagnetic/ferromagnetic response. The odd extension in Axiom~B' is a modelling assumption in a locally signed response coordinate; it is not asserted that generic beta functions are odd.
-
-\textit{(iii)~Mathematical role.} Together with the odd-power structure of Axiom~B, B' extends the composition law from the half-line $[0, S_{\max})$ to a full group operation on $(-S_{\max}, S_{\max})$, which is essential for the Abel-equation classification. Without B', only a semigroup structure is available, and the Abel-representation argument of Step~2 does not apply in the same form. We note that this is an explicit assumption, not a derived consequence; its relaxation leads to alternative composition structures (e.g., $C(x,y) = x + y - xy$ on $[0,1)$), which is why it appears as a separate axiom rather than being subsumed into Axiom~B.
-
-\subsection{Axiom C: Monotone Cosmic Control}
-
-\begin{axiom}[Monotone Cosmic Control]
-\label{ax:monotone}
-The effective response function $S_T(g)$ is monotonically increasing, with saturation at infinity:
+Then $b>0$ is even with $b(0)=1$. The odd function $\phi:I\to\RR$ is a smooth increasing diffeomorphism and satisfies
 \begin{equation}
-S_T'(g) \geq 0\,, \quad \lim_{g \to \infty} S_T(g) = S_{\max}\,.
-\label{eq:monotone}
+ \phi(C(x,y))=\phi(x)+\phi(y).
+ \label{eq:abel}
 \end{equation}
-There exists exactly one relevant direction (control parameter) governing the transition from low to high geometric order.
-\end{axiom}
-
-\textit{Physical content.} This excludes oscillating, multi-fixed-point, or chaotic geometric dynamics. It guarantees:
-\begin{itemize}
-\item A unique time direction (thermodynamic arrow).
-\item No ``bouncing'' between geometric phases.
-\item Stable expansion toward a de~Sitter attractor.
-\end{itemize}
-
-In the CRM, the control parameter is the scale factor $a$; in RG language, it corresponds to the single relevant direction flowing from the UV fixed point to the IR \cite{Percacci2017}. Axiom~C is violated by cyclic cosmologies and by models with multiple stable vacua -- both of which lack a unique thermodynamic arrow. We note that Axiom~C is a restriction to the \textit{cosmological sector} with a single dominant transition: it does not address the string landscape (where tunneling between metastable vacua produces non-monotone trajectories) or stochastic inflation (where local fluctuations break monotonicity). These scenarios involve multiple effective control parameters or stochastic dynamics, placing them outside the scope of the single-field, deterministic axiom system. The theorem should be read as follows: A--D, with B' and the interior group form $D^\pm$, give an Abel/collar class for a single deterministic saturation channel; adding D' selects the projective $\tanh$ representative.
-
-\textit{Connection to CRM.} The monotonicity of $\Omega_\Phi(a)$ is a direct consequence of the ODE~\eqref{eq:saturation_ode}: since $1 - X^2 > 0$ for $|X| < 1$, the solution is strictly increasing.
-
-\begin{remark}[Axiom interdependence]
-Lemma~\ref{lem:global_monotonicity} and Corollary~\ref{cor:monotonicity} isolate the exact dependency: the monotonicity and endpoint-saturation clauses of Axiom~C follow only after the reversible response law $D^\pm$ is combined with a genuine global one-parameter control-group homomorphism. The response-side group law alone does not supply that global control map. We therefore retain Axiom~C explicitly in the main theorem for physical transparency and for models in which only a local chart, semigroup, stochastic channel, or multi-field control is known.
-\end{remark}
-
-\subsection{Axiom D: Renormalization-Group Composition}
-
-\begin{axiom}[Renormalization-Group Composition]
-\label{ax:composition}
-There exists a scale composition $g \mapsto g_1 \oplus g_2$ (``two RG steps in succession'') such that the response function is compositionally coherent:
-\begin{equation}
-S_T(g_1 \oplus g_2) = \mathcal{C}\!\left(S_T(g_1),\, S_T(g_2)\right)\,,
-\label{eq:composition}
-\end{equation}
-where $\mathcal{C}$ is a smooth, commutative, associative composition with neutral element $0$ and absorbing boundary $S_{\max}$:
-\begin{equation}
-\mathcal{C}(S, 0) = S\,, \quad \mathcal{C}(S, S_{\max}) = S_{\max}\,.
-\label{eq:composition_boundary}
-\end{equation}
-Furthermore, $\mathcal{C}$ extends smoothly (i.e., $C^\infty$) to the closed square $[0, S_{\max}]^2$.
-\end{axiom}
-
-\begin{axiom}[One-Dimensional Reversible Channel ($D^\pm$)]
-\label{ax:reversible_channel}
-After normalization by $S_{\max}$ and extension by B', the induced operation on the signed response interval $C:(-1,1)^2\to(-1,1)$ is cancellative and strictly monotone in each argument, and each translation $y\mapsto C(x,y)$ is a smooth diffeomorphism with inverse $y\mapsto C(-x,y)$. All Abel-coordinate conclusions below use this additional one-dimensional deterministic-channel hypothesis; it is not a consequence of the bare positive-face semigroup law alone.
-\end{axiom}
-
-\textit{Notation for channel variables.} Let $r\geq0$ denote the physical UV-to-IR control magnitude or scale ratio, $u$ the additive signed normal-form coordinate with $u(g_1\oplus g_2)=u(g_1)+u(g_2)$, and $x=S/S_{\max}$ the normalized response. Statements about constant coefficients are statements in $u$, not automatically in an externally chosen physical parameter. The positive physical branch is recovered by restricting the signed local channel to the physically realized side.
-
-\begin{remark}[Boundary-collar guardrail]
-The smooth-extension clause in Axiom~D is not, by itself, used below as a uniqueness claim for $\mathrm{arctanh}$. The Abel coordinate
-\[
-  \phi_\varepsilon(x)=\operatorname{arctanh}(x)+\varepsilon x
-\]
-induces a smooth associative composition on the open interval and gives a smooth positive boundary collar via
-\[
-  q_\varepsilon(x)=e^{-2\phi_\varepsilon(x)}
-  =\frac{1-x}{1+x}e^{-2\varepsilon x}.
-\]
-Thus bare smoothness of the positive saturation face places the response in an Abel-coordinate collar framework; it does not select a unique projective coordinate. Proposition~\ref{prop:smooth_collar_classification} below classifies the smooth strict members of that framework by a boundary-defining function $q_h$. Boundary smoothness is used as an admissibility condition for the response channel. It is not derived from a UV model in this paper. The $\tanh$ normal form becomes a theorem only after the projective double-boundary quotient D' is fixed explicitly.
-\end{remark}
-
-\begin{axiom}[Projective Double-Boundary Quotient Assumption (D')]
-\label{ax:projective_quotient}
-For the normalized response $x=S/S_{\max}\in(-1,1)$, the projective boundary quotient
-\[
-  R(x):=\frac{1+x}{1-x}
-\]
-is multiplicative under composition:
-\begin{equation}
-  R(C(x,y))=R(x)R(y).
-  \label{eq:projective_quotient}
-\end{equation}
-Equivalently, the signed coordinate $h(x):=\frac12\log R(x)=\operatorname{arctanh}(x)$, rather than the ratio itself, is additive under the one-dimensional response composition.
-\end{axiom}
-
-\textit{Physical status of D'.} D' is the projective double-boundary quotient assumption. Once the quotient $R=(1+x)/(1-x)$ is fixed prior to the choice of an Abel coordinate, the velocity-addition law follows algebraically. Thus D' is not derived by the A--D hypotheses; it is the additional projective input whose physical derivation is left open. It stipulates that the physically composed quantity is the marked boundary-capacity odds, whose logarithm is analogous to a log-odds or rapidity coordinate. For any candidate UV program, the diagnostic defect is
-\[
-  \Delta_{D'}(x,y):=\log R(C(x,y))-\log R(x)-\log R(y),
-\]
-which must vanish for the exact projective $\tanh$ representative. Establishing $\Delta_{D'}=0$ from a microscopic theory remains an open physical task.
-
-\begin{remark}[Marked-projective naturality audit]
-Let $b_-=-1$, $e=0$, and $b_+=1$ denote the two response boundaries and the neutral response. Then
-\[
-  R(x)=
-  \frac{(x-b_-)/(b_+-x)}{(e-b_-)/(b_+-e)}
-  =\frac{1+x}{1-x}
-\]
-is a normalized four-point cross-ratio, and $h(x)=\frac12\log R(x)$ is the signed Hilbert coordinate from $e$ on the interval \cite{PapadopoulosTroyanov2008,RainioVuorinen2023}. This quantity is invariant when a projective change of chart acts on both boundaries, the neutral point, and the response. In a chart that keeps only the two boundaries fixed, an orientation-preserving projective automorphism has $R(Tx)=kR(x)$; fixing $T(e)=e$ forces $k=1$, while reversing the boundary orientation sends $R$ to $R^{-1}$. Thus $R$ is mathematically canonical only for an oriented, marked projective response interval, not for an unmarked smooth interval.
-
-That restriction is physical content rather than a consequence of A--D or $D^\pm$. Indeed, the non-projective collar above has the exact multiplicative Abel balance
-\[
-  Q_\varepsilon(x):=e^{2\phi_\varepsilon(x)}
-  =R(x)e^{2\varepsilon x}
-\]
-under its induced composition $C_\varepsilon$, although the fixed cross-ratio $R$ generally has $\Delta_{D'}\neq0$. Hence the existence of \emph{some} multiplicative balance is generic and does not select D'. A physical selection of $R$ requires an independently defined observable with two finite distinguishable boundary responses, a neutral identity response, and an exact composition law whose signed Hilbert increments add. No such source-derived identification is established here; D' remains a conditional projective gauge fixing and an empirical defect gate, not a derived physical balance law.
-\end{remark}
-
-\begin{remark}[External IR-finite transport gate]
-An exact physical near-candidate sharpens this boundary without closing it. For the $\nu=1/3$ fractional-quantum-Hall point contact, Fendley, Ludwig, and Saleur compute the nonperturbative conductance $G(T/T_B)$ and its finite endpoint responses $G/G_0\to0,1$, where $G_0=e^2/(3h)$ \cite{FendleyLudwigSaleur1995}. With the source-fixed scale $t=\log(T/T_B)$ and the endpoint normalization $x=2G/G_0-1$, the quoted laws $G/G_0\sim A e^{4t}$ and $1-G/G_0\sim B e^{-4t/3}$ give
-\[
- \frac{dx/dt}{1-x^2}\longrightarrow 2
- \quad\hbox{and}\quad
- \frac{2}{3},
-\]
-respectively. The coefficient-independent mismatch is a source-asymptotic D' failure. Moreover, the exact object is a momentum-dependent $2\times2$ kink/antikink boundary S matrix, whereas $G$ is a thermodynamic-Bethe-ansatz weighted integral of a transmission probability \cite{GhoshalZamolodchikov1994,FendleyLudwigSaleur1995}. Exact star-product composition of full unitary scattering matrices \cite{KostrykinSchrader2001} therefore does not supply a binary scalar law $C(G_1,G_2)$: phase and channel information discarded by $G$ can change the composed transmission. This audit supplies neither the missing physical D' law nor a cosmological or four-dimensional UV transfer.
-\end{remark}
-
-\begin{remark}[Massless RG-flow amplitude near-hit]
-The exact massless scattering description of the tricritical-Ising-to-Ising flow provides a sharper algebraic near-hit \cite{FendleySaleurZamolodchikov1993}. For the mixed right--left channel,
-\[
- \begin{aligned}
- S_{RL}(\theta)&=-\tanh(\theta/2-i\pi/4),\\
-                &=\frac{1+i e^\theta}{1-i e^\theta},\\
- \theta&=\log(s/M^2),
- \end{aligned}
-\]
-with finite limits $S_{RL}\to+1$ and $-1$. Marking $S_{RL}(0)=i$ gives the exact identity $i(1-S_{RL})/(1+S_{RL})=e^\theta$. However, the mark and the resulting law $S(\theta_1)\mathbin{C}_{\rm ind}S(\theta_2)=S(\theta_1+\theta_2)$ are audit-induced. The source-defined factorization is instead the Yang--Baxter product of pairwise scattering operators in a multiparticle state; it does not define a binary RG-response composition or identify $i$ as its physical identity. Moreover, $S_{RL}$ lies on the complex unit circle, not on the declared real Paper-V response interval, and the source's coupling-to-mass map and TBA crossover do not identify a running scalar coupling with this amplitude. Thus the exact marked quotient does not close physical D' and carries no four-dimensional or cosmological transfer.
-\end{remark}
-
-\begin{remark}[Integrable defect-fusion control]
-Integrable line-defect fusion supplies a source-defined physical composition control rather than an audit-induced law \cite{HeJiangLiu2026,DelfinoMussardoSimonetti1994b}. For the parity-invariant non-topological Ising defect, fusion is the short-distance limit $ma\to0$ of two defects, and the exact multiple-scattering amplitudes close on the same family with
-\[
- g_{I,f}=\frac{g_{I,1}+g_{I,2}}{1+g_{I,1}g_{I,2}/4}.
-\]
-Thus $x=g_I/2$ obeys $x_f=(x_1+x_2)/(1+x_1x_2)$ and exactly
-\[
- \frac{1+x_f}{1-x_f}=\frac{1+x_1}{1-x_1}\frac{1+x_2}{1-x_2}.
-\]
-This is a genuine positive D' semigroup control. It is not yet the physical Paper-V derivation: the source audits the no-bound-state branch $0\leq g_I\leq2$, so the transparent neutral element $g_I=0$ is an endpoint rather than an interior mark of a full signed reversible response interval. Moreover, $x$ is a static defect-coupling label. The reflection probability and defect $g$-function are physical scalar quantities, but the source does not identify either with $x$ or transfer the same quotient law to them. Finally, $ma$ is a separation and $mR$ a finite-size TBA scale; no beta function $g_I(\mu)$ or homomorphism from additive RG time to fusion is supplied. The source explicitly leaves open when fusion can be interpreted as an RG flow. Hence the exact defect-fusion law sharpens, but does not close, physical D' and carries no four-dimensional or cosmological transfer.
-\end{remark}
-
-\textit{Physical content of D.} Axiom~D requires the response to be self-consistent under successive scale transformations. This mirrors the semigroup property of renormalization-group maps \cite{WilsonKogut1974}; it is a structural RG transfer only when the response projection obeys the homomorphism~\eqref{eq:rg_response_homomorphism}.
-
-The composition law~\eqref{eq:composition} encodes the requirement that the theory be \textit{scale-coherent} in the following precise sense: the response function $S_T$ is a homomorphism from the additive structure of the control parameter to the composition algebra of responses; i.e., no preferred scale exists at which this homomorphism property breaks down or changes character. The absorbing boundary condition $\mathcal{C}(S, S_{\max}) = S_{\max}$ reflects the fact that fully saturated geometry cannot be further ordered -- it is a fixed point.
-
-The $C^\infty$-extension requirement has a direct physical interpretation: it demands that the composition law remains well-behaved \textit{even near saturation}. In physical terms, this means that the approach to the geometric capacity limit is smooth and does not introduce new divergences or critical exponents. Three physical arguments support this requirement:
-
-\textit{(a)~No new phase transition at saturation.} A composition that develops singular derivatives at the boundary would signal a phase transition \textit{within} the saturation process itself -- i.e., the saturation mechanism would break down precisely where it is needed most. The smoothness condition excludes such pathological behavior. This is distinct from phase transitions at the \textit{onset} of saturation (which are permitted and correspond to the CRM's transition epoch $a_{\mathrm{trans}}$); the boundary regularity concerns the \textit{fully saturated} regime.
-
-\textit{(b)~Distinction from critical phenomena.} While critical exponents and divergent susceptibilities characterize phase transitions at finite temperature, the theorem's saturation boundary $S \to S_{\max}$ is an \textit{asymptotic} response regime ($g \to \infty$), not a critical point. The ferromagnetic source domain suggests comparison with $T\to0$ rather than $T\to T_c$, but it supplies no binary composition law for magnetizations. Accordingly, boundary smoothness remains an explicit response-channel assumption, not a consequence of ferromagnetic thermodynamics.
-
-\textit{(c)~Response regularity is a model postulate.} Generic quantum-field-theory correlators have short-distance singularities, so vacuum language does not derive $C^\infty$ boundary composition. Interpreting full saturation as a maximally ordered state is heuristic; the required smoothness remains an explicit hypothesis of the selected effective response channel.
-
-\textit{Connection to CRM.} For the phenomenologically chosen $\tanh$ response, the addition identity $\tanh(u_1 + u_2) = (\tanh u_1 + \tanh u_2)/(1 + \tanh u_1 \tanh u_2)$ algebraically defines the required law $\mathcal{C}(x,y) = (x + y)/(1 + xy/S_{\max}^2)$. This internal normal-form identity is not a thermodynamic or microscopic derivation of the physical composition variable.
-
-
-% ===================================================================
-% 3. THE SATURATION THEOREM
-% ===================================================================
-\section{The Saturation Theorem}
-\label{sec:theorem}
-
-\subsection{Statement}
-
-\begin{theorem}[Saturation Theorem, projective-collar form]
-\label{thm:saturation}
-Let $T$ be a theory whose effective response function $S_T(g)$ satisfies Axioms~A--D, the antisymmetry condition~B', and the separate one-dimensional reversible-channel hypothesis $D^\pm$ of Axiom~\ref{ax:reversible_channel}. Then the normalized response $\sigma(g)=S_T(g)/S_{\max}$ admits an odd Abel coordinate $\phi:(-1,1)\to\mathbb{R}$ such that
-\[
-  \phi(C(x,y))=\phi(x)+\phi(y).
-\]
-If, in addition, the projective double-boundary quotient assumption D' holds, then there exist constants $\alpha > 0$, $S_{\max} > 0$, and a strictly monotone additive normal-form coordinate $u = u(g)$ with $u(0) = 0$, such that
-\begin{equation}
-S_T(g) = S_{\max}\,\tanh\!\left(\alpha\,u(g)\right)\,.
-\label{eq:saturation_form}
-\end{equation}
-The composition law is then determined as the relativistic velocity addition $\mathcal{C}(x,y) = (x+y)/(1+xy)$, up to rescaling by $S_{\max}$. Without D', these hypotheses determine the Abel/collar structure but do not exclude all smooth non-projective collars.
+Every continuous strictly increasing additive coordinate is a positive multiple of $\phi$.
 \end{theorem}
 
-Table~\ref{tab:proof_status_ledger} separates the logical layers of the corrected result. This prevents the compatibility discussion in Section~\ref{sec:qg} and the empirical remarks in Section~\ref{sec:observational} from being read as proof of the projective quotient.
+\begin{proof}
+The translation derivatives are positive by smooth invertibility and orientation. The identity gives $b(0)=1$. Differentiate $C(C(x,y),z)=C(x,C(y,z))$ in $z$ at zero:
+\[
+ b(C(x,y))=\partial_2 C(x,y)\,b(y).
+\]
+Integration in $y$ proves Eq.~\eqref{eq:abel}. The image is an open additive subgroup of $\RR$ and hence all of $\RR$. The inverse $-x$ gives oddness of $\phi$ and evenness of $b$. With $F=\phi^{-1}$, every other such coordinate composed with $F$ solves the continuous additive Cauchy equation. Its values on the rationals fix a linear function on the line. The scale in Eq.~\eqref{eq:generator} gives $\phi'(0)=1$.
+\end{proof}
+
+This is the differentiable group case of the ordered-interval representation associated with Aczél~\cite{Aczel,Glueck}. The elementary proof makes the normalization explicit. If $\oplus$ is ordinary addition and $\sigma$ is a continuous homomorphism, $\phi\circ\sigma$ is linear. With B its slope is $c_1$, so $\sigma(g)=F(c_1g)$ is strictly increasing. This explains which extra hypothesis removes the possible plateaus.
+
+\subsection{What selects the hyperbolic tangent?}
+\begin{lemma}[The projective assumption $\Dpr$]\label{lem:projective_arctanh}
+Fix the two endpoints and the observed coordinate. Put
+\[
+ R(x)=\frac{1+x}{1-x},\qquad \theta(x)=\tfrac12\ln R(x)=\art x .
+\]
+For any $C:I^2\to I$ the global condition
+\begin{equation}
+ R(C(x,y))=R(x)R(y)\qquad(x,y\in I)
+ \label{eq:projective_quotient}
+\end{equation}
+is equivalent to $C=\law$ of Eq.~\eqref{eq:addition_formula}. In the setting of Theorem~\ref{thm:saturation} it is also equivalent to $b(x)=1-x^2$.
+\end{lemma}
+
+\begin{proof}
+$R$ maps $I$ bijectively to $(0,\infty)$. Substitution in $R^{-1}(z)=(z-1)/(z+1)$ gives the law directly and the converse by substitution. Differentiating gives the stated $b$. Conversely, integrating its reciprocal gives $\phi=\theta$.
+\end{proof}
+
+The algebraic implication from $\Dpr$ alone is short because that assumption already specifies a multiplicative coordinate. The additive quantity is its logarithm. On a diameter with the Poincaré line element $2|\dd x|/(1-x^2)$, the signed length from zero is $2\theta(x)$. The distance is $2|\theta(x)|$. For $x=1/2$ and $y=-1/2$ the two signed lengths cancel, whereas the distances sum to $2\ln 3$. This metric on the response interval gives no geometry of spacetime.
+
+\begin{corollary}[Saturation on a fixed clock]\label{cor:monotonicity}
+Assume $\Dpr$ and fix an additive clock $u\in\RR$ independently. A continuous curve $x:\RR\to I$ has increments $x(u+h)=\law(x(u),\eta(h))$ for all $u,h$ with $\eta$ independent of $u$ if and only if
+\begin{equation}
+ x(u)=\tanh(cu+d),\qquad \eta(h)=\tanh(ch).
+ \label{eq:saturation_form}
+\end{equation}
+Here $c,d\in\RR$ and $c>0$ for increasing, nonconstant response.
+\end{corollary}
+\begin{proof}
+Apply $\theta$ to the increment law. Subtracting $\theta(x(0))$ gives a continuous additive function, so the argument is affine. Substitution proves the converse.
+\end{proof}
+
+Allowing $\eta$ to depend on $u$ would fit every curve by $\eta(u,h)=\law(x(u+h),-x(u))$. For a $C^1$ curve on any nondegenerate open interval there is a direct local test,
+\begin{equation}
+ G_u=\frac{\dd x/\dd u}{1-x^2}=c
+ \quad\Longleftrightarrow\quad \theta(x(u))=cu+d.
+ \label{eq:dprime_generator}
+\end{equation}
+This follows by differentiation and integration. Applying it after defining the clock to equal the observed rapidity makes the test vacuous.
+
+\section{Smoothness at saturation}\label{sec:corner}
+The previous section used no boundary smoothness. We now determine the additional restriction imposed by the positive square in D. Unless stated otherwise, we use the normalization of Theorem~\ref{thm:saturation}.
+
+\begin{theorem}[Criterion at the corner]\label{thm:corner}
+Suppose $b$ extends smoothly to $[-1,1]$. Then $b(\pm1)=0$ and $\lambda=-b'(1)\ge0$. The operation $C$ extends smoothly to $[0,1]^2$ if and only if $\lambda>0$. For $\lambda=0$ the continuous extension is not even differentiable at $(1,1)$ relative to that square.
+\end{theorem}
+
+\begin{proof}
+Completeness of the additive coordinate forces the zeros, since a positive limiting $b$ would make the integral in Eq.~\eqref{eq:generator} finite. The sign of $\lambda$ follows from interior positivity. On the nonnegative square $C(x,y)\ge\max(x,y)$, so either upper face has continuous value one.
+
+For $\lambda>0$ write $b(x)=(1-x)d_+(x)$ near one, with $d_+(1)=\lambda$. Define
+\begin{align}
+ h_+(x)&=\phi(x)+\lambda^{-1}\ln(1-x),\\
+ Q(x)&=\exp[-\lambda\phi(x)]=(1-x)\exp[-\lambda h_+(x)].
+ \label{eq:qface}
+\end{align}
+The singular terms in $h_+'$ cancel, since
+$h_+'=(1/d_+-1/\lambda)/(1-x)$
+has a smooth extension. Hence $h_+$ is smooth there and $Q$ has a simple zero. The identity
+\begin{equation}
+ C(x,y)=Q^{-1}\bigl(Q(x)Q(y)\bigr)
+ \label{eq:product}
+\end{equation}
+now extends smoothly across both upper faces by the inverse function theorem, including their common corner.
+
+For necessity take $\lambda=0$. Taylor's theorem gives $0<b(1-r)\le K r^2$ for small $r>0$ and some $K>0$. Let $r(t)=1-F(t)$. Since $F'=b(F)$, at large $t$
+\[
+ \frac{\dd}{\dd t}\frac{1}{r(t)}
+       =\frac{b(1-r(t))}{r(t)^2}\le K,
+ \qquad r(t)\ge\frac{1}{A+Kt}
+\]
+for a constant $A$. Differentiability at the corner would force both partial derivatives to vanish because the faces are constant. On the diagonal this gives $1-C(1-r,1-r)=o(r)$. Setting $r=r(t)$ yields $r(2t)/r(t)\to0$. For large $t_0$ it follows that $r(2^n t_0)\le 4^{-n}r(t_0)$ for every positive integer $n$. This contradicts the preceding lower bound. The proof covers zeros of infinite order.
+\end{proof}
+
+If one starts with smoothness of $C$ on $[0,1]^2$, differentiating at the lower face and using evenness already supplies the endpoint regularity of $b$. On the negative square the corresponding statement follows from $C(-x,-y)=-C(x,y)$.
+
+\paragraph*{Opposite corners.}
+For each fixed $w\in\RR$, the inputs $F(t),\allowbreak F(w-t)$ approach $(1,-1)$ as $t\to\infty$ while the output is $F(w)$. Every interior value is therefore a limiting value. Taking $w=t/2$ or $w=-t/2$ also gives the two endpoints. The other mixed corner behaves symmetrically. Even $\law$ admits no continuous extension there. This is why the positive-square assumption cannot be applied to the full signed square.
+
+Table~\ref{tab:boundary_faces} collects the cases for a simple zero. For $r,s>0$ tending to zero, write $A=\exp[-\lambda h_+(1)]>0$. Then $Q(1-r)=Ar+O(r^2)$. Inverting the product in Eq.~\eqref{eq:product} gives
+\begin{equation}
+ 1-C(1-r,1-s)=Ars+O(rs(r+s)).
+ \label{eq:product_order}
+\end{equation}
+The remainder allows arbitrary relative rates of approach. For one argument near one and the other in the interior, the same inverse applies locally because the second factor is smooth and finite there.
 
 \begin{table*}[t]
-\caption{Proof-status ledger for the corrected Saturation Theorem.}
-\label{tab:proof_status_ledger}
-\small
-\begin{ruledtabular}
-\begin{tabular}{@{}llll@{}}
-\parbox[t]{0.14\textwidth}{\textbf{Layer}} & \parbox[t]{0.24\textwidth}{\textbf{Input}} & \parbox[t]{0.22\textwidth}{\textbf{Output}} & \parbox[t]{0.27\textwidth}{\textbf{Status / non-claim}} \\
-\parbox[t]{0.14\textwidth}{A--D, B', $D^\pm$} & \parbox[t]{0.24\textwidth}{Bounded, cooperative, signed one-dimensional interior composition} & \parbox[t]{0.22\textwidth}{Odd Abel coordinate and the smooth strict $q_h$ collar family} & \parbox[t]{0.27\textwidth}{Classified within the declared single-channel subclass; not yet a unique $\tanh$ profile.} \\[0.6em]
-\parbox[t]{0.14\textwidth}{D'} & \parbox[t]{0.24\textwidth}{Projective double-boundary quotient $R(C)=R(x)R(y)$} & \parbox[t]{0.22\textwidth}{Canonical $\tanh$ representative and velocity-addition law} & \parbox[t]{0.27\textwidth}{Additional projective assumption; treated as diagnostic, not derived here from a UV program.} \\[0.6em]
-\parbox[t]{0.14\textwidth}{QG program map} & \parbox[t]{0.24\textwidth}{LQG, asymptotic safety, holography, causal sets, CDT and NCG} & \parbox[t]{0.22\textwidth}{Compatibility pattern for A--D, $D^\pm$ and D'} & \parbox[t]{0.27\textwidth}{Motivation and filter; not a verification that any program satisfies all inputs.} \\[0.6em]
-\parbox[t]{0.14\textwidth}{CRM data anchor} & \parbox[t]{0.24\textwidth}{Existing CRM fit and monotone transition evidence} & \parbox[t]{0.22\textwidth}{Empirical motivation for using saturation dynamics} & \parbox[t]{0.27\textwidth}{Not an independent test of this theorem, because the CRM already used a $\tanh$ profile.} \\[0.6em]
-\parbox[t]{0.14\textwidth}{Perturbed extensions} & \parbox[t]{0.24\textwidth}{Multi-field, stochastic, EFT or UV--IR matching defects} & \parbox[t]{0.22\textwidth}{Future residual/gap test $r_X/g_X \ll 1$} & \parbox[t]{0.27\textwidth}{Recommended stability extension; not part of the present proof.} \\
+\caption{Boundary behavior on the signed square for a smooth generator with $\lambda>0$ and group inverse $-x$. The rows cover both orders of the inputs. Here $\eta\in\{-1,1\}$.}
+\label{tab:boundary_faces}
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}p{0.194\textwidth}p{0.284\textwidth}p{0.456\textwidth}@{}}
+\toprule
+Inputs & Value or limit set & Regularity and reason \\
+\midrule
+$x,y\in I$ & $F(\phi(x)+\phi(y))$ & Smooth by the group hypotheses.\\[2pt]
+$\eta,y$ with $y\in I$ & $\eta$ & Smooth in both variables by local inversion at the face.\\[2pt]
+$\eta,\eta$ & $\eta$ & Smooth at the corner by Eq.~\eqref{eq:product} and reflection. The leading deficit is proportional to the product of the two input deficits.\\[2pt]
+$\eta,-\eta$ & Entire interval $[-1,1]$ & No continuous extension. The sum of the two additive coordinates can approach any finite value or either infinity.\\
+\bottomrule
 \end{tabular}
-\end{ruledtabular}
 \end{table*}
 
-\subsection{Key Lemmas}
+\subsection{Changing the observable}
+For $\lambda>0$ the relabelling $h(x)=\tanh(\lambda\phi(x)/2)$ conjugates $C$ to $\law$. Near one it is $(1-Q)/(1+Q)$, so it extends with a nonzero derivative. Oddness gives the other endpoint. This is a smooth change of label on the closed interval. It need not preserve a measured amplitude.
 
-The uniqueness of $\mathrm{arctanh}$ rests on a projective quotient, not on smoothness alone.
+More generally, omit the requirement that the group inverse be $-x$ but retain smooth increasing translations, a smooth additive coordinate as above, and simple endpoint zeros of $b$ with rates $\lambda_+=-b'(1)>0$ and $\lambda_-=b'(-1)>0$. An increasing smooth conjugacy with smooth inverse up to both endpoints exists exactly when $\lambda_+=\lambda_-$. Indeed $\art h(F(t))$ must be additive, so $h=\tanh(c\phi)$ with $c>0$. Equation~\eqref{eq:qface} and its lower-end analogue give
+\begin{align}
+ 1-h(1-r)&\sim A_+ r^{2c/\lambda_+},\\
+ 1+h(-1+r)&\sim A_- r^{2c/\lambda_-},\qquad A_\pm>0 .
+\end{align}
+Finite positive endpoint derivatives force both exponents to be one. Conversely the common rate fixes $c=\lambda_+/2$, and the simple zeros of $\exp(\mp\lambda_\pm\phi)$ at the respective endpoints give smooth invertibility there. The distinction between this conjugacy and equality in a fixed coordinate is central to a test of $\Dpr$.
 
-\begin{lemma}[Projective quotient selects $\mathrm{arctanh}$]\label{lem:projective_arctanh}
-Let $C$ be a continuous, strictly monotone, commutative and associative group law on $(-1,1)$ with neutral element $0$. Suppose $C$ has an Abel coordinate $\phi$,
-\[
-  \phi(C(x,y))=\phi(x)+\phi(y),
-\]
-and satisfies the projective quotient law~\eqref{eq:projective_quotient}. Then there exists $c>0$ such that
-\[
-  \phi(x)=c\,\operatorname{arctanh}(x),
-  \qquad
-  C(x,y)=\frac{x+y}{1+xy}.
-\]
-\end{lemma}
+\section{A boundary test with sharp error bounds}\label{sec:defect}
+Return to the signed group of Theorem~\ref{thm:saturation}. Assume throughout this section that $b$ extends smoothly and $\lambda>0$. For fixed $y\in I$, extend $C(1,y)=1$ by continuity, including negative $y$. Define
+\begin{align}
+ m_b(y)&=\partial_1 C(1,y)
+   =\lim_{x\uparrow1}\frac{1-C(x,y)}{1-x}, \label{eq:mult}\\
+ B(y)&=\ln[m_b(y)R(y)],\qquad E_b=\sup_{y\in I}|B(y)|,\\
+ \Delta(x,y)&=\ln R(C(x,y))-\ln R(x)-\ln R(y),\\
+ D&=\sup_{(x,y)\in I^2}|\Delta(x,y)|.
+ \label{eq:defect}
+\end{align}
+Here $m_b$ measures how a fixed second input changes a small deficit from saturation. A constant face value fixes a tangential derivative, not this normal derivative.
 
+\begin{theorem}[Uniform comparison]\label{thm:defect}
+One has $m_b(y)=\exp[-\lambda\phi(y)]$ and $E_b<\infty$. The identity $\Dpr$ on $I^2$ holds if and only if $m_b(y)=1/R(y)$ for every $0\le y<1$. Moreover
+\begin{equation}
+ \boxed{E_b\le D\le 3E_b}.
+ \label{eq:bound}
+\end{equation}
+Both constants are optimal within this class of laws.
+\end{theorem}
 \begin{proof}
-Set $L(x):=\frac12\log((1+x)/(1-x))=\operatorname{arctanh}(x)$. By D',
-\[
-  L(C(x,y))=L(x)+L(y).
-\]
-Thus $F(t):=\phi(\tanh t)$ is a continuous additive function of $t=L(x)$, so $F(t)=ct$ for some $c>0$. Hence $\phi(x)=cL(x)=c\,\operatorname{arctanh}(x)$, and solving $L(C)=L(x)+L(y)$ gives $C(x,y)=(x+y)/(1+xy)$.
+Use $Q(C(x,y))=Q(x)Q(y)$ and the simple zero of $Q$ at one. For each fixed $y$, the nonzero factor $Q'(1)$ cancels in the derivative, giving $m_b(y)=Q(y)$. Thus
+\begin{equation}
+ B(y)=2\theta(y)-\lambda\phi(y).
+\end{equation}
+The function $B$ is odd. Its limit at the upper face is finite by Eq.~\eqref{eq:qface}, as $Q(y)R(y)\to2\exp[-\lambda h_+(1)]$. Oddness gives a finite lower limit. Additivity of $\phi$ gives
+\begin{equation}
+ \Delta(x,y)=B(C(x,y))-B(x)-B(y).
+ \label{eq:coboundary}
+\end{equation}
+The triangle inequality gives the upper bound. Letting $y\uparrow1$ at fixed $x$, the two terms evaluated near one cancel in the limit. The limit is $-B(x)$, giving the lower bound. Oddness then proves the stated half-interval test. The next two constructions establish optimality.
 \end{proof}
 
-\begin{remark}[Why D' is necessary]
-The family $\phi_\varepsilon(x)=\operatorname{arctanh}(x)+\varepsilon x$ is odd, smooth and strictly increasing for small $\varepsilon$, diverges at the boundary, and induces a smooth positive saturation collar through $q_\varepsilon=e^{-2\phi_\varepsilon}$. Hence the old claim that $C^\infty$ boundary regularity alone excludes all non-$\mathrm{arctanh}$ Abel coordinates is too strong. The corrected theorem uses D' as the mathematical and physical normalization that removes this boundary-gauge freedom.
-\end{remark}
-
-\begin{proposition}[Classification of smooth strict boundary collars]
-\label{prop:smooth_collar_classification}
-Let $C\in C^\infty([0,1]^2,[0,1])$ be commutative and associative, with neutral element $0$, absorbing element $1$, and strict increase on the open positive face. Assume its interior is the positive restriction of the cancellative one-dimensional channel $D^\pm$. Define
-\[
- a(x):=\partial_2C(x,0),
- \qquad
- \phi(x):=\int_0^x\frac{dt}{a(t)}.
-\]
-Then $a(1)=0$ is a simple zero: with $\kappa:=-a'(1)$ one has $\kappa>0$. Moreover,
-\[
- q(x):=e^{-\kappa\phi(x)}
-\]
-is the unique decreasing $C^\infty$ boundary-defining diffeomorphism $[0,1]\to[1,0]$ satisfying
-\[
- \begin{aligned}
- q(0)&=1, & q(1)&=0,\\
- q'(1)&\neq0, & q(C(x,y))&=q(x)q(y).
- \end{aligned}
-\]
-Conversely, every such $q$ defines one and only one smooth strict positive collar by
-\[
- C_q(x,y)=q^{-1}\!\bigl(q(x)q(y)\bigr).
-\]
-Relative to $q_0(x)=(1-x)/(1+x)$, the full class is parameterized uniquely as
-\[
- \begin{aligned}
- q_h(x)&=q_0(x)e^{-2h(x)}, & h(0)&=0,\\
- 1+(1-x^2)h'(x)&>0.&&
- \end{aligned}
-\]
-with $h\in C^\infty([0,1])$. Compatibility with B' is equivalent to $h$ admitting a smooth odd extension through $0$. Its normalized generator and the conjugating response chart are
-\[
- \begin{aligned}
- a_h(x)&=
- \frac{(1+h'(0))(1-x^2)}{1+(1-x^2)h'(x)},\\
- H_h&=q_0^{-1}\circ q_h.
- \end{aligned}
-\]
-\[
- \begin{aligned}
- H_h(C_h(x,y))
- &=C_0(H_h(x),H_h(y)),\\
- C_0(x,y)&=\frac{x+y}{1+xy}.
- \end{aligned}
-\]
-Finally, in the fixed marked response chart, D' holds if and only if $h=0$. More precisely,
-\[
- \Delta_{D'}(x,y)
- =2\bigl(h(x)+h(y)-h(C_h(x,y))\bigr).
-\]
-The deterministic ledger is
-\path{results/paper5/SMOOTH_COLLAR_CLASSIFICATION_GATE_2026-08-26.json}.
-\end{proposition}
-
-\begin{proof}
-The positive restriction is a smooth strict Archimedean t-conorm, whose standard continuous representation uses an additive generator unique up to positive scale \cite{MesiarovaZemankova2015}; the signed strict extension is an Abelian group in the corresponding bipolar construction \cite{Grabisch2009}. Here the boundary regularity gives the sharper statement. The identity and $D^\pm$ imply $a(0)=1$ and $a>0$ on $[0,1)$, while absorption gives $a(1)=0$. In Abel time $t=\phi(y)$, the translation $x\mapsto C(x,y)$ is the time-$t$ flow of $a(x)\partial_x$. Its derivative at the fixed boundary is
-\[
- \partial_1C(1,y)=e^{a'(1)\phi(y)}.
-\]
-If $a'(1)=0$, this derivative equals $1$ for every $y<1$. Closed-square smoothness instead makes it converge to $\partial_1C(1,1)=0$, since $C(x,1)=1$. Positivity gives $a'(1)\leq0$, hence $a'(1)<0$.
-
-Writing $a(x)=\kappa(1-x)A(x)$ with $A(1)=1$, the equation $a q'=-\kappa q$ shows that $q/(1-x)$ extends smoothly and positively to $x=1$. Thus $q$ is a boundary diffeomorphism, and Abel additivity gives its multiplicative law. Any second multiplicative boundary-defining coordinate is $q^c$ by the uniqueness of continuous additive generators; a simple zero forces $c=1$. Pulling multiplication back by an arbitrary such $q$ proves the converse.
-
-Since both $q$ and $q_0$ have simple zeros, their quotient is smooth and positive through $x=1$, which gives the displayed unique $h$ parameterization and its monotonicity condition. The odd-extension and conjugacy statements follow directly. If D' holds, $q_0$ is a second multiplicative boundary-defining coordinate and uniqueness gives $q_h=q_0$, hence $h=0$; the converse is immediate. Taking logarithms of $q_h(C_h)=q_h(x)q_h(y)$ gives the displayed defect identity.
-\end{proof}
-
-\subsection{Proof of the Saturation Theorem}
-
-The proof proceeds in three steps.
-
-\textit{Step 1: Derivation of the functional equation.}
-Define the normalized response $\sigma(g) = S_T(g)/S_{\max} \in [0, 1)$. Axioms~A and~C guarantee that $\sigma$ is bounded and monotonically increasing. Axiom~D [Eq.~\eqref{eq:composition}] requires the existence of a composition:
+The lower estimate is related to stability of the additive functional equation~\cite{Hyers}. Here the comparison slope $\lambda$ is already determined by the endpoint, and the bound concerns the original response. For each pair one also has
 \begin{equation}
-\sigma(g_1 \oplus g_2) = C(\sigma(g_1), \sigma(g_2))\,,
-\label{eq:normalized_composition}
+ |C(x,y)-\law(x,y)|\le 2\tanh\bigl(|\Delta(x,y)|/4\bigr).
+ \label{eq:bounded}
 \end{equation}
-where $C: [0,1) \times [0,1) \to [0,1)$ is commutative, associative, has neutral element $0$, and absorbing boundary $1$.
-
-\textit{Step 2: Reduction to Abel's equation.}
-By Axiom~B, $\sigma$ has the local expansion~\eqref{eq:ir_expansion} with $c_1 > 0$. Axiom~B' [Eq.~\eqref{eq:antisymmetry}] provides the odd extension $\sigma(-g)=-\sigma(g)$. Together with the reversible-channel hypothesis $D^\pm$, this gives a smooth cancellative group operation on $(-1,1)$ with absorbing boundaries at $\pm 1$ treated only as limiting faces.
-
-Under $D^\pm$, the associativity condition $C(C(x,y),z) = C(x, C(y,z))$ and commutativity define a \textit{one-parameter continuous group law} on $(-1,1)$ (the Taylor expansion at the origin defines a one-dimensional commutative formal group law in the sense of \cite{Hazewinkel1978}; here the connection is that any smooth, associative, commutative binary operation on a neighborhood of $0 \in \mathbb{R}$ with neutral element $0$ is, by Taylor expansion, a formal group law over $\mathbb{R}$, and conversely, Acz\'el's analytic theorem applies to the convergent realization of this formal structure on the interval $(-1,1)$). We apply Acz\'el's representation theorem \cite{Aczel1966} to the \textit{open interval} $(-1,1)$, where $C$ is smooth, strictly monotone in each argument, and the neutral element $0$ lies in the interior. The absorbing boundary conditions $C(x, \pm 1) = \pm 1$ are \textit{not} part of the domain on which Acz\'el's theorem is applied; they are treated as limiting behavior. Specifically, Acz\'el's theorem yields a continuous, strictly monotone function $\phi: (-1,1) \to \mathbb{R}$ with $\phi(0) = 0$. The absorbing boundary conditions then imply $\phi(x) \to +\infty$ as $x \to 1^-$ and $\phi(x) \to -\infty$ as $x \to -1^+$ (since $C(x,y) \to 1$ as $y \to 1$ forces $\phi(x) + \phi(y) \to \infty$, which requires $\phi(y) \to \infty$):
-\begin{equation}
-\phi(C(x,y)) = \phi(x) + \phi(y)\,.
-\label{eq:abel}
-\end{equation}
-This is Abel's functional equation. \emph{(Proof step corrected in this revision; an earlier version wrote $\phi'(0)=c_1$ from Axiom~B, which was a category error: $c_1$ is the derivative of the unnormalized response $S_T$ at the control-parameter origin, not of the Abel coordinate $\phi$ at the response origin.)} The clean construction proceeds via the invariant vector field: let $a(x) = \partial_2 C(x,0)$; under $D^\pm$, translations are orientation-preserving diffeomorphisms, hence $a(x) > 0$ on $(-1,1)$, and one may define $\phi(x) = \int_0^x dt/a(t)$. The invariance of $a$ under the group law then gives $\phi(C(x,y)) = \phi(x) + \phi(y)$, and $\phi$ inherits the $C^\infty$ regularity of $C$ on $(-1,1)$ directly from this integral representation. The function $\phi$ is determined up to a positive multiplicative constant, and antisymmetry (Axiom~B') lets it be chosen odd. Axiom~B supplies $d\sigma/dg(0)=c_1/S_{\max}>0$; if an orientation-preserving additive control coordinate $u=u(g)$ is used, then $\kappa:=(d\sigma/du)(0)>0$ enters only through $(\phi\circ\sigma)'(0)=\phi'(0)\kappa$, fixing the overall positive scale $\alpha$. At this stage Axioms~A--D give an Abel/collar theorem, not yet $\phi=\mathrm{arctanh}$.
-
-\textit{Step 2b: Projective double-boundary quotient.}
-If the additional assumption D' holds, Lemma~\ref{lem:projective_arctanh} gives $\phi=c\,\mathrm{arctanh}$. D' is the projective double-boundary quotient assumption, not a consequence of A--D: once $R=(1+x)/(1-x)$ is fixed before choosing an Abel coordinate, the velocity-addition law follows algebraically. This yields the composition law:
-\begin{equation}
-C(x, y) = \frac{x + y}{1 + x\,y}\,,
-\label{eq:addition_formula}
-\end{equation}
-which is the relativistic velocity addition formula. The uniqueness is therefore projective: it is uniqueness after fixing the boundary quotient $R=(1+x)/(1-x)$, not uniqueness from bare smoothness of all Abel collars.
-
-\textit{Step 3: Inversion to $\tanh$.}
-Since $\phi(\sigma(g)) = c\,\mathrm{arctanh}(\sigma(g))$ must be an additive function of the control parameter (i.e., $\phi(\sigma(g)) = \alpha\,u(g)$ for a reparametrization $u$ and constant $\alpha > 0$), we obtain:
-\begin{equation}
-\sigma(g) = \tanh(\alpha\,u(g))\,,
-\end{equation}
-and therefore $S_T(g) = S_{\max}\,\tanh(\alpha\,u(g))$, after absorbing the positive constant $c$ into $\alpha u$. When Axioms~A--D, B', $D^\pm$, and D' hold exactly, the result is exact. Approximate axiom satisfaction (e.g., breakdown of the composition law at very small $g$ where standard GR dominates) would introduce corrections; a formal stability analysis of such perturbations is an open problem. \hfill $\square$
-
-\begin{lemma}[Global group monotonicity without a profile premise]
-\label{lem:global_monotonicity}
-Let $C:(-1,1)^2\to(-1,1)$ be a $C^1$ group law with neutral element $0$, and suppose every translation $L_x(y):=C(x,y)$ is a $C^1$ diffeomorphism. Let
+Indeed the rapidities differ by $\Delta/2$. Apply
 \[
-  \sigma:(\mathbb{R},+)\longrightarrow((-1,1),C)
+|\tanh u-\tanh v|=\frac{|\sinh(u-v)|}{\cosh u\cosh v}
 \]
-be a $C^1$ global homomorphism with $\sigma(0)=0$ and $\kappa:=\sigma'(0)>0$. Define $a(x):=\partial_2C(x,0)$. Then
+and $2\cosh u\cosh v=\cosh(u-v)+\cosh(u+v)$.
+
+\subsection{The lower constant}
+Let $\varepsilon>-1$, $\varepsilon\ne0$ and use
+\begin{align}
+ \phi_\varepsilon(x)&=\frac{\theta(x)+\varepsilon x}{1+\varepsilon},\\
+ b_\varepsilon(x)&=\frac{(1+\varepsilon)(1-x^2)}
+                       {1+\varepsilon(1-x^2)}.
+ \label{eq:collar}
+\end{align}
+The denominator is positive and $\lambda=2(1+\varepsilon)$. Then $B(x)=-2\varepsilon x$ and $\Delta=2\varepsilon(x+y-C)$. For positive inputs $\max(x,y)\le C<1$, so $-1<x+y-C<1$. For negative inputs use oddness. For opposite signs, $C$ lies between the inputs, as does $x+y-C$. On taking $x=y\uparrow1$ the last expression approaches one. Thus $D=E_b=2|\varepsilon|$. These smooth laws obey the boundary condition of D but fail $\Dpr$.
+
+\subsection{The upper constant and a hidden deformation}
+Let $u$ be an odd smooth function of compact support on $\RR$, zero near the origin and of supremum norm one, with $u(1)=-1$ and $u(2)=1$. For $s\ge0$ one may take
+\begin{align}
+ u(s)&=\psi(4(s-2))-\psi(4(s-1)),\\
+ \psi(v)&=\begin{cases}
+  \exp[1-1/(1-v^2)]& |v|<1,\\
+  0& |v|\ge1.
+ \end{cases}
+\end{align}
+For $\delta,L>0$ and $\delta\|u'\|_\infty<L$, define
 \begin{equation}
-  a(x)>0,
-  \qquad
-  \sigma'(u)=\kappa\,a(\sigma(u))>0
-  \quad\text{for every }u\in\mathbb{R}.
-  \label{eq:global_monotonicity_generator}
+ F_L(s)=\tanh(s+\delta u(s/L)),\qquad \phi_L=F_L^{-1}.
+ \label{eq:bump}
 \end{equation}
-Moreover, $\sigma$ is a strictly increasing bijection from $\mathbb{R}$ onto $(-1,1)$ and therefore $\lim_{u\to\pm\infty}\sigma(u)=\pm1$.
-\end{lemma}
+The argument of $\tanh$ has strictly positive derivative. Thus $F_L$ is a diffeomorphism and $F_L'(0)=1$. Compose additively in $\phi_L$. The generator $b=F_L'\circ\phi_L$ equals $1-x^2$ near both endpoints and the origin, hence $\lambda=2$. Yet
+\begin{align}
+ B(F_L(s))&=2\delta u(s/L),\\
+ \Delta(F_L(L),F_L(L))&=6\delta=3E_b.
+\end{align}
+In particular, all derivatives of the generator at both endpoints and zero can agree with those of $\law$ while the law differs. The entire normal derivative along the face carries more information than the endpoint rate.
 
-\begin{proof}
-Because $L_x$ and its inverse are $C^1$, $a(x)=L_x'(0)$ never vanishes. The function $a$ is continuous, $(-1,1)$ is connected, and $a(0)=1$ follows from $C(0,y)=y$; hence $a(x)>0$ throughout the interval. Differentiate the global homomorphism identity
-\[
-  \sigma(u+v)=C(\sigma(u),\sigma(v))
-\]
-with respect to $v$ at $v=0$. This gives Eq.~\eqref{eq:global_monotonicity_generator} directly, so strict increase is a conclusion rather than a premise. Since $\sigma'(u)>0$, its image is an open subgroup of the connected target group $((-1,1),C)$; a connected group has no proper open subgroup, so the image is all of $(-1,1)$. A strictly increasing surjection from $\mathbb{R}$ to $(-1,1)$ has the stated endpoint limits. No monotonicity of $\sigma$, Abel coordinate, or projective assumption D' is used in the argument.
-\end{proof}
-
-\begin{corollary}[Exact monotonicity dependency for Axiom C]
-\label{cor:monotonicity}
-For the normalized one-dimensional response, Axiom~B gives $d\sigma/dg(0)=c_1/S_{\max}>0$. If the control admits an orientation-preserving global additive coordinate $u=u(g)$ and the response is a homomorphism $\sigma:(\mathbb{R},+)\to((-1,1),C)$ for all $u,v\in\mathbb{R}$, then $\kappa=(d\sigma/du)(0)>0$ and Lemma~\ref{lem:global_monotonicity} derives the monotonicity and endpoint-saturation clauses of Axiom~C. The single relevant direction is encoded in the one-dimensional global control group; it is not an additional output of the derivative calculation.
+\begin{corollary}[Finite range]\label{cor:window}
+Given $0<r<1$ and $M_*>0$, a smooth law in this class can equal $\law$ everywhere on $[-r,r]^2$ and still have $D>M_*$.
 \end{corollary}
+\begin{proof}
+Choose $\delta>M_*/6$, then $L$ so large that $\delta\|u'\|_\infty<L$ and $3L/4>2\theta(r)$. Both observed rapidities and their sum lie where the perturbation vanishes. Equation~\eqref{eq:bump} leaves these inputs and their composition unchanged, yet $D=6\delta$.
+\end{proof}
 
-\begin{remark}
-This is a conditional redundancy result for the strengthened global single-channel subclass. The response-side hypothesis $D^\pm$, a local additive chart, or a positive local slope by itself does not establish the global homomorphism gate. The main theorem therefore keeps Axiom~C explicit whenever that gate has not been proved for the physical control variable.
-\end{remark}
+\subsection{Bounds on a specified interval}
+For $t=\phi(x)$, $s=\phi(y)$ and $g(t)=(\theta\circ F)'(t)=b(F(t))/(1-F(t)^2)$, integration gives
+\begin{equation}
+ \Delta(x,y)=2\int_0^s [g(t+v)-g(v)]\,\dd v .
+\end{equation}
+Let $J$ be the convex hull of $0,t,s,t+s$. A bound $|g'|\le K$ on $J$ gives $|\Delta|\le2K|ts|$ by the mean value theorem. Alternatively $|g-c|\le\epsilon$ there gives $|\Delta|\le4\epsilon\min(|t|,|s|)$ by symmetry. Both require information throughout $J$. Neither follows from values on a finite grid.
 
-\begin{remark}[Selberg as a hyperbolic Lie-origin positive control]
-For a compact hyperbolic surface $M=\Gamma\backslash\mathbb{H}^2\simeq\Gamma\backslash\mathrm{PSL}(2,\mathbb{R})/\mathrm{SO}(2)$, the Selberg trace-formula setting has a classical source-side operator structure: the Laplace--Casimir operator commutes with the spherical, bi-$K$-invariant convolution channel \cite{Selberg1956}. The projective CRM law is instead the collinear one-dimensional Einstein--Möbius addition. Writing $x=\tanh u$ realizes the boost subgroup $B(u)\in\mathrm{SO}^{+}(1,1)$, for which $B(u)B(v)=B(u+v)$ and therefore $C(x,y)=(x+y)/(1+xy)$ \cite{Ungar2007}. This is a controlled shared rank-one hyperbolic Lie motif; it is neither an identification of the Selberg surface with the response interval nor a derivation of D'.
+\section{Separating the assumptions}\label{sec:exclusion}
+Figure~\ref{fig:deform} holds the infinitesimal behavior near zero and the endpoints fixed. Other examples isolate failures of the boundary condition itself. Table~\ref{tab:composition_laws_taxonomy} records the assumptions used in each comparison. The examples establish particular separations. They do not prove pairwise independence of all axioms.
 
-The stronger ``E10'' transfer proposed in an earlier Selberg idea annex does not follow. Finite hyperbolic area is not finite scalar-response capacity; Casimir centrality is not cooperative reinforcement; antisymmetry of a Lie bracket is not oddness of a response; and geodesic-flow or convolution composition does not supply the response homomorphism required by Axiom~D. No monotone cosmological control, marked saturation boundaries, or projective response observable is defined by the Selberg construction. Selberg is therefore a positive control only for the availability of a Lie-origin invariant operator channel. It supplies no cosmology statement, no UV completion, no full A--D/B' verification, and no strengthening of the Saturation Theorem.
-\end{remark}
-
-\begin{proposition}[Axiom non-redundancy]
-\label{prop:independence}
-The following examples are \emph{separation sketches}, not a complete independence theorem; full pairwise independence of the axiom set is not claimed. \emph{(Two examples corrected in this revision after external review.)} Since Axiom~D is formulated in the bounded response domain, item (1) should be read as an algebraic interior-composition example after the capacity bound is removed, not as a full model of the finite-capacity axiom system.
-
-\textit{(1) Violates A, satisfies B/B' and the algebraic interior-composition part of D:} $\sigma(g) = g$ (unbounded linear response; $C(x,y) = x+y$, associative and commutative).
-
-\textit{(2) Violates the local oddness of B/B', satisfies A,C,D:} $\sigma(g) = 1 - e^{-g}$ for $g \geq 0$, with $C(x,y) = x + y - xy$ (probabilistic or). \emph{Correction:} an earlier version listed this as ``violates B$'$, satisfies B''; in fact the Taylor expansion $1-e^{-g} = g - g^2/2 + g^3/6 - \cdots$ contains a quadratic term, so the example violates the odd local expansion required by Axiom~B itself, not only the signed extension B$'$. It separates $\{$B,B$'\}$ from $\{$A,C,D$\}$ but does not separate B from B$'$.
-
-\textit{(3) Violates the monotonicity clause of C, satisfies A, B/B', and endpoint saturation, but not $D^\pm$:} define the normalized standard bump
-\[
- b(z)=\begin{cases}\exp\!\left(1-\dfrac{1}{1-z^2}\right),& |z|<1,\\[0.3em]0,&|z|\geq1.\end{cases}
-\]
-Then set
-\[
- \begin{aligned}
- \psi(g)&=b(4(g-2))-b(4(g+2)),\\
- \sigma(g)&=\tanh(g)+\frac{1}{50}\psi(g).
- \end{aligned}
-\]
-The perturbation is smooth, odd, supported on $[-9/4,-7/4]\cup[7/4,9/4]$, and vanishes near the origin, so $\sigma(g)=g-g^3/3+O(g^5)$ locally. On $g\geq0$, the maximum ratio of the positive bump to the remaining headroom $1-\tanh g$ is $0.588751887<1$; hence $0\leq\sigma(g)<1$, and compact support preserves $\lim_{g\to\infty}\sigma(g)=1$. Nevertheless,
-\[
- \begin{aligned}
- \sigma'\!\left(\frac{17}{8}\right)
- &=\operatorname{sech}^2\!\left(\frac{17}{8}\right)
-   -\frac{32}{225}e^{-1/3}\\
- &=-0.046443310\ldots<0.
- \end{aligned}
-\]
-Thus A, B, B', and endpoint saturation alone do not imply C monotonicity. The deterministic certificate is recorded in \path{results/paper5/AXIOM_C_BUMP_SEPARATION_GATE_2026-08-26.json}. This is not a witness against the joint set $\{A,B,B',D^\pm\}$: the nonmonotone response is noninjective and cannot satisfy the global cancellative response homomorphism, while Corollary~\ref{cor:monotonicity} proves that this stronger gate implies monotonicity. C is retained for physical clarity and to make the single-channel arrow explicit.
-
-\textit{(4) Violates D, satisfies A--C,B':} $\sigma(g) = (2/\pi)\arctan(g)$; bounded, monotone, antisymmetric, but its induced composition (via $\phi = \tan(\pi x/2)$) develops divergent second derivatives ($\sim \epsilon^{-1}$) at the boundary of $[-1,1]^2$, failing the $C^\infty$-extension requirement of Axiom~D. Similarly, $\sigma(g) = g/\sqrt{1+g^2}$ (with $\phi(x) = x/\sqrt{1-x^2}$) has divergent second derivatives at the boundary ($\sim \epsilon^{-1/2}$).
+\begin{proposition}[Partial curvature near the corner]\label{prop:independence}
+For the additive profiles $F(t)=t/\sqrt{1+t^2}$ and $F(t)=(2/\pi)\arctan t$, respectively, the induced laws satisfy
+\begin{equation}
+ \lim_{r\downarrow0} r\,\partial_{11}C(1-r,1-r)
+   =
+ \begin{cases}
+  3/32 &\text{algebraic},\\
+  1/4 &\text{arctangent},
+ \end{cases}
+ \label{eq:curv}
+\end{equation}
+in that order. Both fail the smooth boundary condition.
 \end{proposition}
-
-\subsection{Interpretation}
-
-The theorem states that $\tanh$ is not a mere \textit{model choice}, but the \textit{canonical projective representative} of a one-dimensional Abel saturation channel. The key mathematical insight is two-step: Axiom~D forces the response function to be the inverse of an Abel coordinate, and D' fixes the otherwise free boundary collar by making the projective quotient $R=(1+x)/(1-x)$ multiplicative.
-
-Physically, the theorem says:
-\begin{quote}
-\textit{Any quantum gravity theory that is scale-coherent, cooperative, bounded, monotone, signed, reversible in a one-dimensional response channel, and whose saturation boundary satisfies the projective double-boundary quotient assumption D' must produce cosmological saturation dynamics of the $\tanh$ type. Without that quotient assumption, the theorem gives an Abel/collar class rather than a unique profile.}
-\end{quote}
-
-The reparametrization $u(g)$ absorbs the microscopic details of the theory: different UV completions correspond to different functions $u(g)$. The common $\tanh(\alpha\,u)$ form is forced only after the projective boundary ratio has been identified as the physical composition variable.
-
-
-% ===================================================================
-% 4. EXCLUSION OF ALTERNATIVES
-% ===================================================================
-\section{Non-Projective Composition Laws}
-\label{sec:exclusion}
-
-\begin{corollary}[Non-projective composition laws rather than profile names]
-\label{cor:exclusion}
-The exclusions below are exclusions of the induced response composition and boundary quotient under the chosen additive coordinate. They are not coordinate-free exclusions of graph shapes under arbitrary monotone reparametrization. None of the following induced laws can simultaneously satisfy the theorem's structural hypotheses plus the projective quotient assumption D', except when reducible to the $\tanh$ form via admissible reparametrization $u(g)$:
-\begin{enumerate}
-\item[(i)] \textbf{Logistic profile:} $S_{\max}/(1 + e^{-\beta u})$.
-\item[(ii)] \textbf{Rational profile:} $S_{\max}\,u/(1 + u)$.
-\item[(iii)] \textbf{Arctangent profile:} $S_{\max}\,(2/\pi)\arctan(\beta u)$.
-\item[(iv)] \textbf{Hard saturation:} $S_{\max}\,\min(u, 1)$.
-\end{enumerate}
-\end{corollary}
-
-\textit{Proof.} Each alternative fails a specific axiom:
-
-\textit{(i) Logistic.} The logistic function $L(u) = 1/(1 + e^{-\beta u})$ has $L(0) = 1/2 \neq 0$, violating the neutral element condition. The shifted logistic $\tilde{L}(u) = (L(u) - 1/2) \cdot 2$ yields $\tilde{L}(u) = \tanh(\beta u/2)$ -- precisely the $\tanh$ form. Therefore, any ``logistic'' model that satisfies Axiom~D is actually $\tanh$ in disguise.
-
-\textit{(ii) Rational.} The function $R(u) = u/(1+u)$ has Abel transform $\phi(x) = x/(1-x)$, yielding $C(x,y) = \phi^{-1}(\phi(x) + \phi(y)) = (x + y - 2xy)/(1 - xy)$. For small $x, y$, this gives $C(x,y) \approx x + y - 2xy$. The quadratic cross-term $-2xy$ is incompatible with the antisymmetry condition (Axiom~B'): an antisymmetric $\sigma$ implies that the induced composition must satisfy $C(-x,-y) = -C(x,y)$, but $(x+y-2xy)/(1-xy)$ does not. Equivalently, $R(u)$ itself is not antisymmetric, violating Axiom~B'.
-
-\textit{(iii) Arctangent.} The function $A(u) = (2/\pi)\arctan(\beta u)$ has Abel transform $\phi(x) = \tan(\pi x/2)$, yielding $C(x,y) = (2/\pi)\arctan(\tan(\pi x/2) + \tan(\pi y/2))$. While this composition is well-defined and smooth on the open square $(-1,1)^2$, it cannot be extended smoothly to the closed square $[-1,1]^2$: the second partial derivatives $\partial^2 C/\partial x^2$ and $\partial^2 C/\partial x\,\partial y$ both diverge as $(x,y) \to (1,1)$ (numerically $\sim \epsilon^{-1}$ along $x = y = 1 - \epsilon$), violating the $C^\infty$ boundary regularity requirement of Axiom~D. This algebraic ($\epsilon^{-1}$) divergence is characteristic of Abel functions with power-law boundary behavior. Logarithmic collars are the admissible boundary class at this face; D' then selects the projective logarithmic collar $\mathrm{arctanh}$ from that class.
-
-\textit{(iv) Hard saturation.} $\min(u, 1)$ is not $C^\infty$ at $u = 1$, violating the smoothness requirement of Axiom~B. \hfill $\square$
-
-\begin{remark}
-The logistic case (i) is instructive: it appears to be a genuine alternative, but the composition law plus the projective quotient force it to reduce to $\tanh$. This illustrates the power of scale coherence together with D': surface-level freedom in the profile choice is reduced to a boundary-collar choice, and the projective quotient fixes the CRM rapidity representative.
-\end{remark}
-
-
-% ===================================================================
-% 5. COMPATIBILITY MAP WITH QG PROGRAMS
-% ===================================================================
-\section{Compatibility Map with Quantum-Gravity Motifs}
-\label{sec:qg}
-
-We now map how A--D are naturally compatible with motifs in major quantum gravity programs when restricted to cosmological observables. The stronger interior form $D^\pm$ and the projective double-boundary quotient assumption D' are tracked separately as open diagnostics.
-
-\subsection{Loop Quantum Gravity / Loop Quantum Cosmology}
-
-In Loop Quantum Cosmology (LQC) \cite{Ashtekar2006,Bojowald2008}, the modified Friedmann equation reads:
+\begin{proof}
+Differentiate $C(x,y)=F(\phi(x)+\phi(y))$ twice in the first variable \emph{before} setting $y=x$. The result is $F''(2\phi(x))\phi'(x)^2+F'(2\phi(x))\phi''(x)$. For the algebraic profile $\phi(x)=x/\sqrt{1-x^2}$ this gives
 \begin{equation}
-H^2 = \frac{8\pi G}{3}\,\rho\!\left(1 - \frac{\rho}{\rho_c}\right)\,,
-\label{eq:lqc_friedmann}
+ \partial_{11} C(x,x)=
+ \frac{3x(3x^2-1)}{(1-x^2)(1+3x^2)^{5/2}}.
 \end{equation}
-where $\rho_c \sim \rho_{\mathrm{Pl}}$ is a critical density set by the Barbero-Immirzi parameter $\gamma_{\mathrm{BI}}$. The equation has a bounded quadratic response, which is a saturation motif; it is not the CRM response ODE or a shared microscopic capacity law.
+For the second profile put $\alpha=\pi/2$ and $p=\tan(\alpha x)$. Differentiation yields
+\[
+ \partial_{11}C(x,x)=
+ \frac{2\alpha p(1+p^2)(2p^2-1)}{(1+4p^2)^2}.
+\]
+Taking $x=1-r$ gives the limits since $rp\to1/\alpha$. A constant scaling of either additive coordinate leaves its law unchanged.
+\end{proof}
 
-\textit{Axiom A:} The critical density $\rho_c$ is a finite-bound motif, but identifying it with the capacity of the selected CRM response requires a map. \textit{Axiom B:} Recovery of the standard Friedmann equation at $\rho\ll\rho_c$ does not by itself establish cooperative reinforcement or B'. \textit{Axiom C:} The expanding branch supplies a monotone segment. \textit{Axiom D:} LQC does not possess a manifest RG composition law in the sense of Axiom~D; a rigorous response homomorphism from the LQG dynamics to Eq.~\eqref{eq:composition} remains open.
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=2.82cm,y=0.63cm,font=\footnotesize]
+\foreach \y in {-2,-1,0,1,2,3} {
+ \draw[CRMink!16] (0,\y)--(2.5,\y);
+ \node[left,inner sep=2pt] at (0,\y) {$\y$};}
+\foreach \x in {0,0.5,1,1.5,2,2.5} {
+ \draw[CRMink!12] (\x,-2)--(\x,3);
+ \node[below] at (\x,-2.06) {$\x$};}
+\draw[CRMink!65] (0,-2)--(0,3) (0,0)--(2.5,0);
+\draw[CRMteal,very thick] plot coordinates {(0,0)(0.75,0)(0.75625,0)(0.7625,-0.000095)(0.76875,-0.002668)(0.775,-0.014078)(0.78125,-0.038133)
+(0.7875,-0.074006)(0.79375,-0.118705)(0.8,-0.169013)(0.80625,-0.222259)(0.8125,-0.276453)(0.81875,-0.330207)(0.825,-0.382593)
+(0.83125,-0.433021)(0.8375,-0.481138)(0.84375,-0.526752)(0.85,-0.569783)(0.85625,-0.610223)(0.8625,-0.648112)(0.86875,-0.683519)
+(0.875,-0.716531)(0.88125,-0.747244)(0.8875,-0.775755)(0.89375,-0.802164)(0.9,-0.826565)(0.90625,-0.849051)(0.9125,-0.869705)
+(0.91875,-0.888608)(0.925,-0.905832)(0.93125,-0.921445)(0.9375,-0.935507)(0.94375,-0.948072)(0.95,-0.959189)(0.95625,-0.968901)
+(0.9625,-0.977245)(0.96875,-0.984252)(0.975,-0.98995)(0.98125,-0.994359)(0.9875,-0.997497)(0.99375,-0.999375)(1,-1)
+(1.00625,-0.999375)(1.0125,-0.997497)(1.01875,-0.994359)(1.025,-0.98995)(1.03125,-0.984252)(1.0375,-0.977245)(1.04375,-0.968901)
+(1.05,-0.959189)(1.05625,-0.948072)(1.0625,-0.935507)(1.06875,-0.921445)(1.075,-0.905832)(1.08125,-0.888608)(1.0875,-0.869705)
+(1.09375,-0.849051)(1.1,-0.826565)(1.10625,-0.802164)(1.1125,-0.775755)(1.11875,-0.747244)(1.125,-0.716531)(1.13125,-0.683519)
+(1.1375,-0.648112)(1.14375,-0.610223)(1.15,-0.569783)(1.15625,-0.526752)(1.1625,-0.481138)(1.16875,-0.433021)(1.175,-0.382593)
+(1.18125,-0.330207)(1.1875,-0.276453)(1.19375,-0.222259)(1.2,-0.169013)(1.20625,-0.118705)(1.2125,-0.074006)(1.21875,-0.038133)
+(1.225,-0.014078)(1.23125,-0.002668)(1.2375,-0.000095)(1.24375,0)(1.25,0)(1.75,0)(1.75625,0)
+(1.7625,0.000095)(1.76875,0.002668)(1.775,0.014078)(1.78125,0.038133)(1.7875,0.074006)(1.79375,0.118705)(1.8,0.169013)
+(1.80625,0.222259)(1.8125,0.276453)(1.81875,0.330207)(1.825,0.382593)(1.83125,0.433021)(1.8375,0.481138)(1.84375,0.526752)
+(1.85,0.569783)(1.85625,0.610223)(1.8625,0.648112)(1.86875,0.683519)(1.875,0.716531)(1.88125,0.747244)(1.8875,0.775755)
+(1.89375,0.802164)(1.9,0.826565)(1.90625,0.849051)(1.9125,0.869705)(1.91875,0.888608)(1.925,0.905832)(1.93125,0.921445)
+(1.9375,0.935507)(1.94375,0.948072)(1.95,0.959189)(1.95625,0.968901)(1.9625,0.977245)(1.96875,0.984252)(1.975,0.98995)
+(1.98125,0.994359)(1.9875,0.997497)(1.99375,0.999375)(2,1)(2.00625,0.999375)(2.0125,0.997497)(2.01875,0.994359)
+(2.025,0.98995)(2.03125,0.984252)(2.0375,0.977245)(2.04375,0.968901)(2.05,0.959189)(2.05625,0.948072)(2.0625,0.935507)
+(2.06875,0.921445)(2.075,0.905832)(2.08125,0.888608)(2.0875,0.869705)(2.09375,0.849051)(2.1,0.826565)(2.10625,0.802164)
+(2.1125,0.775755)(2.11875,0.747244)(2.125,0.716531)(2.13125,0.683519)(2.1375,0.648112)(2.14375,0.610223)(2.15,0.569783)
+(2.15625,0.526752)(2.1625,0.481138)(2.16875,0.433021)(2.175,0.382593)(2.18125,0.330207)(2.1875,0.276453)(2.19375,0.222259)
+(2.2,0.169013)(2.20625,0.118705)(2.2125,0.074006)(2.21875,0.038133)(2.225,0.014078)(2.23125,0.002668)(2.2375,0.000095)
+(2.24375,0)(2.25,0)(2.5,0)};
+\draw[CRMgold,thick,densely dashed] plot coordinates {(0,0)(0.375,0)(0.38125,-0.000095)(0.3875,-0.014078)(0.39375,-0.074006)(0.4,-0.169013)(0.40625,-0.276453)
+(0.4125,-0.382593)(0.41875,-0.481138)(0.425,-0.569783)(0.43125,-0.648112)(0.4375,-0.716531)(0.44375,-0.775755)(0.45,-0.826565)
+(0.45625,-0.869705)(0.4625,-0.905832)(0.46875,-0.935507)(0.475,-0.959189)(0.48125,-0.977245)(0.4875,-0.98995)(0.49375,-0.997497)
+(0.5,-1)(0.50625,-0.997497)(0.5125,-0.98995)(0.51875,-0.977245)(0.525,-0.959189)(0.53125,-0.935507)(0.5375,-0.905832)
+(0.54375,-0.869705)(0.55,-0.826565)(0.55625,-0.775755)(0.5625,-0.716531)(0.56875,-0.648112)(0.575,-0.569783)(0.58125,-0.481138)
+(0.5875,-0.382593)(0.59375,-0.276453)(0.6,-0.169013)(0.60625,-0.074006)(0.6125,-0.014078)(0.61875,-0.000095)(0.625,0)
+(0.75,0)(0.75625,0)(0.7625,0.000191)(0.76875,0.005336)(0.775,0.028156)(0.78125,0.076267)(0.7875,0.148013)
+(0.79375,0.23741)(0.8,0.338027)(0.80625,0.444518)(0.8125,0.552906)(0.81875,0.660413)(0.825,0.765185)(0.83125,0.866042)
+(0.8375,0.962275)(0.84375,1.053504)(0.85,1.139566)(0.85625,1.220446)(0.8625,1.296224)(0.86875,1.367039)(0.875,1.433063)
+(0.88125,1.494583)(0.8875,1.565588)(0.89375,1.678334)(0.9,1.822144)(0.90625,1.974554)(0.9125,2.122003)(0.91875,2.258353)
+(0.925,2.381447)(0.93125,2.491002)(0.9375,2.587545)(0.94375,2.6719)(0.95,2.744944)(0.95625,2.807508)(0.9625,2.860322)
+(0.96875,2.904012)(0.975,2.939089)(0.98125,2.965963)(0.9875,2.984944)(0.99375,2.996246)(1,3)(1.00625,2.996246)
+(1.0125,2.984944)(1.01875,2.965963)(1.025,2.939089)(1.03125,2.904012)(1.0375,2.860322)(1.04375,2.807508)(1.05,2.744944)
+(1.05625,2.6719)(1.0625,2.587545)(1.06875,2.491002)(1.075,2.381447)(1.08125,2.258353)(1.0875,2.122003)(1.09375,1.974554)
+(1.1,1.822144)(1.10625,1.678334)(1.1125,1.565588)(1.11875,1.494583)(1.125,1.433063)(1.13125,1.367039)(1.1375,1.296224)
+(1.14375,1.220446)(1.15,1.139566)(1.15625,1.053504)(1.1625,0.962275)(1.16875,0.866042)(1.175,0.765185)(1.18125,0.660413)
+(1.1875,0.552906)(1.19375,0.444518)(1.2,0.338027)(1.20625,0.23741)(1.2125,0.148013)(1.21875,0.076267)(1.225,0.028156)
+(1.23125,0.005336)(1.2375,0.000191)(1.24375,0)(1.25,0)(1.75,0)(1.75625,0)(1.7625,-0.000191)
+(1.76875,-0.005336)(1.775,-0.028156)(1.78125,-0.076267)(1.7875,-0.148013)(1.79375,-0.23741)(1.8,-0.338027)(1.80625,-0.444518)
+(1.8125,-0.552906)(1.81875,-0.660413)(1.825,-0.765185)(1.83125,-0.866042)(1.8375,-0.962275)(1.84375,-1.053504)(1.85,-1.139566)
+(1.85625,-1.220446)(1.8625,-1.296224)(1.86875,-1.367039)(1.875,-1.433063)(1.88125,-1.494487)(1.8875,-1.55151)(1.89375,-1.604328)
+(1.9,-1.653131)(1.90625,-1.698101)(1.9125,-1.73941)(1.91875,-1.777216)(1.925,-1.811665)(1.93125,-1.84289)(1.9375,-1.871014)
+(1.94375,-1.896145)(1.95,-1.918379)(1.95625,-1.937803)(1.9625,-1.95449)(1.96875,-1.968505)(1.975,-1.9799)(1.98125,-1.988718)
+(1.9875,-1.994994)(1.99375,-1.99875)(2,-2)(2.00625,-1.99875)(2.0125,-1.994994)(2.01875,-1.988718)(2.025,-1.9799)
+(2.03125,-1.968505)(2.0375,-1.95449)(2.04375,-1.937803)(2.05,-1.918379)(2.05625,-1.896145)(2.0625,-1.871014)(2.06875,-1.84289)
+(2.075,-1.811665)(2.08125,-1.777216)(2.0875,-1.73941)(2.09375,-1.698101)(2.1,-1.653131)(2.10625,-1.604328)(2.1125,-1.55151)
+(2.11875,-1.494487)(2.125,-1.433063)(2.13125,-1.367039)(2.1375,-1.296224)(2.14375,-1.220446)(2.15,-1.139566)(2.15625,-1.053504)
+(2.1625,-0.962275)(2.16875,-0.866042)(2.175,-0.765185)(2.18125,-0.660413)(2.1875,-0.552906)(2.19375,-0.444518)(2.2,-0.338027)
+(2.20625,-0.23741)(2.2125,-0.148013)(2.21875,-0.076267)(2.225,-0.028156)(2.23125,-0.005336)(2.2375,-0.000191)(2.24375,0)
+(2.25,0)(2.5,0)};
+\fill[CRMgold] (1,3) circle (1.7pt);
+\node[anchor=west,text=CRMgold] at (1.06,2.77) {$\Delta/E_b=3$};
+\node[CRMteal] at (2.12,1.5) {$B/E_b$};
+\node at (1.25,-3.12) {$s/L$};
+\end{tikzpicture}
+\caption{A law attaining the upper bound. The solid line is $B(F_L(s))/E_b=u(s/L)$. The dashed line is the diagonal defect $\Delta(F_L(s),F_L(s))/E_b=u(2s/L)-2u(s/L)$. The two disturbances reinforce each other at $s=L$. The horizontal variable is the scaled additive coordinate.}
+\label{fig:deform}
+\end{figure}
 
-Defining $X = 1 - 2\rho/\rho_c$, the LQC Friedmann equation~\eqref{eq:lqc_friedmann} can be rewritten as $H^2 \propto (1 - X^2)$. This preserves a polynomial factor and a finite bound, but the LQC equation governs $H^2$ whereas the CRM ODE governs $dX/da$; no homomorphism between their dynamics is supplied. A proposed parameter correspondence involving the LQG area gap $\Delta$, $\gamma_{\mathrm{BI}}$, $k$, and $\Phi_0$ therefore remains heuristic.
 
-\subsection{Asymptotic Safety}
-
-In the asymptotic safety program \cite{Weinberg1979,Reuter1998,Percacci2017}, the gravitational effective action has a UV fixed point $g^* > 0$ where the dimensionless Newton's constant and cosmological constant become scale-independent. The RG flow from UV to IR defines the effective gravitational coupling $G_k$ and cosmological ``constant'' $\Lambda_k$ as functions of the RG scale $k$.
-
-\textit{Axiom A:} The UV fixed point is a finite-scale motif, not automatically a global bound on the chosen cosmological response. \textit{Axiom B:} A positive critical exponent defines a relevant direction; it does not establish microscopic cooperation. \textit{Axiom C:} Relevance alone does not prove global monotonicity of a projected observable. \textit{Axiom D:} The Wilson RG semigroup $R_{k_1}\circ R_{k_2}=R_{k_1k_2}$ operates on theory space \cite{WilsonKogut1974}, not directly on $S_T$. A structural transfer requires an explicit map $\Pi$ satisfying
-\begin{equation}
-\Pi(R_{k_1}\circ R_{k_2})=\mathcal{C}\!\left(\Pi(R_{k_1}),\Pi(R_{k_2})\right).
-\label{eq:rg_response_homomorphism}
-\end{equation}
-Restricting to a dominant relevant direction is not sufficient by itself: an invariant one-dimensional channel and the homomorphism~\eqref{eq:rg_response_homomorphism} must still be demonstrated. Neither is derived here for an external UV program.
-
-Asymptotic safety therefore supplies one of the closest source-domain motifs for Axiom~D, while the target-response homomorphism remains open.\footnote{The self-similar, scale-recursive character of Axiom~D is not
-confined to cosmological RG flow; the same motif surfaces in the distribution
-of the prime numbers. In the primon (Riemann) gas of Julia~\cite{Julia1990}, a
-system of non-interacting bosonic oscillators with energies $\log p$ over the
-primes $p$ has the Riemann zeta function as its partition function.
-Hartnoll and Yang~\cite{HartnollYang2025} have shown that the
-Belinsky-Khalatnikov-Lifshitz dynamics of gravity near a spacelike singularity
-is, upon semiclassical quantisation, a modular-invariant conformal quantum
-mechanics whose states realise exactly such a prime-labelled oscillator gas,
-with wavefunctions proportional to automorphic $L$-functions on the critical
-axis. This suggests that black-hole singularities may be a further physical
-setting in which a capacity-limited, self-similar geometric ordering of the
-type encoded by the axioms arises naturally. We record the connection as a
-motivating parallel, not as an independent verification of Axioms~A--D.} The asymptotic safety scenario for cosmology \cite{Bonanno2002} produces bounded high-curvature behavior. That is a saturation motif, not evidence for the Paper-V $\tanh$ response or D'.
-
-Recent computations within increasingly sophisticated truncations provide numerical evidence for the Reuter fixed point. Eichhorn and Held~\cite{EichhornHeld2018} report a constraint on the top-quark Yukawa coupling, and Eichhorn~\cite{Eichhorn2020} reviews fixed-point constraints on Standard-Model matter. These results support the RG source domain, but they do not verify the scalar-response capacity, cooperative feedback, global monotonicity, or the homomorphism~\eqref{eq:rg_response_homomorphism} required by Axioms~A--D.
-
-\subsection{String Theory and Holography}
-
-In string theory, UV-finite amplitudes motivate a finite-behaviour analogy, but they do not provide a finite capacity for the selected scalar response. A low-energy EFT within a compactification has an RG flow; this alone does not establish Axioms~B--D or the response homomorphism~\eqref{eq:rg_response_homomorphism}.
-
-The holographic approach (AdS/CFT \cite{Maldacena1999}) relates descriptions across scales, while the Ryu--Takayanagi formula \cite{Ryu2006} relates entanglement entropy and geometric area. These are source-domain motifs for scale relation and monotonicity, not an explicit binary composition on the Paper-V response.
-
-For cosmological applications, the de~Sitter entropy bound $S_{\mathrm{dS}} = \pi/(\Lambda G) < \infty$ and holographic RG flow \cite{deBoer2000} provide finite-bound and scale-flow motifs. Mapping either to $S_T$ and $\mathcal C$ remains an open derivation.
-
-\subsection{Causal Set Theory}
-
-In causal set theory \cite{Sorkin2003,Surya2019}, the cosmological constant arises as a dynamical quantity $\Lambda \sim 1/\sqrt{N}$, where $N$ is the number of causal set elements. Its monotone decrease is a possible control-coordinate motif; it is not already the increasing bounded response required by Axiom~C.
-
-\textit{Axiom A:} Finite sprinkling density is a discreteness motif, not yet the capacity of a scalar response. \textit{Axiom B:} Poisson sprinkling is uncorrelated, and the required positive-feedback invariant has not been derived from sequential growth \cite{Surya2019}. \textit{Axiom C:} The $1/\sqrt{N}$ scaling is monotone, but mapping its decreasing orientation to $S_T$ requires a chosen reparametrization. \textit{Axiom D:} No homomorphism from sequential growth to the response composition has been established.
-
-\subsection{Causal Dynamical Triangulations}
-
-Causal Dynamical Triangulations (CDT) \cite{Ambjorn2005,Loll2020} construct quantum gravity via a regularized path integral over causal triangulations. Monte Carlo simulations reveal a phase diagram with a physically relevant ``de~Sitter phase'' (phase~$C_{dS}$) in which the emergent geometry has Hausdorff dimension $d_H \approx 4$ and a volume profile well-described by Euclidean de~Sitter space.
-
-\textit{Axiom A:} A finite triangulation is a regulator-level finite-count motif; a continuum scalar capacity has not been derived. \textit{Axiom B:} Growth of the de~Sitter volume profile does not by itself establish cooperative feedback or B'. \textit{Axiom C:} The expanding branch supplies a monotone segment. \textit{Axiom D:} Blocking transformations are a coarse-graining motif, but no associative response homomorphism has been established.
-
-\subsection{Noncommutative Geometry}
-
-Connes' program \cite{Connes1994} reconstructs geometry from spectral data (the Dirac operator on a noncommutative algebra). The spectral action principle yields the Standard Model Lagrangian coupled to gravity from the spectrum of a single operator.
-
-\textit{Axiom A:} The spectral cutoff $\Lambda$ is not by itself a finite capacity of the selected response. \textit{Axiom B:} No signed odd response channel has been derived from the heat-kernel expansion. \textit{Axiom C:} A monotone scalar projection has not been specified. \textit{Axiom D:} Products of spectral triples do not by themselves define the binary response law $\mathcal C$. These remain source-domain motifs rather than structural transfers.
-
-\subsection{Summary: Why Conditional Abel/Collar Universality?}
-
-Table~\ref{tab:axiom_check} summarizes the compatibility map. No single external QG program has been rigorously proven here to satisfy A--D, $D^\pm$, and D' simultaneously. The entries record source-domain motifs and open mapping obligations, not proofs of transfer. The theorem establishes universality only \emph{inside} the explicitly defined class of one-dimensional responses satisfying its hypotheses: A--D, B', and $D^\pm$ give an Abel/collar class, while D' selects its projective $\tanh$ representative. This conditional normal-form equivalence is not a Wilsonian universality class and does not imply shared microscopic dynamics or critical exponents \cite{WilsonKogut1974}.
+The algebraic divergence is proportional to $r^{-1}$, correcting an earlier exponent $-1/2$. This calculation needs no smooth extension of the algebraic generator to the endpoint. A second derivative along the diagonal would also contain mixed derivatives and answer a different question.
 
 \begin{table*}[t]
-\caption{Compatibility map with quantum-gravity motifs. $\checkmark$ = compatible motif with explicit construction, ($\checkmark$) = compatible motif requiring mild assumptions, ? = open derivation, no = known obstruction. The D' column records whether the projective double-boundary quotient is derived or explicitly assumed.}
+\caption{Profiles on a specified additive input and the resulting tests. The signed law lives on $I$ unless another domain is indicated. Passing the test of smoothness alone does not establish $\Dpr$.}
+\label{tab:composition_laws_taxonomy}
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}p{0.216\textwidth}p{0.304\textwidth}p{0.416\textwidth}@{}}
+\toprule
+Profile or law & Preserved property & Decisive check \\
+\midrule
+$\tanh t$ & Signed addition in $\theta$ & $b=1-x^2$, $\lambda=2$ and $\Delta=0$.\\[2pt]
+Eq.~\eqref{eq:collar}, $\varepsilon\ne0$ & Smooth positive square and reversible interior & $D=2|\varepsilon|$ despite smooth saturation.\\[2pt]
+$1-\exp(-t)$, $t\ge0$ & $C=x+y-xy$ on the positive square & The quadratic term $-t^2/2$ violates B and rules out a smooth odd extension.\\[2pt]
+$(1+\exp(-t))^{-1}$ & A bounded increasing logistic profile & Its value at zero is $1/2$. Replacing the response by twice its value minus one gives $\tanh(t/2)$.\\[2pt]
+$t/(1+t)$, $t\ge0$ & Finite capacity and monotonicity & A quadratic term violates B. The rational continuation also has a pole at $t=-1$.\\[2pt]
+Algebraic and arctangent profiles & Smooth signed law in the interior & Diverging partial derivatives in Eq.~\eqref{eq:curv} exclude a smooth closed positive square.\\[2pt]
+$\min(x+y,1)$, $x,y\ge0$ & Associative truncated addition & A kink at $x+y=1$ prevents smoothness. Signed clipping also fails associativity.\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph*{Signed clipping.}
+For $C_s(x,y)=\allowbreak\max(-1,\min(x+y,1))$ on the closed interval, the two groupings of $3/4,3/4,-3/4$ give $1/4$ and $3/4$. The failure is algebraic even before smoothness is tested. For nonnegative inputs successive truncations instead give $\min(x+y+z,1)$ with either grouping.
+
+\section{Microscopic examples and their limits}\label{sec:micro_likelihood_limits}
+\subsection{Binary weights and a hidden spin}
+
+For $p_\pm=e^{\pm h}/(2\cosh h)$, the mean $X=p_+-p_-$ satisfies $R(X)=p_+/p_-=e^{2h}$. This realizes the projective law for additive dimensionless fields. An update of existing weights requires care with the initial state.
+
+Let $s=\pm1$ have strictly positive prior probabilities, $O_0=P(s=+1)/P(s=-1)$ and $X_0=\langle s\rangle$. For observations $E_1,E_2$ with $P(E_j\mid s)>0$ for both states, suppose $E_1$ and $E_2$ are conditionally independent given $s$. Bayes' rule gives posterior odds $O_j=O_0 P(E_j\mid +1)/P(E_j\mid -1)$ and $O_{12}=O_1 O_2/O_0$. With $C(x,y)=(x+y)/(1+xy)$, the increments $x_j=\tanh[\tfrac12\ln(O_j/O_0)]$ satisfy $x_{12}=C(x_1,x_2)$ since their odds ratios multiply. The posterior mean is $X_{12}=C(X_0,x_{12})$. Composing two posterior means directly would count the prior twice, with no numerical effect for $O_0=1$.
+
+There is no unique microscopic interpretation. For dimensionless $h,J\in\mathbb R$ give two spins $s,r\in\{-1,+1\}$ weights $\exp(hs+Jsr)$, with no field acting directly on $r$. Summation over $r$ gives $2e^{hs}\cosh J$. Hence $X=\langle s\rangle=\tanh h$ while $\langle sr\rangle=\tanh J$. The same one-spin curve occurs for independent spins and arbitrarily strong positive coupling. Field increments on $s$ add at fixed $J$. Neither this example nor the binary update yields a composition law for arbitrary coarse-graining maps on geometry.
+
+\subsection{Three distinct appearances of the same profile}
+The mean-field spin equation
+$m_s=\tanh[\beta(B_0+J_0 n m_s)]$
+is implicit in $m_s$~\cite[Sec.~5.2.1]{Tong}. Here $\beta=(k_{\rm B}T)^{-1}$ has units of inverse energy, $n$ is a coordination number and $B_0,J_0$ have units of energy. The effective field is not generally affine in temperature. In a separate, dimensionless gradient model let
+\begin{equation}
+ U(X)=-k(X-X^3/3),\qquad -U'(X)=k(1-X^2)
+\end{equation}
+with $k>0$. At $-1$ the cubic has a local maximum, at $+1$ a local minimum. It is unbounded on $\RR$. Its flow $\dd X/\dd a=-U'(X)$ gives Eq.~\eqref{eq:saturation_ode} on the interior. A genuine double well
+\begin{equation}
+ V(X)=\tfrac12\kappa^2(1-X^2)^2,\qquad \kappa>0 ,
+\end{equation}
+admits a static wall $X(\xi)=\tanh(\kappa \xi)$ in a dimensionless spatial coordinate $\xi$. Indeed $X'=\kappa(1-X^2)$ and $X''=V'(X)$. Compare the spatial wall in Ref.~\cite[Sec.~5.5]{Tong}. A temporal gradient flow in $V$ would have right-hand side $2\kappa^2 X(1-X^2)$ and would be stationary at zero. Table~\ref{tab:ferro_analogy} identifies what is preserved.
+
+\begin{table*}[t]
+\caption{Shared mathematical structure and the additional physical assumptions it would take to interpret it. Each row describes a different source model.}
+\label{tab:ferro_analogy}
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}p{0.156\textwidth}p{0.162\textwidth}p{0.165\textwidth}p{0.17\textwidth}p{0.235\textwidth}@{}}
+\toprule
+Source & Variable & Comparison & Preserved relation & Limit of the inference \\
+\midrule
+Binary evidence & Log likelihood ratio & Rapidity increments & Addition under conditional independence & The prior enters once. No choice of gravitational state follows.\\[2pt]
+Two spins & Dimensionless field $h$ & Signed response & $X=\tanh h$ at every $J$ & The one-spin mean leaves the coupling undetermined.\\[2pt]
+Mean field & Self-consistent field & Order parameter & Same response function & The argument depends on the response itself.\\[2pt]
+Cubic potential & Flow variable $a$ & CRM ansatz & $\dd X/\dd a=k(1-X^2)$ & A model for the flow, with no critical temperature specified.\\[2pt]
+Quartic potential & Spatial coordinate $\xi$ & Wall shape & Static first-order profile & Time evolution and its stability require separate equations.\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{How fast must a two-state process be?}
+Here $a$ is dimensionless and $H$ and the transition rates have units of inverse time. A quantitative test follows from the time-dependent two-state master equation~\cite{Shiraishi2018}. Let $a(t)>0$ be locally absolutely continuous on a forward time interval $[t_0,T)$, $t_0<T\le\infty$, $H=\dot a/a>0$ almost everywhere, and prescribe $X(t)=\tanh[k(a(t)-a_c)]$, $k>0$ and $a_c$ finite constants. Given a nonnegative locally integrable sum of rates $\Gamma(t)$, can nonnegative time-local jump rates $\lambda_{-+},\lambda_{+-}$ realize that mean from a matched initial distribution at $t_0$? The first index denotes the initial state of a jump. Equalities of derivatives and rates hold almost everywhere. For a mean $Y$, $\dot Y=\lambda_{-+}(1-Y)-\lambda_{+-}(1+Y)$. Requiring $Y=X$ and $\lambda_{-+}+\lambda_{+-}=\Gamma$ fixes both rates almost everywhere,
+\begin{align}
+ 2\lambda_{-+}&=\Gamma(1+X)+\dot X,\\
+ 2\lambda_{+-}&=\Gamma(1-X)-\dot X .
+\end{align}
+Since $\dot X=kaH(1-X^2)$ and $|X|<1$, both rates are nonnegative if and only if
+\begin{equation}
+ \Gamma/H\ge ka(1+X)\quad\text{almost everywhere}.
+\end{equation}
+They are locally integrable and $\dot Y-\dot X=-\Gamma(Y-X)$ guarantees uniqueness from the matched initial state. Equality forces a one-way channel there. Both rates are strictly positive almost everywhere exactly for strict inequality almost everywhere. If $a$ is unbounded, the continuous lower bound exceeds any fixed limit on a subinterval, ruling out essentially bounded $\Gamma/H$. This realizes one prescribed history when feasible. It does not derive the nonlinear flow for arbitrary initial data, or restrict general non-Markovian models.
+
+\section{Applications to candidate theories of gravity}\label{sec:qg}
+A source-level statement can be tested only after specifying the measured response, its range, a composition and a clock. Several familiar results suggest questions at one of these stages. We treat them separately to avoid transferring the result for one variable to another.
+
+\subsection{Effective dynamics in loop quantum cosmology}
+In the flat homogeneous setting with a massless scalar, the effective equation of Ashtekar, Pawlowski and Singh~\cite[Eq.~(B6)]{APS} reads, in units with light speed one,
+\begin{equation}
+ \begin{aligned}
+ H^2&=\frac{8\pi G_{\rm N}}3\rho
+      \left(1-\frac{\rho}{\rho_c}\right)
+    \\
+    &=\frac{2\pi G_{\rm N}\rho_c}{3}(1-X^2),
+ \quad X=1-\frac{2\rho}{\rho_c}.
+ \end{aligned}
+ \label{eq:lqc_friedmann}
+\end{equation}
+Both factors in the product involving $\rho$ matter. The second equality is an algebraic identity for $H^2$. If, in a separate calculation, the density obeys $\dd\rho/\dd\ln a=-3(1+w)\rho$ with constant $w$ and constant $\rho_c>0$, then on an expanding branch
+\begin{equation}
+ \frac{\dd X}{\dd\ln a}=3(1+w)(1-X),\quad
+ G_{\ln a}=\frac{3(1+w)}{1+X}\; (|X|<1).
+\end{equation}
+For a varying $X$ this is not constant. A massless free homogeneous scalar has $w=1$ where its kinetic density is positive. Other fluids in this calculation are an additional assumption.
+
+\subsection{Scale dependence in a quadratic model}
+The approximate large-$N$ expression in Liu, Quintin and Afshordi~\cite[Eq.~(4)]{LQA} provides a useful clock test. We study the rational template of that expression as a mathematical function,
+\begin{align}
+ t&=\ln(\mu/\mu_0)>0,\qquad
+ \xi(t)=\frac{A t}{1+B t},\qquad A,B>0, \\
+ x(t)&=\frac{2B\xi(t)}{A}-1,\qquad
+ R(x(t))=Bt,\qquad G_t=\frac{1}{2t}.
+\end{align}
+Here $A=35\lambda_0^2/(8\pi^2)$ and $B=\lambda_{\rm tH}$ in the notation of that approximation. The endpoints used for normalization are those of the template extrapolated to $t\downarrow0$ and $t\to\infty$. For a fixed nonzero step $s$ with $t+s>0$, the ratio of successive values of $R$ is $(t+s)/t$. It retains the starting point. On $\tau=\ln t$ the generator is constant at $1/2$. This extra logarithm changes the clock. It does not settle the interpretation of the running or the choice of a cosmological scale, both discussed in Ref.~\cite{LQA}.
+
+\subsection{Fluctuations and potential slopes}
+The everpresent-$\Lambda$ model discussed by Das, Nasiri and Yazdi~\cite{Ever} allows fluctuations in both magnitude and sign. An inverse square root of spacetime volume can describe a statistical scale without making individual histories monotone. This example tests an inference from an amplitude estimate. It is not a classification of causal sets.
+
+Obied et al.~\cite[Eq.~(1.1)]{Obied} proposed $|\nabla V|\ge c V$ with a positive constant $c$ as a conjecture in Planck units. The norm uses the field-space metric. Time dependence of a density does not test this inequality. For example, with a positive constant potential and nonzero initial velocity, a free canonical scalar can have a decaying kinetic term in an expanding universe even though $\nabla V=0$. For a canonical field with $V=V_0\tanh^2(\varphi/f)$ and $V_0,f>0$ one has
+\begin{equation}
+ \frac{|V'|}{V}=\frac{4}{f|\sinh(2\varphi/f)|}\qquad(\varphi\ne0).
+\end{equation}
+The ratio tends to zero at large absolute field. Checking the conjecture therefore requires specifying a potential and the field range. A $\tanh$ in $a$ does not determine either.
+
+\begin{table*}[t]
+\caption{Further comparisons. Each observation concerns the indicated mathematical object. The last column lists additional requirements of the proposed scalar test.}
 \label{tab:axiom_check}
-\begin{ruledtabular}
-\begin{tabular}{lccccc}
-Program & A & B/B' & C & D & D' \\
-\hline
-LQG/LQC & ($\checkmark$) & ? & ($\checkmark$) & ? & ? \\
-Asymptotic safety & ($\checkmark$) & ? & ? & ($\checkmark$) & ? \\
-Strings/holography & ($\checkmark$) & ? & ? & ? & ? \\
-Causal sets & ($\checkmark$) & ? & ($\checkmark$) & ? & ? \\
-CDT & ($\checkmark$) & ? & ($\checkmark$) & ? & ? \\
-NCG & ? & ? & ? & ? & ? \\
-CRM (effective) & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & assumed \\
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}p{0.25\textwidth}p{0.308\textwidth}p{0.375\textwidth}@{}}
+\toprule
+Framework & Object in the cited work & Information needed for an application \\
+\midrule
+Renormalization group~\cite{Reuter} & Evolution of a scale-dependent effective action & The projected inputs determine admissibility. The projected output is constant on each admissible product of fibers. A relevant direction by itself cannot ensure this.\\[2pt]
+Holographic entropy~\cite{Ryu} & Area of a minimal surface in a holographic construction & Two distinguished scalar endpoints and a source operation that composes the same scalar.\\[2pt]
+Causal dynamical triangulations~\cite{CDT} & Spectral dimension measured as a function of diffusion scale & A map from this variable to a response and a physically identified clock.\\[2pt]
+Noncommutative geometry~\cite{Spectral} & Spectral action involving the Dirac operator and a scale & A scalar channel with an independently specified composition and scale dependence.\\
+\bottomrule
 \end{tabular}
-\end{ruledtabular}
 \end{table*}
 
+Table~\ref{tab:axiom_check} replaces yes-or-no ratings of whole programs by questions about a specific observable. A violation of Eq.~\eqref{eq:projective_quotient} rules out the stipulated projective description in that channel. It leaves other projections and extra degrees of freedom open.
 
-% ===================================================================
-% 6. ONTOLOGY: ORDER, NOT METRIC
-% ===================================================================
-\section{Spacetime as an Ordered Phase}
-\label{sec:ontology}
-
-The compatibility motifs in Table~\ref{tab:axiom_check} raise a conceptual question: if an external response channel is eventually shown to satisfy the stated gates, how should that conditional normal-form equivalence be interpreted without inferring a shared microscopic ontology?
-
-\subsection{The conceptual shift}
-
-The Saturation Theorem, combined with the CRM's empirical success, suggests a possible interpretive reading of quantum gravity:
-
-\begin{quote}
-\textit{In this reading, quantum gravity is not merely the quantization of the metric, but also the theory of how geometric order emerges from a pre-geometric quantum system.}
-\end{quote}
-
-The $\tanh$ saturation is therefore best read as a conditional signature of a capacity-limited cooperative ordering process, once the one-dimensional composition law and D' are fixed. This does not make it independent evidence for a particular microscopic ontology; it supplies a common normal-form language for spin-network, string/holographic, causal-set, or code-subspace realizations when they satisfy the stated gates.
-
-\subsection{The ferromagnetic analogy}
-
-The analogy with spontaneous magnetization is useful at the level of a mean-field Ginzburg-Landau free-energy model. The CRM saturation ODE $dX/da = k(1 - X^2)$ can be written as the equation of motion for the order parameter of a second-order phase-transition toy model with double-well free energy $F(X) = -k(X - X^3/3)$. Paper~III \cite{Geiger2026c} develops this analogy in detail, identifying:
-
-\begin{center}
-\begin{tabular}{ll}
-\hline
-\shortstack[l]{Ferromagnetic\\source domain} & \shortstack[l]{CRM target\\domain} \\
-\hline
-Magnetization $M$ & Curvature return $\Omega_\Phi$ \\
-\shortstack[l]{Inverse temperature\\$J/k_BT$} & \shortstack[l]{Control coordinate\\$a-a_{\mathrm{trans}}$\\(heuristic reparametrization)} \\
-Curie point ($J/k_BT_c$) & Transition $a_{\mathrm{trans}}$ \\
-Spin interaction $J$ & Curvature coupling $k$ \\
-Saturation $M_s$ & Saturation $\Phi_0$ \\
-$\tanh(J/k_BT)$ & $\tanh(k(a - a_{\mathrm{trans}}))$ \\
-\hline
-\end{tabular}
-\end{center}
-
-\begin{table*}[t]
-\caption{Invariant audit for the source-to-target transfers used in Paper~V. ``Structural'' is reserved for an explicit normal-form map or homomorphism; a shared word or graph shape is insufficient.}
-\label{tab:metaphor_invariants}
-\begin{ruledtabular}
-\begin{tabular}{llll}
-\parbox[t]{0.14\textwidth}{Transfer} & \parbox[t]{0.25\textwidth}{Invariant retained} & \parbox[t]{0.32\textwidth}{Not retained or not derived} & \parbox[t]{0.18\textwidth}{Admissible status} \\
-\hline
-\parbox[t]{0.14\textwidth}{Saturation} & \parbox[t]{0.25\textwidth}{Normalized bounded interval, ordered endpoints, monotone endpoint approach} & \parbox[t]{0.32\textwidth}{Shared microscopic equation, free energy, or UV mechanism} & \parbox[t]{0.18\textwidth}{Structural only at the normalized response/normal-form level} \\[0.5em]
-\parbox[t]{0.14\textwidth}{Ferromagnetic} & \parbox[t]{0.25\textwidth}{Signed scalar order parameter and a mean-field $\tanh$-shaped response} & \parbox[t]{0.32\textwidth}{Magnetization composition law, lattice correlations, critical exponents, constituents} & \parbox[t]{0.18\textwidth}{Heuristic analogy} \\[0.5em]
-\parbox[t]{0.14\textwidth}{Cooperative} & \parbox[t]{0.25\textwidth}{Positive local response $c_1>0$} & \parbox[t]{0.32\textwidth}{Spin-like interaction, many-body feedback, correlation function} & \parbox[t]{0.18\textwidth}{Local formal correspondence} \\[0.5em]
-\parbox[t]{0.14\textwidth}{Renormalization} & \parbox[t]{0.25\textwidth}{Associativity of successive scale maps if Eq.~\eqref{eq:rg_response_homomorphism} holds} & \parbox[t]{0.32\textwidth}{Projection from theory space to the scalar response for any external QG program} & \parbox[t]{0.18\textwidth}{Conditional structural gate} \\[0.5em]
-\parbox[t]{0.14\textwidth}{Temperature} & \parbox[t]{0.25\textwidth}{Order of a chosen one-dimensional control after reparametrization} & \parbox[t]{0.32\textwidth}{Units, thermal ensemble, conjugacy, or physical identification with $a$} & \parbox[t]{0.18\textwidth}{Heuristic reparametrization} \\[0.5em]
-\parbox[t]{0.14\textwidth}{Capacity} & \parbox[t]{0.25\textwidth}{Finite response endpoint under $M_s\leftrightarrow\Phi_0$} & \parbox[t]{0.32\textwidth}{Entropy, information, code, or holographic capacity} & \parbox[t]{0.18\textwidth}{Formal bound; physical reading heuristic} \\
-\end{tabular}
-\end{ruledtabular}
-\end{table*}
-
-Mean-field Ising equilibrium obeys a self-consistency equation of the form $m=\tanh[\beta(B+Jqm)]$; it does not define an Abel binary composition of magnetizations. The appearance of $\tanh$ is therefore not by itself a homomorphism. Exact two-dimensional magnetization also has non-mean-field critical behavior \cite{Yang1952}, and RG universality concerns fixed points and scaling data rather than a shared sigmoid \cite{WilsonKogut1974}. Table~\ref{tab:metaphor_invariants} consequently keeps the explicit normalized response/normal-form map as structural, while ferromagnetism, temperature, and microscopic cooperation remain heuristic unless their missing source-to-target maps are derived.
-
-Having established the ontological framework, we now turn to its empirical consequences.
-
-% ===================================================================
-% 7. OBSERVATIONAL CONSEQUENCES
-% ===================================================================
-\section{Observational Consequences and Open Questions}
-\label{sec:observational}
-
-\subsection{What the theorem predicts}
-
-The Saturation Theorem has two classes of test targets. Table~\ref{tab:observational_ledger} separates theorem-facing tests from CRM-specific or UV-dependent evidence.
-
-\begin{table*}[t]
-\caption{Observational and UV-evidence ledger. The table separates what is tested by the normal-form theorem from what belongs to the CRM fit or to a future UV completion.}
-\label{tab:observational_ledger}
-\small
-\begin{ruledtabular}
-\begin{tabular}{@{}llll@{}}
-\parbox[t]{0.14\textwidth}{\textbf{Target}} & \parbox[t]{0.24\textwidth}{\textbf{Current role}} & \parbox[t]{0.25\textwidth}{\textbf{Claim status}} & \parbox[t]{0.28\textwidth}{\textbf{Next gate}} \\
-\parbox[t]{0.14\textwidth}{Profile fit} & \parbox[t]{0.24\textwidth}{Compatibility of late-time expansion with a $\tanh$-type template} & \parbox[t]{0.25\textwidth}{Diagnostic only; CRM was built with a $\tanh$ profile and is not an independent theorem test} & \parbox[t]{0.28\textwidth}{Model-agnostic template fit without CRM-specific priors} \\[0.6em]
-\parbox[t]{0.14\textwidth}{Composition law} & \parbox[t]{0.24\textwidth}{Direct content of the projective normal form} & \parbox[t]{0.25\textwidth}{Theorem-facing empirical target once D' is assumed} & \parbox[t]{0.28\textwidth}{Compare saturation responses across redshift bins against $\mathcal{C}(x,y)=(x+y)/(1+xy)$} \\[0.6em]
-\parbox[t]{0.14\textwidth}{D' defect} & \parbox[t]{0.24\textwidth}{UV selection of the projective collar} & \parbox[t]{0.25\textwidth}{Open physical derivation, not established by the QG-program table} & \parbox[t]{0.28\textwidth}{Compute or bound $\Delta_{D'}=\log R(C)-\log R(x)-\log R(y)$ in a candidate UV model} \\[0.6em]
-\parbox[t]{0.14\textwidth}{Parameter values} & \parbox[t]{0.24\textwidth}{$k$, $\Phi_0$, $\gamma$ and transition sharpness} & \parbox[t]{0.25\textwidth}{CRM-/UV-specific, not determined by the theorem} & \parbox[t]{0.28\textwidth}{Derive parameters from a microscopic model and compare to CRM fits} \\[0.6em]
-\parbox[t]{0.14\textwidth}{Oscillatory residuals} & \parbox[t]{0.24\textwidth}{Possible UV-sensitive late-time residual pattern} & \parbox[t]{0.25\textwidth}{Candidate signature only; not a proof of quantum origin by itself} & \parbox[t]{0.28\textwidth}{Pre-register frequency/window/null controls before interpreting BAO or SN residuals} \\
-\end{tabular}
-\end{ruledtabular}
-\end{table*}
-
-\textbf{Projective-collar predictions} (after D' is imposed):
-\begin{enumerate}
-\item If the projective boundary quotient is physically realized, the cosmological expansion history should be compatible with $\tanh$-type saturation. We emphasize that the CRM's $\Delta\chi^2 = -5.5$ result \cite{Geiger2026b} does \textit{not} constitute an independent test of the theorem, since the CRM was constructed with a $\tanh$ profile before the axioms were formulated. The theorem's empirical content is the \textit{composition law} $\mathcal{C}(x,y) = (x+y)/(1+xy)$, which is a prediction beyond any individual profile fit. An independent test would require either (a)~fitting a model-agnostic $\tanh$-template to SN+CMB+BAO data without CRM-specific priors, or (b)~verifying the composition law directly by comparing saturation responses at different redshift bins and checking consistency with the velocity-addition rule.
-\item Within the CRM fit, the running curvature coupling $\beta_{\mathrm{eff}}(a)$ is reported as a monotone transition function ($\beta_{\mathrm{early}} \approx 2.8 \to \beta_{\mathrm{late}} \approx 2.0$ \cite{Geiger2026b}); its theorem-facing status is as a consistency check for Axiom~C, not as an independent derivation.
-\item No alternative relaxation profile (logistic, power-law, etc.) can claim support from this theorem unless it also realizes a scale-coherent composition law and explains the projective quotient.
-\end{enumerate}
-
-\textbf{UV-dependent predictions} (discriminating between completions):
-\begin{enumerate}
-\item The specific values of $k$ (saturation rate), $\Phi_0$ (saturation amplitude), and $\gamma$ (coupling constant) depend on the UV theory.
-\item The transition sharpness ($n$ in the sigmoidal transition) would encode a universality class if a UV-to-cosmology map is supplied.
-\item Sub-Planckian corrections to the $\tanh$ profile should be treated as UV-theory-specific candidates until matched controls are defined.
-\end{enumerate}
-
-\subsection{The missing piece: why \textit{these} parameters?}
-
-The Saturation Theorem determines the Abel/collar structure and, under D', the projective \textit{form}, but not the \textit{coefficients}. The remaining open question is:
-
-\begin{quote}
-\textit{Why does the universe have the specific values $k \approx 9.8$, $\Phi_0 \approx 0.43$, $\gamma \sim \mathcal{O}(1)\,H_0^{-2}$?}
-\end{quote}
-
-This question is analogous to the fine-structure constant problem: the \textit{existence} of electromagnetic coupling is forced by gauge symmetry, but the \textit{value} $\alpha \approx 1/137$ is not determined by the symmetry alone.
-
-Several UV completions make specific predictions:
-\begin{itemize}
-\item \textbf{LQC:} $\Phi_0$ maps to the Barbero-Immirzi parameter $\gamma_{\mathrm{BI}}$, which is constrained by black hole entropy \cite{Meissner2004}. This would predict a specific value of $\Phi_0$.
-\item \textbf{Asymptotic safety:} The critical exponents at the UV fixed point determine the transition sharpness $n$, providing a specific prediction for the shape of $\beta_{\mathrm{eff}}(a)$ \cite{Reuter1998}.
-\item \textbf{Holography:} The de~Sitter entropy $S_{\mathrm{dS}} = \pi/(\Lambda G)$ relates $\Phi_0$ to the ratio of UV and IR scales.
-\end{itemize}
-
-A concrete test case is the $\sqrt{\pi}$ conjecture of Paper~II \cite{Geiger2026b}: the CRM predicts a MOND-like enhancement factor $\mu_{\mathrm{eff}} = \sqrt{\pi}$ arising from Gaussian normalization of the saturation partition function. Deriving this value from a specific UV completion would directly connect quantum gravity parameters to observed galactic dynamics.
-
-\subsection{Scalar field oscillations as a QG signature}
-
-Paper~III \cite{Geiger2026c} shows that the P\"oschl-Teller potential supports a discrete spectrum of bound states. In the cosmological context, these correspond to oscillatory corrections to the expansion rate at late times:
+\section{Choosing a cosmological clock}\label{sec:clocks}
+\subsection{Two fluids}
+A further ambiguity concerns the clock. On a nondegenerate interval $A\subset(0,\infty)$ of scale factors choose $a_*\in A$. Positive separately conserved perfect fluids with constant $w_\pm$ in an expanding FLRW universe obey $\rho_\pm(a)=\rho_{\pm,*}(a/a_*)^{-3(1+w_\pm)}$ by energy conservation. For $X=(\rho_+-\rho_-)/(\rho_++\rho_-)$ and $u=\tfrac12\ln(\rho_+/\rho_-)$,
 \begin{equation}
-H^2(a) = H_{\mathrm{smooth}}^2(a)\left[1 + \epsilon \cdot e^{-\Gamma a} \cos(\omega a + \delta)\right]\,,
+ X=\tanh u,\qquad
+ u=u_*+\tfrac32(w_--w_+)\ln(a/a_*).
 \end{equation}
-with $\epsilon \ll 1$. These oscillations would be a candidate signature of microscopic structure in the saturation mechanism -- analogous in spirit to discrete energy levels of a quantum system. Detection in high-precision BAO or SN data would support a UV-sensitive residual channel only if the frequency window, damping scale, and null controls were fixed before fitting; it would not by itself prove the quantum origin of CRM saturation.
-
-
-% ===================================================================
-% 8. DISCUSSION
-% ===================================================================
-\section{Discussion and Outlook}
-\label{sec:discussion}
-
-\subsection{What has been achieved}
-
-\begin{enumerate}
-\item \textbf{A conditional normal-form/no-go statement:} Any cosmological theory satisfying Axioms~A--D, B', $D^\pm$, and the projective double-boundary quotient assumption D' must produce $\tanh$-type saturation. Without D', the same structural hypotheses produce the Abel/collar structure.
-
-\item \textbf{Universality delimited:} The theorem defines a conditional Abel/collar equivalence class for responses that satisfy its gates. The QG examples currently provide motifs and mapping obligations, not a Wilsonian universality class or a shared microscopic mechanism; the projective $\tanh$ representative additionally depends on D'.
-
-\item \textbf{CRM calibrated:} Under the stated axioms, the CRM's saturation ODE $dX/da = k(1-X^2)$ can be interpreted as the projective normal form of capacity-limited cooperative relaxation rather than only as a phenomenological fit.
-
-\item \textbf{Ontological interpretation:} In this framework, quantum gravity may be approached not only as metric quantization, but as a theory of geometric order -- a transition from a pre-geometric quantum system to classical spacetime.
-\end{enumerate}
-
-\subsection{Relation to the CRM program}
-
-This paper supplies the conditional axiomatic layer of the CRM programme, but it does not complete the physical arc of the series. Following the July~2026 truth audit and Route~3 reconstruction, the logical status is:
-\begin{enumerate}
-\item The \textit{form} of the dynamics ($\tanh$) is a mathematical theorem once the signed interior composition hypotheses hold and the projective double-boundary quotient assumption D' is added; without D' the theorem proves the Abel/collar structure.
-\item The historical direct trace-coupling route of Paper~III is a failure audit; Route~3 is an action-level candidate whose full FLRW, Hamiltonian, PPN, lensing and data gates remain open.
-\item The reported fit parameters constrain an effective phenomenological proxy, not yet a validated Route~3 or $f(R)$ realization.
-\item The \textit{UV completion} remains open -- and must explain why the projective boundary quotient, rather than a different smooth collar, is the physical composition variable.
-\end{enumerate}
-
-\subsection{Post-Zookeeper stability-extension roadmap}
-
-The Post-Zookeeper programme is the author's proposed future framework for classifying admissible UV response channels; it is not used in the proof of the theorem below.
-
-\subsection{Limitations and caveats}
-
-\begin{enumerate}
-\item \textbf{Axiom D and D' are strong.} The renormalization-group composition law is restrictive, and the projective double-boundary quotient assumption is an additional mathematical and physical choice. Theories without a well-defined RG flow (some discrete approaches, multiverse scenarios) may not satisfy D; theories with a different boundary collar may satisfy D but fail D'. This distinction is essential: D gives scale coherence, D' selects the $\tanh$ representative.
-
-\item \textbf{The proof is algebraic, not constructive.} The theorem establishes the Abel structure of the response and, under D', its projective $\tanh$ representative, but it does not construct the UV theory. The ``reparametrization'' $u(g)$ absorbs microscopic information; determining $u(g)$ from first principles requires solving the specific QG theory. A potential objection is that any bounded monotone function can trivially be written as $\tanh(\alpha\,u(g))$ for a suitable $u(g)$, making the profile shape contentless. The non-trivial content therefore resides in the \textit{composition law} and, for the $\tanh$ selection, in the projective quotient law $R(C)=R(x)R(y)$.
-
-\item \textbf{Cosmological restriction and theory drift.} The axioms are formulated for a selected cosmological response channel and do not establish black-hole, gravitational-wave, screening or cluster phenomenology. Earlier chameleon- and Bullet-Cluster claims belong to the superseded route and are not consequences of this theorem. In the active Route~3 reconstruction, $c_T=1$ has been confirmed only on the transverse-traceless family; scalar Hamiltonian stability, FLRW response, lensing and screening remain separate gates.
-
-\item \textbf{The continuous group classification and single-field restriction.} The proof relies on Acz\'el's representation theorem for continuous associative operations \cite{Aczel1966} and the classification of one-dimensional formal group laws \cite{Hazewinkel1978}. While these results are well-established, the physical applicability requires the assumption that the composition is \textit{one-dimensional} -- i.e., that there is a single relevant direction. This is a genuine limitation: the CRM itself (Paper~IV \cite{Geiger2026d}) introduces a vector sector alongside the scalar, and realistic modified gravity theories (e.g., Horndeski, beyond-Horndeski) generically have multiple coupled degrees of freedom. However, we note that the theorem applies to the \textit{scalar sector in isolation}: the CRM's scalar saturation channel $\Omega_\Phi(a) = \Phi_0 \tanh(k(a - a_{\mathrm{trans}}))$ is a one-dimensional response that satisfies the axioms independently of the vector sector. The multi-field extension (classifying multi-dimensional commutative group laws, including elliptic and Lubin-Tate formal groups) is an open mathematical problem that would strengthen the theorem but is not required for the scalar-sector result.
-
-\item \textbf{Boundary-collar freedom.} Smooth boundary behavior alone does not select $\mathrm{arctanh}$. The counter-collar $\phi_\varepsilon=\operatorname{arctanh}+\varepsilon x$ preserves a smooth positive boundary collar but changes the Abel coordinate. The uniqueness selection is therefore deliberately moved to D': once the projective quotient $R=(1+x)/(1-x)$ is required to multiply under composition, $\mathrm{arctanh}=\frac12\log R$ follows immediately and uniquely up to scale.
-\end{enumerate}
-
-\subsection{The No-Go theorem as a class-internal filter}
-
-Within the A--D+B'+$D^\pm$ framework, failure of D' means that the $\tanh$ CRM law is not selected as the projective normal form. Such a failure does not falsify the UV model; it locates it outside the projective CRM subclass or identifies a measurable D' defect. Theories satisfying Axioms~A--D together with B' and $D^\pm$ are constrained only to an Abel/collar saturation law. Theories satisfying these structural hypotheses and D' are constrained to $\tanh$ saturation in their cosmological response channel.
-
-\subsection{Relation to other frameworks}
-
-\textit{Swampland conjectures.} The de~Sitter swampland conjecture \cite{Obied2018} posits $|\nabla V|/V \geq c \sim \mathcal{O}(1)$ in any quantum gravity landscape, disfavoring a strict cosmological constant. The Saturation Theorem is complementary: it does not address the existence of de~Sitter vacua, but constrains the \textit{dynamical approach} to the late-time attractor. A CRM-type saturation with $\Phi_0 < \infty$ is compatible with the swampland bound, since the effective dark energy density $\rho_\Phi(a)$ evolves dynamically rather than being a fixed $\Lambda$.
-
-\textit{EFT of Dark Energy.} The effective field theory of dark energy \cite{Gubitosi2013} parametrizes deviations from $\Lambda$CDM at the level of the perturbed action. The Saturation Theorem operates at a different level: it constrains the \textit{background} response function, not the perturbative operator basis. A future task is to express the $\tanh$ saturation in the EFT-of-DE language, mapping the CRM parameters $(k, \Phi_0, \gamma)$ to the EFT operator coefficients $\{\alpha_i(t)\}$.
-
-\subsection{Outlook}
-
-Three directions are immediate:
-
-\begin{enumerate}
-\item \textbf{Parameter derivation.} The next step is to derive $k$, $\Phi_0$, and $\gamma$ from a specific UV completion. The most promising candidate is the LQG/holographic intersection, where the Barbero-Immirzi parameter and the holographic entropy bound may jointly fix the saturation parameters.
-
-\item \textbf{Multi-field extension.} Extending the theorem to theories with multiple saturation channels (e.g., scalar + vector in the CRM \cite{Geiger2026d}) requires the classification of multi-dimensional commutative group laws (the higher-dimensional analog of the Abel-equation reduction). This is mathematically richer and may yield constraints on the vector sector parameters $K_B$ and $\mathcal{F}$.
-
-\item \textbf{Black hole interior.} If the Saturation Theorem applies to black hole interiors (with the radial coordinate replacing the scale factor) and the projective boundary quotient is the correct interior collar, it predicts $\tanh$-type singularity resolution -- consistent with LQG bounce models \cite{Ashtekar2006} and the Planck star scenario \cite{Rovelli2014}.
-\end{enumerate}
-
-
-% ===================================================================
-% 9. CONCLUSION
-% ===================================================================
-\section{Conclusion}
-\label{sec:conclusion}
-
-We have proven a corrected Saturation Theorem: finite geometric capacity, cooperative reinforcement, monotone cosmic control, renormalization-group composition, signed response, and the reversible one-dimensional response-channel hypothesis $D^\pm$ reduce one-dimensional cosmological saturation to an Abel-coordinate boundary-collar structure. The $\tanh$ profile follows when the saturation boundary is additionally fixed by the projective double-boundary quotient assumption $R=(1+x)/(1-x)$.
-
-The theorem has three consequences:
-
-\begin{enumerate}
-\item The CRM's saturation ODE $dX/da = k(1-X^2)$ can be read as the \textit{projective normal form} of capacity-limited cooperative relaxation once the boundary quotient is fixed.
-
-\item Motifs from LQG, asymptotic safety, string theory, causal sets, and noncommutative geometry can be compared with the Abel/collar gates, but no external source-to-response homomorphism is derived here. The specific $\tanh$ representative additionally requires the projective quotient.
-
-\item The paper offers an interpretive framework in which quantum gravity is studied not only as metric quantization, but also as the theory of geometric order -- a transition from a pre-geometric quantum system to classical spacetime.
-\end{enumerate}
-
-The remaining open problem -- deriving the specific parameters $(k, \Phi_0, \gamma)$ and the projective boundary quotient from a UV completion -- is the analog of deriving the fine-structure constant from a theory of quantum electrodynamics. The theorem constrains the \textit{normal form} of any theory satisfying the stated hypotheses once the boundary quotient is fixed.
-
-\begin{quote}
-\textit{The saturation profile is constrained to the $\tanh$ type by scale coherence plus the projective boundary quotient; bare smooth boundary regularity gives the wider Abel-collar class.}
-\end{quote}
-
-
-% ===================================================================
-% AI DISCLOSURE
-% ===================================================================
-\begin{acknowledgments}
-This work was conducted as independent research without institutional funding. Public scientific-computing infrastructure was used throughout the CRM program.
-
-\textit{Tool use.} AI-based tools provided non-authorial process support for literature organization, drafting and code assistance, language editing, consistency checks, and \LaTeX/PDF quality assurance. Source selection, mathematical arguments, physical hypotheses, axiomatic choices, scientific interpretation, and final decisions were reviewed and retained by the author. The tools are not authors or co-authors, are not acknowledged as contributors, and did not serve as sources of truth or independent validation. The author takes full responsibility for the content.
-
-\textit{Funding information.} This research received no external funding.
-
-\textit{Data availability.} This paper is purely theoretical. The public CRM repository with analysis scripts, data products, and paper source files is available at \url{https://github.com/research-line/crm-cosmology}; the CRM I--IV Zenodo concept DOI is \href{https://doi.org/10.5281/zenodo.18728935}{10.5281/zenodo.18728935}.
-\end{acknowledgments}
-
-
-% ===================================================================
-% BIBLIOGRAPHY
-% ===================================================================
-\begin{thebibliography}{50}
-
-\bibitem{Geiger2026}
-L.~Geiger (2026).
-Game-Theoretic Cosmology and the Curvature Relaxation Model: Nash Equilibria Between Null Space and Spacetime Bubble.
-Companion paper (Paper~I).
-\url{https://github.com/research-line/crm-cosmology/tree/main/papers}.
-\href{https://doi.org/10.5281/zenodo.18728935}{doi:10.5281/zenodo.18728935}.
-
-\bibitem{Geiger2026b}
-L.~Geiger (2026).
-Eliminating the Dark Sector: Unifying the Curvature Relaxation Model with MOND.
-Companion paper (Paper~II).
-\href{https://doi.org/10.5281/zenodo.18728935}{doi:10.5281/zenodo.18728935}.
-
-\bibitem{Geiger2026c}
-L.~Geiger (2026).
-Microscopic Foundations of the Curvature Relaxation Model: From Quantum Geometry to Macroscopic Saturation.
-Companion paper (Paper~III).
-\href{https://doi.org/10.5281/zenodo.18728935}{doi:10.5281/zenodo.18728935}.
-
-\bibitem{Geiger2026d}
-L.~Geiger (2026).
-The Galactic--Cosmological Nexus: Connecting CRM to MOND Dynamics via Curvature Saturation.
-Companion paper (Paper~IV).
-\href{https://doi.org/10.5281/zenodo.18728935}{doi:10.5281/zenodo.18728935}.
-
-\bibitem{Donoghue1994}
-J.~F.~Donoghue (1994).
-General relativity as an effective field theory: The leading quantum corrections.
-\textit{Physical Review D}, 50(6), 3874.
-DOI: 10.1103/PhysRevD.50.3874.
-arXiv:gr-qc/9405057.
-
-\bibitem{Eichhorn2020}
-A.~Eichhorn,
-\textit{Asymptotically safe gravity},
-arXiv:2003.00044 (2020).
-
-\bibitem{EichhornHeld2018}
-A.~Eichhorn and A.~Held,
-\textit{Top mass from asymptotic safety},
-Phys.\ Lett.\ B \textbf{777}, 217--221 (2018).
-DOI: 10.1016/j.physletb.2017.12.040.
-arXiv:1707.01107.
-
-\bibitem{Weinberg1979}
-S.~Weinberg (1979).
-Ultraviolet divergences in quantum theories of gravitation.
-In S.~W.~Hawking \& W.~Israel (Eds.), \textit{General Relativity: An Einstein Centenary Survey}, pp.\ 790--831.
-Cambridge University Press.
-
-\bibitem{Reuter1998}
-M.~Reuter (1998).
-Nonperturbative evolution equation for quantum gravity.
-\textit{Physical Review D}, 57(2), 971.
-DOI: 10.1103/PhysRevD.57.971.
-arXiv:hep-th/9605030.
-
-\bibitem{Percacci2017}
-R.~Percacci (2017).
-\textit{An Introduction to Covariant Quantum Gravity and Asymptotic Safety}.
-World Scientific.
-
-\bibitem{Polchinski1998}
-J.~Polchinski (1998).
-\textit{String Theory}, Vols.~1--2.
-Cambridge University Press.
-
-\bibitem{Rovelli2004}
-C.~Rovelli (2004).
-\textit{Quantum Gravity}.
-Cambridge University Press.
-
-\bibitem{Thiemann2007}
-T.~Thiemann (2007).
-\textit{Modern Canonical Quantum General Relativity}.
-Cambridge University Press.
-
-\bibitem{Maldacena1999}
-J.~Maldacena (1998).
-The large-$N$ limit of superconformal field theories and supergravity.
-\textit{Adv.\ Theor.\ Math.\ Phys.}\ \textbf{2}, 231--252.
-[Reprinted in \textit{Int.\ J.\ Theor.\ Phys.}\ \textbf{38}, 1113--1133 (1999).]
-DOI: 10.4310/ATMP.1998.v2.n2.a1.
-arXiv:hep-th/9711200.
-
-\bibitem{Sorkin2003}
-R.~D.~Sorkin (2005).
-Causal sets: Discrete gravity.
-In \textit{Lectures on Quantum Gravity}, pp.\ 305--327.
-Springer.
-DOI: 10.1007/0-387-24992-3\_7.
-arXiv:gr-qc/0309009.
-
-\bibitem{Surya2019}
-S.~Surya (2019).
-The causal set approach to quantum gravity.
-\textit{Living Reviews in Relativity}, 22, 5.
-DOI: 10.1007/s41114-019-0023-1.
-
-\bibitem{Connes1994}
-A.~Connes (1994).
-\textit{Noncommutative Geometry}.
-Academic Press.
-
-\bibitem{Bekenstein1981}
-J.~D.~Bekenstein (1981).
-Universal upper bound on the entropy-to-energy ratio for bounded systems.
-\textit{Physical Review D}, 23(2), 287--298.
-DOI: 10.1103/PhysRevD.23.287.
-
-\bibitem{Almheiri2015}
-A.~Almheiri, X.~Dong, \& D.~Harlow (2015).
-Bulk locality and quantum error correction in AdS/CFT.
-\textit{Journal of High Energy Physics}, 2015, 163.
-DOI: 10.1007/JHEP04(2015)163.
-
-\bibitem{Aczel1966}
-J.~Acz\'el (1966).
-\textit{Lectures on Functional Equations and Their Applications}.
-Academic Press, New York.
-
-\bibitem{MesiarovaZemankova2015}
-A.~Mesiarov\'a-Zem\'ankov\'a (2015).
-Characterization of uninorms with continuous underlying t-norm and t-conorm by means of an extended ordinal sum.
-arXiv:1506.07820.
-DOI: 10.48550/arXiv.1506.07820.
-
-\bibitem{Grabisch2009}
-M.~Grabisch, J.-L.~Marichal, R.~Mesiar, \& E.~Pap (2009).
-Aggregation on bipolar scales.
-In \textit{Proceedings of the 30th Linz Seminar on Fuzzy Set Theory}, 46--51.
-
-\bibitem{Hazewinkel1978}
-M.~Hazewinkel (1978).
-\textit{Formal Groups and Applications}.
-Academic Press.
-
-\bibitem{Ashtekar2006}
-A.~Ashtekar, T.~Pawlowski, \& P.~Singh (2006).
-Quantum nature of the Big Bang.
-\textit{Physical Review Letters}, 96(14), 141301.
-DOI: 10.1103/PhysRevLett.96.141301.
-arXiv:gr-qc/0602086.
-
-\bibitem{Bojowald2008}
-M.~Bojowald (2008).
-Loop quantum cosmology.
-\textit{Living Reviews in Relativity}, 11, 4.
-DOI: 10.12942/lrr-2008-4.
-
-\bibitem{Bonanno2002}
-A.~Bonanno \& M.~Reuter (2002).
-Cosmology of the Planck era from a renormalization group for quantum gravity.
-\textit{Physical Review D}, 65(4), 043508.
-DOI: 10.1103/PhysRevD.65.043508.
-arXiv:hep-th/0106133.
-
-\bibitem{Ryu2006}
-S.~Ryu \& T.~Takayanagi (2006).
-Holographic derivation of entanglement entropy from the anti-de~Sitter space/conformal field theory correspondence.
-\textit{Physical Review Letters}, 96(18), 181602.
-DOI: 10.1103/PhysRevLett.96.181602.
-arXiv:hep-th/0603001.
-
-\bibitem{deBoer2000}
-J.~de Boer, E.~P.~Verlinde, \& H.~L.~Verlinde (2000).
-On the holographic renormalization group.
-\textit{Journal of High Energy Physics}, 2000(08), 003.
-DOI: 10.1088/1126-6708/2000/08/003.
-arXiv:hep-th/9912012.
-
-
-\bibitem{Yang1952}
-C.~N.~Yang (1952).
-The spontaneous magnetization of a two-dimensional Ising model.
-\textit{Physical Review}, 85, 808--816.
-DOI: 10.1103/PhysRev.85.808.
-
-\bibitem{WilsonKogut1974}
-K.~G.~Wilson \& J.~Kogut (1974).
-The renormalization group and the $\epsilon$ expansion.
-\textit{Physics Reports}, 12(2), 75--199.
-DOI: 10.1016/0370-1573(74)90023-4.
-
-\bibitem{Meissner2004}
-K.~A.~Meissner (2004).
-Black-hole entropy in Loop Quantum Gravity.
-\textit{Classical and Quantum Gravity}, 21(22), 5245.
-DOI: 10.1088/0264-9381/21/22/015.
-arXiv:gr-qc/0407052.
-
-\bibitem{Rovelli2014}
-C.~Rovelli \& F.~Vidotto (2014).
-Planck stars.
-\textit{International Journal of Modern Physics D}, 23(12), 1442026.
-DOI: 10.1142/S0218271814420267.
-arXiv:1401.6562.
-
-\bibitem{PDG2024}
-S.~Navas et~al. (Particle Data Group) (2024).
-Review of Particle Physics.
-\textit{Physical Review D}, 110, 030001.
-DOI: 10.1103/PhysRevD.110.030001.
-
-\bibitem{Obied2018}
-G.~Obied, H.~Ooguri, L.~Spodyneiko, \& C.~Vafa (2018).
-De Sitter Space and the Swampland.
-arXiv:1806.08362.
-
-\bibitem{Gubitosi2013}
-G.~Gubitosi, F.~Piazza, \& F.~Vernizzi (2013).
-The Effective Field Theory of Dark Energy.
-\textit{Journal of Cosmology and Astroparticle Physics}, 2013(02), 032.
-DOI: 10.1088/1475-7516/2013/02/032.
-arXiv:1210.0201.
-
-\bibitem{Ambjorn2005}
-J.~Ambj\o{}rn, J.~Jurkiewicz, \& R.~Loll (2005).
-The spectral dimension of the universe is scale dependent.
-\textit{Physical Review Letters}, 95(17), 171301.
-DOI: 10.1103/PhysRevLett.95.171301.
-arXiv:hep-th/0505113.
-
-\bibitem{Loll2020}
-R.~Loll (2020).
-Quantum gravity from causal dynamical triangulations: a review.
-\textit{Classical and Quantum Gravity}, 37(1), 013002.
-DOI: 10.1088/1361-6382/ab57c7.
-arXiv:1905.08669.
-
-\bibitem{HartnollYang2025}
-S.~A.~Hartnoll \& M.~Yang (2025).
-The conformal primon gas at the end of time.
-\textit{Journal of High Energy Physics}, 2025(07), 281.
-DOI: 10.1007/JHEP07(2025)281.
-arXiv:2502.02661.
-
-\bibitem{Julia1990}
-B.~L.~Julia (1990).
-Statistical theory of numbers.
-In J.~M.~Luck, P.~Moussa, \& M.~Waldschmidt (Eds.), \textit{Number Theory and Physics},
-Springer Proceedings in Physics, Vol.~47, pp.\ 276--293.
-Springer-Verlag, Berlin.
-
-\bibitem{PapadopoulosTroyanov2008}
-A.~Papadopoulos \& M.~Troyanov (2008).
-Harmonic symmetrization of convex sets and of Finsler structures, with applications to Hilbert geometry.
-arXiv:0807.0335.
-
-\bibitem{RainioVuorinen2023}
-O.~Rainio \& M.~Vuorinen (2023).
-Hilbert metric in the unit ball.
-arXiv:2303.03753.
-
-\bibitem{FendleyLudwigSaleur1995}
-P.~Fendley, A.~W.~W.~Ludwig, \& H.~Saleur (1995).
-Exact conductance through point contacts in the $\nu=1/3$ fractional quantum Hall effect.
-\textit{Physical Review Letters}, 74, 3005--3008.
-DOI: 10.1103/PhysRevLett.74.3005. arXiv:cond-mat/9408068.
-
-\bibitem{GhoshalZamolodchikov1994}
-S.~Ghoshal \& A.~B.~Zamolodchikov (1994).
-Boundary S matrix and boundary state in two-dimensional integrable quantum field theory.
-\textit{International Journal of Modern Physics A}, 9, 3841--3886.
-DOI: 10.1142/S0217751X94001552. arXiv:hep-th/9306002.
-
-\bibitem{KostrykinSchrader2001}
-V.~Kostrykin \& R.~Schrader (2001).
-The generalized star product and the factorization of scattering matrices on graphs.
-\textit{Journal of Mathematical Physics}, 42, 1563--1598.
-DOI: 10.1063/1.1354641. arXiv:math-ph/0008022.
-
-\bibitem{FendleySaleurZamolodchikov1993}
-P.~Fendley, H.~Saleur, \& A.~B.~Zamolodchikov (1993).
-Massless flows II: The exact S-matrix approach.
-\textit{International Journal of Modern Physics A}, 8, 5751--5778.
-DOI: 10.1142/S0217751X93002277. arXiv:hep-th/9304051.
-
-\bibitem{HeJiangLiu2026}
-Y.~He, Y.~Jiang, \& Y.~Liu (2026).
-Fusion of integrable defects and the defect $g$-function.
-arXiv preprint arXiv:2605.20688v1.
-
-\bibitem{DelfinoMussardoSimonetti1994b}
-G.~Delfino, G.~Mussardo, \& P.~Simonetti (1994).
-Scattering theory and correlation functions in statistical models with a line of defect.
-\textit{Nuclear Physics B}, 432, 518--550.
-DOI: 10.1016/0550-3213(94)90032-9. arXiv:hep-th/9409076.
-
-\bibitem{Selberg1956}
-A.~Selberg (1956).
-Harmonic analysis and discontinuous groups in weakly symmetric Riemannian spaces with applications to Dirichlet series.
-\textit{Journal of the Indian Mathematical Society}, 20, 47--87.
-DOI: 10.18311/JIMS/1956/16985.
-
-\bibitem{Ungar2007}
-A.~A.~Ungar (2007).
-Einstein's velocity addition law and its hyperbolic geometry.
-\textit{Computers \& Mathematics with Applications}, 53(8), 1228--1250.
-DOI: 10.1016/j.camwa.2006.05.028.
+Here $u_*=u(a_*)$. For $w_+=w_-$ this is constant. Otherwise there is a unique zero precisely when $a_*\exp[-2u_*/(3(w_--w_+))]\in A$. Vacuum and dust already exhibit this law in logarithmic scale factor. The affine clock in the CRM ansatz requires a separate explanation.
+
+\subsection{Temperature versus scale factor}
+For an adiabatically expanding thermal sector assume comoving entropy conservation in the form $g_{*s}(T)a^3 T^3=\mathrm{const}$, with positive $g_{*s}$ and $T$. Comparing to a reference temperature $T_*=T(a_*)$ defines two dimensionless coordinates
+\begin{align}
+ u_a&=\ln(a/a_*),\qquad u_T=\ln(T_*/T),\\
+ u_T&=u_a+\tfrac13\ln[g_{*s}(T)/g_{*s}(T_*)].
+ \label{eq:clocks}
+\end{align}
+For a nonconstant rapidity to be affine in both variables on the same interval they must be related by a nonsingular affine map. This follows by eliminating the rapidity between its two affine expressions. Conversely, for two clocks so related, affinity in one implies affinity in the other. Constant $g_{*s}$ is sufficient for equivalence. Variation alone need not separate the clocks. Even a varying $\ln g_{*s}$ that is affine in $u_a$ gives the same test provided the resulting $u_T$ has nonzero slope. If $u_T(u_a)$ has a nonzero second derivative at an interior point of the test interval, no nonconstant rapidity can be affine in both clocks on that interval. These logarithmic clocks differ from $a$ itself.
+
+There is a direct local test of this degeneracy. Write $p=\dd\ln g_{*s}/\dd\ln T$ on a differentiable branch with $T$ as coordinate, assuming $p\ne-3$ throughout. Differentiating the entropy relation gives
+\begin{equation}
+ \frac{\dd u_a}{\dd u_T}=1+\frac{p}{3},
+ \qquad
+ \frac{\dd u_T}{\dd u_a}=\frac{1}{1+p/3}.
+ \label{eq:jacobian}
+\end{equation}
+Thus a power law $g_{*s}\propto(T/T_*)^p$ with constant $p\ne-3$ is degenerate on its interval, even for $p\ne0$. At constant $p=3$, for example, $u_T=u_a/2$ if the reference lies in the interval. A nonconstant $p$ on a connected regular branch breaks the degeneracy.
+
+\paragraph*{The thermal equation of state.}
+In natural units take a single equilibrium sector at vanishing chemical potentials. Let its positive entropy density be $s_{\rm th}\propto g_{*s}T^3$, with $s_{\rm th}=\dd P/\dd T$, $\rho=Ts_{\rm th}-P$ and $\dd s_{\rm th}/\dd T>0$. Thus $\dd\rho/\dd T=T\,\dd s_{\rm th}/\dd T$. On this branch,
+\begin{equation}
+ c_s^2=\frac{\dd P}{\dd\rho}=\frac{1}{3+p},
+ \qquad \frac{\dd u_T}{\dd u_a}=3 c_s^2 .
+ \label{eq:sound}
+\end{equation}
+The last equality uses conservation of comoving entropy in this sector. For example, the central values $c_s^2=0.144$ at both 145 and 150 MeV in the $(2+1)$-flavor QCD calculation~\cite[Table~I]{Hot} give $3c_s^2=0.432$. The full thermal plasma includes other species.
+
+As a separate check, take the central $g_{*s}$ column of the Standard Model table of Saikawa and Shirai~\cite[Appendix~A]{SM}. Between $T_h>T_l$ let $w=\ln(T_h/T_l)$ and $B=\ln[g_{*s}(T_h)/g_{*s}(T_l)]/3$. The secant on cooling is
+\begin{equation}
+ \frac{\Delta u_T}{\Delta u_a}=\frac{w}{w+B}.
+ \label{eq:secant}
+\end{equation}
+For all 264 adjacent pairs with both endpoints in $[100,400]$ MeV this ranges from about $0.492$ to $0.903$. The minimum straddles the change of prescription at 120 MeV in Eqs.~(3.76) and (3.78) of Ref.~\cite{SM}. Using all 261 pairs four grid steps apart in the same interval raises the minimum to about $0.633$. Grid differences near a matching point cannot be read as a physical minimum of the sound speed. These central-value checks provide neither a continuum bound nor an uncertainty estimate. Thermal QCD alone does not determine a late-time vacuum response.
+
+\subsection{The signed profile and the density}
+Let $a=1/(1+z)$ with $a=1$ today. Consider a spatially flat background with dimensionless matter and radiation densities $m>0$, $r\ge0$, $m+r<1$, in units of today's critical density. Define
+\begin{align}
+ E &= H/H_0>0,\quad H_0>0,\quad K=1-m-r,\\
+ M(a)&=m a^{-3}+r a^{-4},\qquad X=E^2-M(a).
+ \label{eq:background}
+\end{align}
+Here and below $X$ denotes the residual density. In Eq.~\eqref{eq:background} matter and radiation are separately conserved. In Paper~I of the CRM series~\cite{Series} the late-time fit uses $r=0$. We retain $r$ in the following algebra. With $k>0$ and $t=a_c$ finite, write
+\begin{align}
+ x(a)&=\tanh[k(a-t)],\qquad s=\tanh(kt),\\
+ F_c(a)&=\frac{x(a)+s}{1+s},
+ \qquad S(a)=\frac{F_c(a)}{F_c(1)},\qquad X=K S(a).
+ \label{eq:density}
+\end{align}
+Thus $F_c(0)=0$ is an extrapolated normalization. The shift and rescaling change the differential equation. In particular $F_c'=k(1-x^2)/(1+s)$ and $S'>0$. For a positive residual interpreted as a separately conserved effective fluid on $a>0$,
+\begin{equation}
+ w_X=-1-\frac{aX'}{3X}=-1-\frac{aS'}{3S}<-1.
+ \label{eq:w}
+\end{equation}
+This sign is conditional on Eq.~\eqref{eq:density}. It is neither an inference about a kinetic term nor a result for an interacting sector. For comparison, a linear parametrization $w(a)=w_0+w_a(1-a)$ with the illustrative values $w_0=-0.85$, $w_a=-0.35$ crosses $-1$ at $a=4/7$ and is below $-1$ for smaller $a$. Those numbers cannot characterize Eq.~\eqref{eq:w} over the whole interval.
+
+\paragraph*{Observational scope.}
+The DESI DR2 comparison of a two-parameter varying equation of state with flat $\Lambda$CDM depends on the data combination~\cite[Table~VI]{DESI}. For DESI alone the reported improvement in $\chi^2_{\rm MAP}$ is $4.7$. With cosmic microwave background data it is $12.5$, and with Pantheon+, Union3 or DES year-five supernovae added in turn it is $10.7$, $17.4$ or $21.0$. These numbers refer to the specified two-parameter comparison. They provide no CRM likelihood or significance for this theorem.
+
+\section{Two expansion values and a prediction}\label{sec:observational}
+We compare Eq.~\eqref{eq:density} with the exponential activation of a term linear in $H$, motivated by studies of QCD vacuum energy~\cite{VwZ,Lee}. After normalizing at the present epoch, the second template is
+\begin{align}
+ X&=K E\,G(z),&
+ G(z)&=\frac{1+\exp(-q/d)}{1+\exp((z-q)/d)} .
+ \label{eq:exp}
+\end{align}
+Here $q$ is finite, $d>0$, and $G(0)=1$. This convention for the ratio cancels any prefactor fixed at a different epoch. The positive solution is $E=(KG+\sqrt{K^2G^2+4M})/2$. This comparison concerns backgrounds. It supplies no composition law for the microscopic QCD vacuum.
+
+Assume exact positive measurements of $E$ at two distinct positive redshifts, with $H_0,m,r$ independently known. These assumptions allow one to test each template without taking derivatives of the data. In particular a radial distance in sound-horizon units requires additional calibration. The two measured residuals are transformed differently for the two tests.
+
+\subsection{The shifted CRM response}
+Order the samples by increasing scale factor $0<a_1<a_2<1$. Put $s_i=X(a_i)/K$. With $Y(a)=e^{2ka}$, $T=e^{2kt}$, $Y_i=Y(a_i)$ and $Y_3=Y(1)$, Eq.~\eqref{eq:density} becomes
+\begin{equation}
+ S(a)=\frac{Y(a)-1}{Y(a)+T}\frac{Y_3+T}{Y_3-1}.
+\end{equation}
+\begin{proposition}[Two values of the CRM profile]\label{prop:twoC}
+A finite pair $k>0$, $t\in\RR$ exists and is unique exactly under the following tests, applied in order. First, $0<s_1<s_2<1$. Second,
+\begin{equation}
+ D_s=\frac{s_2(1-s_1)}{s_1(1-s_2)}
+   >\frac{a_2(1-a_1)}{a_1(1-a_2)} .
+\end{equation}
+Third, for the unique positive solution $k$ of
+\begin{equation}
+ D_s=\frac{\sinh(k a_2)\sinh(k(1-a_1))}
+           {\sinh(k a_1)\sinh(k(1-a_2))}
+ \label{eq:fitC}
+\end{equation}
+require $1<U<Y_3/Y_1$, where $U=s_1(Y_3-1)/(Y_1-1)$.
+\end{proposition}
+\begin{proof}
+Divide $S$ by $1-S$ to obtain
+\[
+ \frac{S(a)}{1-S(a)}
+ =\frac{Y(a)-1}{Y_3-Y(a)}\frac{Y_3+T}{1+T}.
+\]
+Taking the ratio cancels $T$ and gives Eq.~\eqref{eq:fitC}. Its right-hand side increases strictly from the stated threshold to infinity. Indeed each ratio of the two hyperbolic sines with the larger length in the numerator increases, since $\ell\coth(k\ell)$ increases in $\ell>0$ by $\sinh(2k\ell)>2k\ell$. Finally $U=(Y_3+T)/(Y_1+T)$ decreases strictly from $Y_3/Y_1$ to one as $T$ increases from zero to infinity. Thus
+\[
+ T=\frac{Y_3-UY_1}{U-1},\qquad t=\frac{\ln T}{2k}.
+\]
+The first value is matched by construction and the odds identity fixes the second. Both determine a unique positive $E$.
+\end{proof}
+
+\subsection{The exponential activation}
+Reverse the ordering to $0<z_1<z_2$. Put $g_i=X(z_i)/(K E(z_i))$, $W_i=1/g_i-1$ when $g_i>0$.
+\begin{proposition}[Two values of the exponential profile]\label{prop:twoG}
+A finite pair $d>0$, $q\in\RR$ exists and is unique exactly when $0<g_2<g_1<1$, $W_2/W_1>z_2/z_1$, and the positive solution $v$ of
+\begin{equation}
+ \frac{W_2}{W_1}=\frac{\exp(vz_2)-1}{\exp(vz_1)-1}
+ \label{eq:fitG}
+\end{equation}
+gives $0<A=W_1/(\exp(vz_1)-1)<1$.
+\end{proposition}
+\begin{proof}
+Equation~\eqref{eq:exp} gives $W=A(\exp(vz)-1)$ with $v=1/d$ and $A=1/(1+e^{q/d})$. The right-hand side of Eq.~\eqref{eq:fitG} increases strictly from $z_2/z_1$ to infinity. Its logarithmic derivative is the difference of $z/(1-e^{-vz})$ at $z_2$ and $z_1$, positive because $e^{vz}>1+vz$ for $v,z>0$. This recovers $d$ and $q=d\ln(1/A-1)$. The positive quadratic root then recovers both measured values.
+\end{proof}
+
+\subsection{A pair shared by the two models}
+Each admissible pair fixes a prediction at a third distinct positive redshift within its template. A narrower parameter range requires an additional check of the solution. The same two measurements can, however, fit both. Set $m=0.31$, $r=0$, $k=4$, $t=0.45$ and use the exact CRM predictions at $z_1=2/5$, $z_2=1$ as inputs. Then $g_i=S(a_i)/E(z_i)$ with $a_i=1/(1+z_i)$ in redshift order. Substitution gives
+\begin{align}
+ 0.74225&<g_1<0.74227,\qquad 0.35003<g_2<0.35006,\\
+ 5.3473&<W_2/W_1<5.3474.
+\end{align}
+Subtract $W_2/W_1$ from the right-hand side of Eq.~\eqref{eq:fitG}. The difference is negative at $v=2.0588$ and positive at $2.0589$. Over this bracket $0.2715<A<0.2717$, so the second solution exists. Its parameters are approximately $q=0.47918$, $d=0.48572$. At $z=0.72$ the predicted rates instead satisfy
+\begin{align}
+ 1.44575&<E_{\rm CRM}<1.44576,\\
+ 1.4478&<E_{\rm EXP}<1.4481 .
+\end{align}
+These enclosures use outward rounding at 420-bit working precision, with the full bracket in $v$ for the second model. The curves differ even though both also obey $E(0)=1$ when the argument is redshift. The difference changes sign, as Fig.~\ref{fig:pair} shows. This synthetic construction gives no detection threshold for real measurements.
+
+\subsection{A local distinction between the clocks}
+For a $C^3$ profile with nonzero derivative use the Schwarzian derivative $\mathcal S_a(f)=f'''/f'-(3/2)(f''/f')^2$. Direct substitution gives the chain rule
+\[
+ \mathcal S_a(f\circ h)=(\mathcal S f\circ h)(h')^2+\mathcal S_a h .
+\]
+The Schwarzian vanishes for nonsingular fractional linear maps away from a pole, while $\mathcal S_a(\exp(ca))=-c^2/2$ for $c\ne0$. Both profiles are fractional linear in their respective exponentials and $z(a)=1/a-1$ is fractional linear. Hence
+\begin{align}
+ \mathcal S_a(S)&=-2k^2,\qquad
+ \mathcal S_a(G\circ z)=-\frac{1}{2d^2a^4}.
+\end{align}
+No fixed nonsingular fractional linear change of response relates these two profiles on any open interval. They act on different residuals, $X/K$ and $X/(KE)$. The Schwarzian comparison alone therefore cannot decide between two expansion histories.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=3.45cm,y=5cm,font=\footnotesize]
+\foreach \y in {-0.4,-0.2,0,0.2} {
+  \draw[CRMink!18] (0,\y)--(2,\y);
+  \node[left,inner sep=2pt] at (0,\y) {$\y$};}
+\foreach \x in {0,0.4,1,1.5,2} {
+  \draw[CRMink!14] (\x,-0.45)--(\x,0.2);
+  \node[below] at (\x,-0.45) {$\x$};}
+\draw[CRMink!65] (0,0)--(2,0);
+\draw[CRMteal,very thick] plot coordinates {(0,0)(0.01,-0.014684)(0.02,-0.028355)(0.03,-0.041028)(0.04,-0.052718)(0.05,-0.063443)(0.06,-0.073219)
+(0.07,-0.082063)(0.08,-0.089992)(0.09,-0.097025)(0.1,-0.103181)(0.11,-0.108478)(0.12,-0.112937)(0.13,-0.116578)
+(0.14,-0.119423)(0.15,-0.121493)(0.16,-0.122812)(0.17,-0.123403)(0.18,-0.123291)(0.19,-0.122501)(0.2,-0.121058)
+(0.21,-0.11899)(0.22,-0.116323)(0.23,-0.113085)(0.24,-0.109306)(0.25,-0.105013)(0.26,-0.100237)(0.27,-0.095009)
+(0.28,-0.089357)(0.29,-0.083314)(0.3,-0.076911)(0.31,-0.070179)(0.32,-0.063149)(0.33,-0.055854)(0.34,-0.048325)
+(0.35,-0.040594)(0.36,-0.032692)(0.37,-0.024651)(0.38,-0.016501)(0.39,-0.008274)(0.4,0)(0.41,0.008292)
+(0.42,0.016572)(0.43,0.024813)(0.44,0.032985)(0.45,0.041063)(0.46,0.049019)(0.47,0.056829)(0.48,0.064468)
+(0.49,0.071913)(0.5,0.079142)(0.51,0.086133)(0.52,0.092866)(0.53,0.099322)(0.54,0.105484)(0.55,0.111334)
+(0.56,0.116858)(0.57,0.122042)(0.58,0.126872)(0.59,0.131337)(0.6,0.135426)(0.61,0.139131)(0.62,0.142443)
+(0.63,0.145356)(0.64,0.147864)(0.65,0.149964)(0.66,0.151651)(0.67,0.152924)(0.68,0.153782)(0.69,0.154226)
+(0.7,0.154256)(0.71,0.153875)(0.72,0.153087)(0.73,0.151894)(0.74,0.150303)(0.75,0.148319)(0.76,0.145949)
+(0.77,0.1432)(0.78,0.140081)(0.79,0.1366)(0.8,0.132767)(0.81,0.128591)(0.82,0.124083)(0.83,0.119254)
+(0.84,0.114116)(0.85,0.10868)(0.86,0.102957)(0.87,0.096961)(0.88,0.090705)(0.89,0.084199)(0.9,0.077459)
+(0.91,0.070497)(0.92,0.063325)(0.93,0.055957)(0.94,0.048407)(0.95,0.040687)(0.96,0.032811)(0.97,0.024791)
+(0.98,0.016641)(0.99,0.008373)(1,0)(1.01,-0.008466)(1.02,-0.017012)(1.03,-0.025626)(1.04,-0.034297)
+(1.05,-0.043013)(1.06,-0.051763)(1.07,-0.060536)(1.08,-0.069321)(1.09,-0.078108)(1.1,-0.086887)(1.11,-0.095648)
+(1.12,-0.104383)(1.13,-0.113081)(1.14,-0.121734)(1.15,-0.130334)(1.16,-0.138873)(1.17,-0.147343)(1.18,-0.155738)
+(1.19,-0.164049)(1.2,-0.172271)(1.21,-0.180397)(1.22,-0.188421)(1.23,-0.196338)(1.24,-0.204142)(1.25,-0.211829)
+(1.26,-0.219394)(1.27,-0.226832)(1.28,-0.234141)(1.29,-0.241315)(1.3,-0.248352)(1.31,-0.255248)(1.32,-0.262002)
+(1.33,-0.268609)(1.34,-0.275069)(1.35,-0.281379)(1.36,-0.287537)(1.37,-0.293541)(1.38,-0.299391)(1.39,-0.305086)
+(1.4,-0.310624)(1.41,-0.316004)(1.42,-0.321228)(1.43,-0.326293)(1.44,-0.331201)(1.45,-0.335951)(1.46,-0.340544)
+(1.47,-0.344979)(1.48,-0.349258)(1.49,-0.353381)(1.5,-0.35735)(1.51,-0.361165)(1.52,-0.364826)(1.53,-0.368337)
+(1.54,-0.371697)(1.55,-0.374908)(1.56,-0.377973)(1.57,-0.380891)(1.58,-0.383666)(1.59,-0.386298)(1.6,-0.388791)
+(1.61,-0.391145)(1.62,-0.393362)(1.63,-0.395445)(1.64,-0.397396)(1.65,-0.399217)(1.66,-0.400909)(1.67,-0.402476)
+(1.68,-0.403919)(1.69,-0.405241)(1.7,-0.406443)(1.71,-0.407529)(1.72,-0.4085)(1.73,-0.40936)(1.74,-0.410109)
+(1.75,-0.410751)(1.76,-0.411287)(1.77,-0.411721)(1.78,-0.412055)(1.79,-0.41229)(1.8,-0.412429)(1.81,-0.412475)
+(1.82,-0.41243)(1.83,-0.412296)(1.84,-0.412075)(1.85,-0.41177)(1.86,-0.411383)(1.87,-0.410916)(1.88,-0.410371)
+(1.89,-0.409751)(1.9,-0.409058)(1.91,-0.408293)(1.92,-0.40746)(1.93,-0.406559)(1.94,-0.405593)(1.95,-0.404565)
+(1.96,-0.403476)(1.97,-0.402328)(1.98,-0.401122)(1.99,-0.399862)(2,-0.398549)};
+\foreach \x in {0,0.4,1} \fill[CRMink] (\x,0) circle (1.7pt);
+\fill[CRMgold] (0.72,0.153087) circle (1.9pt);
+\draw[CRMgold] (0.72,0.153087)--(0.98,0.18);
+\node[right,CRMgold,inner sep=1pt] at (0.98,0.18) {$z=0.72$};
+\node[anchor=west] at (0,0.284) {$100(E_{\rm EXP}/E_{\rm CRM}-1)$};
+\node at (1,-0.58) {$z$};
+\end{tikzpicture}
+\caption{A synthetic comparison at fixed matter density. The vertical axis gives the percentage difference in expansion rates. The dark dots show the calibration at zero and the two values used to determine the exponential model. The colored point at $z=0.72$ is a prediction. Its ordinate is about $0.153\%$. No measurements enter this construction.}
+\label{fig:pair}
+\end{figure}
+
+\section{What would test the proposal?}\label{sec:discussion}
+An observational claim needs more information than the normal form. Table~\ref{tab:parameter_thresholds} distinguishes equations one can check directly from the measurements needed to use them.
+
+\begin{table*}[t]
+\caption{Tests and their domains. The symbol $t$ in the CRM row denotes the dimensionless transition scale factor. In the rate condition $X$ denotes the signed mean. Rates have units of inverse time. No fit errors or significance cutoffs follow from the saturation theorem.}
+\label{tab:parameter_thresholds}
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}p{0.194\textwidth}p{0.331\textwidth}p{0.405\textwidth}@{}}
+\toprule
+Claim & Decisive relation & Required input and interpretation\\
+\midrule
+Scalar reduction & Lemma~\ref{lem:scalar} on every product of fibers & Two identical projected input pairs with distinct admissibility or distinct projected outputs suffice to refute exact descent.\\[2pt]
+Global projectivity & $m_b(y)R(y)=1$ over the positive half-interval & A fixed observable and a smooth generator with simple endpoint zeros under the signed group assumptions. A finite sample tests only the measured pairs.\\[2pt]
+Affine rapidity & $G_u=c$ throughout the interval & An independently fixed clock and differentiable response in $I$. A nonconstant $G_u$ rules out that clock for a constant slope.\\[2pt]
+Two-state dynamics & $\Gamma/H\ge ka(1+X)$ almost everywhere & A prescribed rate sum and matched initial law for the signed mean. No universal microscopic rate is predicted.\\[2pt]
+CRM background & $k,t$ from Proposition~\ref{prop:twoC} & Exact calibrated values under Eq.~\eqref{eq:background}. A data analysis must propagate the joint uncertainty in the calibration and measurements.\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph*{Bounds and information.}
+A bound on the response is weak even together with exact projectivity. For integer $n\ge1$ put $x_n(s)=\tanh(ns)$ on $\RR$. The amplitudes are bounded by one and the quotient multiplies under addition of arguments. Yet $x_n'(0)=n$. No uniform gradient bound or regularity of a dynamical field equation follows from these properties alone. Similarly, on $\RR^2$ with addition the map $(a,b)\mapsto\tanh a$ preserves composition exactly and discards the entire second coordinate. A scalar law alone implies no conservation of microscopic information.
+
+\paragraph*{Scale and uncertainty.}
+Densities obtained by subtracting a matter term can be sensitive to the calibration at high redshift. Close to either endpoint, the logarithm of $R$ amplifies small errors since $(\ln R)'=2/(1-x^2)$. Fitting a noisy reconstruction and testing the fitted clock on the same points would mix parameter selection and prediction. A physical comparison requires a likelihood on observables with common nuisance parameters, covariance and a specified prediction sample.
+
+\section{Conclusion}\label{sec:conclusion}
+A smooth saturation boundary still admits nonprojective responses. The normal derivative along that boundary determines the uniform projective error up to a sharp factor of three. The criterion requires information beyond any fixed compact interior window. At the level of a measured quantity the first question is whether the projected law exists at all. The two-port example shows how a change from amplitude to intensity can destroy it.
+
+For CRM the distinction between the signed response and the density shift fixes the conditional sign in Eq.~\eqref{eq:w}. It also changes the observable to which a projective test could be applied. A derivation from quantum gravity would have to provide the response, its composition, the physical evolution in the stated clock and the coupling to the expansion. Neither the agreement of two calibrated expansion values nor a common hyperbolic tangent shape supplies that derivation.
+
+\paragraph*{Data and reproducibility.}
+The expansion example is synthetic. The thermal check uses the published central values in Refs.~\cite{Hot,SM}, in particular column four of \texttt{standardmodel2018.dat}. The explicit two-point example is specified by its rational inputs and the bracket for $v$. Figure~\ref{fig:deform} uses the dimensionless shape in Eq.~\eqref{eq:bump}. Numerical checks include symbolic differentiation, high-precision arithmetic and interval enclosures. Versioned texts are archived under the \href{https://doi.org/10.5281/zenodo.19036188}{Paper V DOI}. The \href{https://github.com/research-line/crm-cosmology}{series repository} provides supplementary material. No new observational fit is reported here.
+
+\paragraph*{Funding.}
+The work received no institutional funding.
+
+\section*{AI disclosure}
+AI systems were used extensively in research discussions, source analysis, mathematical derivations, code development, numerical checks, writing, translation and typesetting. Quality assurance included separate critical reviews of selected statements by models from different providers, comparisons of the two language versions and reproducible calculations with recorded results and checksums. The revision used OpenAI Codex and Google Gemini. These checks do not constitute external peer review. The author is responsible for the published content.
+
+\begin{thebibliography}{99}
+
+\bibitem{Series}
+L. Geiger, The Curvature Relaxation Model: A Four-Paper Program for Geometric Cosmology Without the Dark Sector,
+\href{https://doi.org/10.5281/zenodo.25166700}{Zenodo, v8.5 (2026)}.
+
+\bibitem{Previous}
+L. Geiger, The Saturation Theorem: Axiomatic Constraints on Quantum Gravity from Cosmological Relaxation,
+\href{https://doi.org/10.5281/zenodo.21318729}{Zenodo, v4.4 (2026)}.
+
+\bibitem{Star}
+C. R. Schwarze, D. S. Simon, A. D. Manni, A. Ndao, and A. V. Sergienko, Finite-element assembly approach of optical quantum walk networks, \href{https://arxiv.org/abs/2405.08884v1}{arXiv:2405.08884v1}.
+
+\bibitem{Cui}
+Z.-F. Cui et al., Effective charge from lattice QCD, \href{https://arxiv.org/abs/1912.08232v1}{arXiv:1912.08232v1}.
+
+\bibitem{CSR}
+S. J. Brodsky and H. J. Lu, Optimal Renormalization Scales and Commensurate Scale Relations, \href{https://arxiv.org/abs/hep-ph/9601301v1}{arXiv:hep-ph/9601301v1}.
+
+\bibitem{Aczel}
+J. Aczél, Sur les opérations définies pour nombres réels,
+\href{https://doi.org/10.24033/bsmf.1396}{Bull. Soc. Math. France \textbf{76}, 59--64 (1948)}.
+
+\bibitem{Glueck}
+J. Glück, Square roots and continuity in strictly linearly ordered semigroups on real intervals, \href{https://arxiv.org/abs/1402.7297v1}{arXiv:1402.7297v1}.
+
+\bibitem{Hyers}
+D. H. Hyers, On the Stability of the Linear Functional Equation,
+\href{https://doi.org/10.1073/pnas.27.4.222}{Proc. Natl. Acad. Sci. USA \textbf{27}, 222--224 (1941)},
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC1078310/}{PMC1078310}.
+
+\bibitem{Tong}
+D. Tong, Statistical Physics, \href{https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S5.html}{Sec.~5, Phase Transitions}, University of Cambridge.
+
+\bibitem{Shiraishi2018}
+N. Shiraishi, K. Funo, and K. Saito, Speed Limit for Classical Stochastic Processes, \href{https://arxiv.org/abs/1802.06554v1}{arXiv:1802.06554v1}.
+
+\bibitem{APS}
+A. Ashtekar, T. Pawlowski, and P. Singh, Quantum Nature of the Big Bang: Improved dynamics, \href{https://arxiv.org/abs/gr-qc/0607039v2}{arXiv:gr-qc/0607039v2}.
+
+\bibitem{LQA}
+R. Liu, J. Quintin, and N. Afshordi, Ultraviolet Completion of the Big Bang in Quadratic Gravity, \href{https://arxiv.org/abs/2510.18733v2}{arXiv:2510.18733v2}.
+
+\bibitem{Ever}
+S. Das, A. Nasiri, and Y. K. Yazdi, Aspects of Everpresent $\Lambda$ (I): A Fluctuating Cosmological Constant from Spacetime Discreteness, \href{https://arxiv.org/abs/2304.03819v2}{arXiv:2304.03819v2}.
+
+\bibitem{Obied}
+G. Obied, H. Ooguri, L. Spodyneiko, and C. Vafa, De Sitter Space and the Swampland, \href{https://arxiv.org/abs/1806.08362v3}{arXiv:1806.08362v3}.
+
+\bibitem{Reuter}
+M. Reuter, Nonperturbative Evolution Equation for Quantum Gravity, \href{https://arxiv.org/abs/hep-th/9605030v1}{arXiv:hep-th/9605030v1}.
+
+\bibitem{Ryu}
+S. Ryu and T. Takayanagi, Holographic Derivation of Entanglement Entropy from AdS/CFT, \href{https://arxiv.org/abs/hep-th/0603001v2}{arXiv:hep-th/0603001v2}.
+
+\bibitem{CDT}
+J. Ambj{\o}rn, J. Jurkiewicz, and R. Loll, Spectral Dimension of the Universe, \href{https://arxiv.org/abs/hep-th/0505113v2}{arXiv:hep-th/0505113v2}.
+
+\bibitem{Spectral}
+A. H. Chamseddine and A. Connes, The Spectral Action Principle, \href{https://arxiv.org/abs/hep-th/9606001v1}{arXiv:hep-th/9606001v1}.
+
+\bibitem{Hot}
+A. Bazavov et al. (HotQCD Collaboration), The equation of state in $(2+1)$-flavor QCD,
+\href{https://arxiv.org/abs/1407.6387v2}{arXiv:1407.6387v2}.
+
+\bibitem{SM}
+K. Saikawa and S. Shirai, Primordial gravitational waves, precisely: The role of thermodynamics in the Standard Model,
+\href{https://arxiv.org/abs/1803.01038v2}{arXiv:1803.01038v2}.
+
+\bibitem{DESI}
+DESI Collaboration, M. Abdul Karim et al., DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints, \href{https://arxiv.org/abs/2503.14738v2}{arXiv:2503.14738v2}.
+
+\bibitem{VwZ}
+L. van Waerbeke and A. Zhitnitsky,
+DESI results and dark energy from QCD topological sectors.
+\href{https://doi.org/10.1103/16mj-vjg9}{Phys. Rev. D \textbf{114}, 103509 (2026)},
+\href{https://arxiv.org/abs/2506.14182v4}{arXiv:2506.14182v4}.
+
+\bibitem{Lee}
+D. H. Lee et al., Evolving Dark Energy Is Vacuum Energy After All,
+\href{https://doi.org/10.3847/1538-4357/aeb9cc}{Astrophys. J. \textbf{1012}, 172 (2026)},
+\href{https://arxiv.org/abs/2606.20036v3}{arXiv:2606.20036v3}.
 
 \end{thebibliography}
 

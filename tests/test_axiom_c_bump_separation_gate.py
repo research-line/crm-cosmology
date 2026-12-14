@@ -111,7 +111,7 @@ def test_note_and_bilingual_manuscripts_freeze_verified_witness_and_guardrail():
 
     for manuscript in MANUSCRIPTS:
         text = manuscript.read_text(encoding="utf-8")
-        assert "b(4(g-2))" in text
-        assert r"\frac{17}{8}" in text
-        assert r"\frac{32}{225}" in text
-        assert "AXIOM_C_BUMP_SEPARATION_GATE_2026-08-26.json" in text
+        assert r"\label{prop:independence}" in text
+        assert r"\label{cor:window}" in text
+        assert r"u(s)&=\psi(4(s-2))-\psi(4(s-1))" in text
+        assert r"\Delta(F_L(L),F_L(L))&=6\delta=3E_b." in text

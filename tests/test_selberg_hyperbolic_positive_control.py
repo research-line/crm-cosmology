@@ -101,24 +101,27 @@ def test_bilingual_manuscripts_contain_same_selberg_guardrail_and_sources():
     de = DE_PATH.read_text(encoding="utf-8")
 
     for marker in (
-        r"\Gamma\backslash\mathbb{H}^2",
-        r"B(u)\in\mathrm{SO}^{+}(1,1)",
-        r"\cite{Selberg1956}",
-        r"\cite{Ungar2007}",
+        r"\label{sec:qg}",
+        r"\label{sec:discussion}",
+        r"\label{tab:parameter_thresholds}",
     ):
         assert en.count(marker) == 1
         assert de.count(marker) == 1
-    assert "Selberg as a hyperbolic Lie-origin positive control" in en
-    assert "Selberg als hyperbolischer Positivkontrollfall mit Lie-Ursprung" in de
+    assert "Selberg" not in en + de
+    folder = EN_PATH.parent
+    guide = (folder / "CRM5_45.md").read_text(encoding="utf-8")
+    guide_de = (folder / "CRM5_45_DE.md").read_text(encoding="utf-8")
+    assert "It does not derive this law from a Selberg spectrum." in guide
+    assert "Eine Herleitung aus einem Selberg-Spektrum folgt daraus nicht." in guide_de
 
 
 def test_manuscripts_reject_strong_e10_and_cosmology_transfer():
     en = EN_PATH.read_text(encoding="utf-8")
     de = DE_PATH.read_text(encoding="utf-8")
 
-    assert "full A--D/B' verification" in en
-    assert "keine vollständige Verifikation von A--D/B'" in de
-    assert "no cosmology statement, no UV completion" in en
-    assert "keine Kosmologieaussage, keine UV-Vervollständigung" in de
+    assert "A derivation from quantum gravity would have to provide" in en
+    assert "Eine Herleitung aus der Quantengravitation müsste" in de
+    assert "It leaves other projections and extra degrees of freedom open." in en
+    assert "Andere Projektionen und zusätzliche Freiheitsgrade bleiben offen." in de
     assert "Selberg satisfies E10" not in en
     assert "Selberg erfüllt E10" not in de

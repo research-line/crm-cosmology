@@ -127,9 +127,16 @@ def test_note_readme_and_bilingual_manuscripts_freeze_the_category_boundary():
     assert NOTE.name in readme
     for manuscript in MANUSCRIPTS:
         text = manuscript.read_text(encoding="utf-8")
-        assert "FendleySaleurZamolodchikov1993" in text
-        assert r"S_{RL}(\theta)&=-\tanh" in text
-        assert "Yang--Baxter" in text
+        assert r"\label{eq:addition_formula}" in text
+        assert r"\frac{x+y}{1+xy}" in text
+        assert r"$(x,x)$" in text
+        assert r"$(x,-x)$" in text
+        assert r"$[2x/(1+x^2)]^2$" in text
+        if manuscript.name == "Paper5_EN.tex":
+            assert "supplies no running coupling or cosmological clock." in text
+        else:
+            assert manuscript.name == "Paper5_DE.tex"
+            assert "liefert weder eine laufende Kopplung noch eine kosmologische Uhr." in text
 
 
 def test_real_rapidity_evaluation_agrees_with_analytic_amplitude():

@@ -177,7 +177,8 @@ def test_note_and_bilingual_manuscripts_freeze_scope_and_classification():
 
     for manuscript in MANUSCRIPTS:
         text = manuscript.read_text(encoding="utf-8")
-        assert text.count(r"\label{prop:smooth_collar_classification}") == 1
-        assert r"q_h(x)" in text
-        assert r"H_h&=q_0^{-1}\circ q_h" in text
-        assert "SMOOTH_COLLAR_CLASSIFICATION_GATE_2026-08-26.json" in text
+        assert r"\label{thm:corner}" in text
+        assert r"\label{eq:qface}" in text
+        assert r"1-C(1-r,1-s)=Ars+O(rs(r+s))." in text
+        assert r"\boxed{E_b\le D\le 3E_b}." in text
+        assert r"D=2|\varepsilon|" in text
