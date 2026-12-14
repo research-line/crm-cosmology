@@ -117,22 +117,21 @@ def test_bilingual_manuscripts_state_marked_projective_contract():
     de = DE_PATH.read_text(encoding="utf-8")
 
     for marker in (
-        r"\frac{(x-b_-)/(b_+-x)}{(e-b_-)/(b_+-e)}",
-        r"Q_\varepsilon(x):=e^{2\phi_\varepsilon(x)}",
-        r"\cite{PapadopoulosTroyanov2008,RainioVuorinen2023}",
+        r"\label{lem:projective_arctanh}",
+        r"R(C(x,y))=R(x)R(y)",
+        r"R(x)=\frac{1+x}{1-x}",
+        r"B(y)=2\theta(y)-\lambda\phi(y)",
     ):
         assert en.count(marker) == 1
         assert de.count(marker) == 1
-    assert "Marked-projective naturality audit" in en
-    assert "Markiert-projektives Natürlichkeitsaudit" in de
 
 
 def test_manuscripts_correct_multiplicative_additive_category():
     en = EN_PATH.read_text(encoding="utf-8")
     de = DE_PATH.read_text(encoding="utf-8")
 
-    assert "rather than the ratio itself, is additive" in en
-    assert "nicht der Quotient selbst" in de
+    assert "The additive quantity is its logarithm." in en
+    assert "Additiv ist ihr Logarithmus." in de
     assert "the ratio of distances to the two saturation faces is the additive" not in en
     assert "das Verhältnis der Abstände zu den beiden Sättigungsflächen die additive" not in de
 

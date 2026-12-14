@@ -166,6 +166,12 @@ def test_note_readme_and_bilingual_manuscripts_freeze_the_RG_category_boundary()
     assert NOTE.name in readme
     for manuscript in MANUSCRIPTS:
         text = manuscript.read_text(encoding="utf-8")
-        assert "HeJiangLiu2026" in text
-        assert r"g_{I,f}" in text
-        assert "2605.20688v1" in text
+        assert r"\cite{Reuter}" in text
+        assert r"\label{tab:axiom_check}" in text
+        assert r"G_t=\frac{1}{2t}" in text
+        assert r"\label{eq:projective_quotient}" in text
+        if manuscript.name == "Paper5_EN.tex":
+            assert "A relevant direction by itself cannot ensure this." in text
+        else:
+            assert manuscript.name == "Paper5_DE.tex"
+            assert "Eine relevante Richtung allein sichert das nicht." in text

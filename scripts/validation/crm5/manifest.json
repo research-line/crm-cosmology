@@ -1,0 +1,14 @@
+{
+  "version": "4.5",
+  "concept_doi": "10.5281/zenodo.19036188",
+  "pages": {
+    "EN": 13,
+    "DE": 14
+  },
+  "sha256": {
+    "Paper5_EN.tex": "9f2eb9decbc9708ca4ad2f47054fa008d4d65f56bd058993dbf134f635294732",
+    "Paper5_EN.pdf": "c78c0259f0219fb465208e0a4de9d4e859132bbaf6729d513455833febf474f6",
+    "Paper5_DE.tex": "fe22f8f58f77d287c2dbff2fd4f11f74022627ebe5cc66a8029c41a8698e8d35",
+    "Paper5_DE.pdf": "26194eeae9873dde8eec728035f0b9efc4b20282e7fb1768a23a0b4225fa2066"
+  }
+}

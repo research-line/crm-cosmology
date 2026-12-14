@@ -32,10 +32,22 @@ STATUS = (
 OUTPUT_FILENAME = "DPRIME_MASSLESS_RG_SCATTERING_GATE_2026-08-26.json"
 
 
-def massless_rl_amplitude(theta: float) -> complex:
+def massless_rl_amplitude(theta: float | complex) -> complex:
     """Return the exact t=4 mixed-chirality massless scattering amplitude."""
 
-    return -cmath.tanh(theta / 2.0 - 0.25j * math.pi)
+    if isinstance(theta, complex):
+        return -cmath.tanh(theta / 2 - 0.25j * math.pi)
+
+    # For real rapidity, -tanh(theta/2 - i*pi/4) = (-sinh(theta) + i) / cosh(theta).
+    # Sharing the real denominator avoids platform-specific complex tanh rounding
+    # near S = -1, where the endpoint quotient magnifies roundoff.
+    if abs(theta) < 20.0:
+        denominator = math.cosh(theta)
+        return complex(-math.sinh(theta) / denominator, 1.0 / denominator)
+
+    # sech with a nonpositive exponent also works beyond the cosh overflow limit.
+    half = math.exp(-0.5 * abs(theta))
+    return complex(-math.tanh(theta), (2.0 * half) * half / (1.0 + half**4))
 
 
 def marked_projective_ratio(response: complex) -> complex:

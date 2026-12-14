@@ -65,16 +65,16 @@ def test_bilingual_manuscripts_contain_the_same_global_lemma_contract():
     de = DE_PATH.read_text(encoding="utf-8")
 
     for marker in (
-        r"\label{lem:global_monotonicity}",
-        r"\label{eq:global_monotonicity_generator}",
+        r"\label{eq:abel}",
+        r"\label{cor:monotonicity}",
+        r"\label{eq:generator}",
+        r"b(C(x,y))=\partial_2 C(x,y)\,b(y)",
+        r"x(u)=\tanh(cu+d),\qquad \eta(h)=\tanh(ch).",
     ):
         assert en.count(marker) == 1
         assert de.count(marker) == 1
-    for marker in (r"\sigma:(\mathbb{R},+)", r"c_1/S_{\max}"):
-        assert en.count(marker) == de.count(marker)
-        assert en.count(marker) >= 1
-    assert "No monotonicity of $\\sigma$" in en
-    assert "weder eine Monotonie von $\\sigma$" in de
+    assert "increasing, nonconstant response" in en
+    assert "wachsende, nicht konstante Antwort" in de
 
 
 def test_local_positive_slope_does_not_force_global_monotonicity():

@@ -312,9 +312,15 @@ Jedes Release von `crm-cosmology` erzwingt zehn verbindliche Forschungs- und Sic
 | **Arbeit V** | [`papers/extensions/Paper5_EN.tex`](papers/extensions/Paper5_EN.tex) | [`papers/extensions/Paper5_DE.tex`](papers/extensions/Paper5_DE.tex) | Das Sättigungstheorem: Bedingte projektive Kragen-Normalform für tanh-Sättigung | [10.5281/zenodo.19036188](https://doi.org/10.5281/zenodo.19036188) |
 | **Arbeit VI** | [`papers/extensions/Paper6_EN.tex`](papers/extensions/Paper6_EN.tex) | [`papers/extensions/Paper6_DE.tex`](papers/extensions/Paper6_DE.tex) | QG-CRM: Ultraviolette Vervollständigung über Quanten-quadratische Gravitation (Entwurf) | [10.5281/zenodo.19352448](https://doi.org/10.5281/zenodo.19352448) |
 
-### Mathematische Sättigungs-Gates & D'-Audit
+### Paper V 4.5
 
-Arbeit V beweist, dass die Axiome A--D zusammen mit der signierten inneren Komposition eine Abel/Kragen-Struktur erzwingen; der exakte $\tanh$-Repräsentant erscheint, sobald der projektive Randquotient $D'$ gefordert wird. Das Repository enthält verifizierte Nachweis-Register:
+[Deutsch](papers/extensions/Paper5_DE.pdf) · [English](papers/extensions/Paper5_EN.pdf) · [Rechenwege](papers/extensions/CRM5_45_DE.md) · [Reproduction](papers/extensions/CRM5_45.md)
+
+Die Verknüpfung zweier Zustände lässt sich nur dann exakt auf eine skalare Messgröße übertragen, wenn sowohl die Zulässigkeit als auch das projizierte Ergebnis bei gleichem Wertepaar feststehen. Bei fester Messgröße prüft ein Randkriterium die projektive Verknüpfung. Eine feste kosmologische Uhr erfordert eine zusätzliche Annahme. Der Vergleich zweier kalibrierter Expansionsprofile ist synthetisch. Die früher kombinierte PDF gehört zu einer älteren Fassung.
+
+### Frühere Prüfungen zu Sättigung und Projektivität
+
+Die folgenden Unterlagen dokumentieren einzelne Modelle und mathematische Beispiele. Die Arbeit lässt die mikroskopische Herleitung offen.
 
 - **Metaphern-Transfer-Invarianten-Audit:**
   [`research/crm-v/CRM5_METAPHOR_AUDIT_INVARIANTS_V1_2026-08-26.md`](research/crm-v/CRM5_METAPHOR_AUDIT_INVARIANTS_V1_2026-08-26.md)
@@ -331,7 +337,7 @@ Arbeit V beweist, dass die Axiome A--D zusammen mit der signierten inneren Kompo
 - **Projektive Balance-Eichungs-Audit:**
   [`research/crm-v/CRM5_DPRIME_PROJECTIVE_BALANCE_GAUGE_AUDIT_V1_2026-08-26.md`](research/crm-v/CRM5_DPRIME_PROJECTIVE_BALANCE_GAUGE_AUDIT_V1_2026-08-26.md)
   `python -m pytest tests/test_dprime_projective_balance_gauge.py -q`
-- **Selberg-Hyperbolische Positiv-Kontrolle:**
+- **Historisches geodätisches Beispiel, keine Folgerung aus dem Selberg-Spektrum**
   [`research/crm-v/CRM5_SELBERG_HYPERBOLIC_POSITIVE_CONTROL_V1_2026-08-26.md`](research/crm-v/CRM5_SELBERG_HYPERBOLIC_POSITIVE_CONTROL_V1_2026-08-26.md)
   `python -m pytest tests/test_selberg_hyperbolic_positive_control.py -q`
 - **2D Yang-Mills Wärmeleitungs-Kandidaten-Gate:**

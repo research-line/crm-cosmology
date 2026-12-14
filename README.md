@@ -312,9 +312,15 @@ Every release of `crm-cosmology` enforces ten invariant research and security co
 | **Paper V** | [`papers/extensions/Paper5_EN.tex`](papers/extensions/Paper5_EN.tex) | [`papers/extensions/Paper5_DE.tex`](papers/extensions/Paper5_DE.tex) | The Saturation Theorem: conditional projective-collar normal form for tanh saturation | [10.5281/zenodo.19036188](https://doi.org/10.5281/zenodo.19036188) |
 | **Paper VI** | [`papers/extensions/Paper6_EN.tex`](papers/extensions/Paper6_EN.tex) | [`papers/extensions/Paper6_DE.tex`](papers/extensions/Paper6_DE.tex) | QG-CRM: Ultraviolet Completion via Quantum Quadratic Gravity (Draft) | [10.5281/zenodo.19352448](https://doi.org/10.5281/zenodo.19352448) |
 
-### Mathematical Saturation Gates & D' Audit
+### Paper V 4.5
 
-Paper V proves that Axioms A--D together with signed interior composition imply an Abel/collar structure; the exact $\tanh$ representative appears once the projective boundary quotient $D'$ is imposed. The repository features verified evidence ledgers:
+[English](papers/extensions/Paper5_EN.pdf) · [Deutsch](papers/extensions/Paper5_DE.pdf) · [Reproduction](papers/extensions/CRM5_45.md) · [Rechenwege](papers/extensions/CRM5_45_DE.md)
+
+Composing two states descends exactly to a scalar observable only when the projected inputs determine both admissibility and the projected output. For a fixed observable, a boundary criterion tests the projective law. A specified cosmological clock requires an additional assumption. The comparison of two calibrated expansion profiles is synthetic. The older combined PDF belongs to a previous version.
+
+### Earlier checks on saturation and projectivity
+
+These records document individual models and mathematical examples. A microscopic derivation remains open.
 
 - **Metaphor-Transfer Invariant Audit:**
   [`research/crm-v/CRM5_METAPHOR_AUDIT_INVARIANTS_V1_2026-08-26.md`](research/crm-v/CRM5_METAPHOR_AUDIT_INVARIANTS_V1_2026-08-26.md)
@@ -331,7 +337,7 @@ Paper V proves that Axioms A--D together with signed interior composition imply 
 - **Projective-Balance Gauge Audit:**
   [`research/crm-v/CRM5_DPRIME_PROJECTIVE_BALANCE_GAUGE_AUDIT_V1_2026-08-26.md`](research/crm-v/CRM5_DPRIME_PROJECTIVE_BALANCE_GAUGE_AUDIT_V1_2026-08-26.md)
   `python -m pytest tests/test_dprime_projective_balance_gauge.py -q`
-- **Selberg Hyperbolic Positive-Control:**
+- **Historical geodesic example, with no inference from the Selberg spectrum**
   [`research/crm-v/CRM5_SELBERG_HYPERBOLIC_POSITIVE_CONTROL_V1_2026-08-26.md`](research/crm-v/CRM5_SELBERG_HYPERBOLIC_POSITIVE_CONTROL_V1_2026-08-26.md)
   `python -m pytest tests/test_selberg_hyperbolic_positive_control.py -q`
 - **2D Yang-Mills Heat Kernel Candidate Gate:**

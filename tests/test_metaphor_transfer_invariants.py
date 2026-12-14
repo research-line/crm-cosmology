@@ -81,10 +81,11 @@ def test_bilingual_manuscripts_expose_same_new_invariants_and_references():
     de = DE_PATH.read_text(encoding="utf-8")
 
     for marker in (
-        r"\label{tab:metaphor_invariants}",
-        r"\label{eq:rg_response_homomorphism}",
-        r"\bibitem{Yang1952}",
-        r"\bibitem{WilsonKogut1974}",
+        r"\label{tab:ferro_analogy}",
+        r"\label{tab:composition_laws_taxonomy}",
+        r"\label{tab:axiom_check}",
+        r"\bibitem{Tong}",
+        r"\bibitem{Reuter}",
     ):
         assert en.count(marker) == 1
         assert de.count(marker) == 1

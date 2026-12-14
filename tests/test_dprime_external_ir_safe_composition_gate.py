@@ -98,10 +98,17 @@ def test_research_note_and_bilingual_manuscripts_freeze_claim_boundary():
 
     for manuscript in MANUSCRIPTS:
         text = manuscript.read_text(encoding="utf-8")
-        assert "FendleyLudwigSaleur1995" in text
-        assert "GhoshalZamolodchikov1994" in text
-        assert "KostrykinSchrader2001" in text
-        assert r"\frac{2}{3}" in text
+        text = text.replace("{,}", ".")
+        assert r"\label{lem:scalar}" in text
+        assert r"\label{eq:descent}" in text
+        assert r"\widehat\alpha(0)/\pi=0.97(4)" in text
+        assert r"\lambda_{A/B}=\lambda_{A/C}\lambda_{C/B}" in text
+        assert r"\cite{Star}" in text
+        if manuscript.name == "Paper5_EN.tex":
+            assert "leaves the operation on a single bounded charge unspecified." in text
+        else:
+            assert manuscript.name == "Paper5_DE.tex"
+            assert "lässt die Operation auf einer einzelnen beschränkten Ladung offen." in text
 
 
 def test_ledger_entry_is_synchronized_with_transport_result():
